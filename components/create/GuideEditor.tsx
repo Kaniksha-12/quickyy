@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { DEFAULT_RADIUS, type Language, type StepTarget } from "@/lib/guides";
+import { toWhatsAppNumber } from "@/lib/help-message";
 import {
   SCREEN_PREFIX,
   getScreen,
@@ -21,6 +22,8 @@ const FIXED_DETAILS = [
   { key: "name", label: "Name", placeholder: "Poora naam" },
   { key: "dob", label: "Date of birth", placeholder: "11 Apr 2008" },
   { key: "address", label: "Address", placeholder: "Ghar ka pata" },
+  { key: "helperName", label: "Helper name", placeholder: "Jise madad ke liye message jayega" },
+  { key: "helperNumber", label: "Helper number", placeholder: "10 digit mobile number" },
 ];
 const EXTRA_SLOTS = 4;
 
@@ -269,6 +272,11 @@ export default function GuideEditor({ languages }: { languages: Language[] }) {
         found.push(`Saved detail ${index + 1}: give this value a name, like Vehicle number.`);
       }
     });
+
+    const helperNumber = details.find((detail) => detail.key === "helperNumber")?.value.trim() ?? "";
+    if (helperNumber && !toWhatsAppNumber(helperNumber)) {
+      found.push("The helper number does not look like an Indian mobile number. Use ten digits, like 98765 43210.");
+    }
 
     steps.forEach((step, index) => {
       if (step.type === "type") {

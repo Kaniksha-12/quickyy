@@ -24,6 +24,7 @@ type Draft = {
   target: StepTarget;
   label: string;
   instruction: Record<string, string>;
+  spoken: Record<string, string>;
 };
 
 const clampPercent = (value: number) => Math.min(100, Math.max(0, value));
@@ -70,6 +71,7 @@ export default function GuideEditor({ languages }: { languages: Language[] }) {
           target: step.target,
           label: firstText(step.title),
           instruction: step.instruction,
+          spoken: step.spoken ?? {},
         });
       }
 
@@ -117,6 +119,7 @@ export default function GuideEditor({ languages }: { languages: Language[] }) {
         target: { x: 50, y: 50, radius: DEFAULT_RADIUS },
         label: "",
         instruction: {},
+        spoken: {},
       });
     }
 
@@ -155,6 +158,14 @@ export default function GuideEditor({ languages }: { languages: Language[] }) {
     setSteps((current) =>
       current.map((step) =>
         step.key === key ? { ...step, instruction: { ...step.instruction, [code]: value } } : step,
+      ),
+    );
+  }
+
+  function setSpoken(key: string, code: string, value: string) {
+    setSteps((current) =>
+      current.map((step) =>
+        step.key === key ? { ...step, spoken: { ...step.spoken, [code]: value } } : step,
       ),
     );
   }
@@ -219,6 +230,12 @@ export default function GuideEditor({ languages }: { languages: Language[] }) {
         ),
         instruction: Object.fromEntries(
           languages.map((language) => [language.code, (step.instruction[language.code] ?? "").trim()]),
+        ),
+        spoken: Object.fromEntries(
+          languages
+            .filter((language) => language.needsSpokenText)
+            .map((language) => [language.code, (step.spoken[language.code] ?? "").trim()])
+            .filter(([, value]) => value.length > 0),
         ),
       })),
       createdAt: createdAt ?? now,
@@ -393,20 +410,39 @@ export default function GuideEditor({ languages }: { languages: Language[] }) {
                 </label>
 
                 {languages.map((language) => (
-                  <label key={language.code} className="flex flex-col gap-1">
-                    <span lang={language.code} className="text-sm text-cream/60">
-                      {language.label}
-                      {REQUIRED.includes(language.code) ? " *" : ""}
-                    </span>
-                    <textarea
-                      data-step-instruction={language.code}
-                      lang={language.code}
-                      rows={2}
-                      value={step.instruction[language.code] ?? ""}
-                      onChange={(event) => setInstruction(step.key, language.code, event.target.value)}
-                      className="rounded-xl border border-white/15 bg-ink-2/60 px-4 py-3 text-lg text-cream outline-none placeholder:text-cream/20 focus:border-clay"
-                    />
-                  </label>
+                  <div key={language.code} className="flex flex-col gap-3">
+                    <label className="flex flex-col gap-1">
+                      <span className="text-sm text-cream/60">
+                        <span lang={language.code}>{language.label}</span>
+                        {language.needsSpokenText ? " - shown on screen" : ""}
+                        {REQUIRED.includes(language.code) ? " *" : ""}
+                      </span>
+                      <textarea
+                        data-step-instruction={language.code}
+                        lang={language.code}
+                        rows={2}
+                        value={step.instruction[language.code] ?? ""}
+                        onChange={(event) => setInstruction(step.key, language.code, event.target.value)}
+                        className="rounded-xl border border-white/15 bg-ink-2/60 px-4 py-3 text-lg text-cream outline-none placeholder:text-cream/20 focus:border-clay"
+                      />
+                    </label>
+
+                    {language.needsSpokenText ? (
+                      <label className="flex flex-col gap-1">
+                        <span className="text-sm text-cream/60">
+                          {language.label} - spoken out loud (optional, the line above is used if empty)
+                        </span>
+                        <textarea
+                          data-step-spoken={language.code}
+                          lang={language.code}
+                          rows={2}
+                          value={step.spoken[language.code] ?? ""}
+                          onChange={(event) => setSpoken(step.key, language.code, event.target.value)}
+                          className="rounded-xl border border-white/10 bg-ink-2/40 px-4 py-3 text-lg text-cream outline-none placeholder:text-cream/20 focus:border-clay"
+                        />
+                      </label>
+                    ) : null}
+                  </div>
                 ))}
               </div>
             </div>

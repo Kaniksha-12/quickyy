@@ -5,6 +5,8 @@ import Image from "next/image";
 import PhoneShell from "@/components/PhoneShell";
 import HighlightOverlay from "@/components/guide/HighlightOverlay";
 import { useStepSpeech } from "@/hooks/useStepSpeech";
+import { useVoiceCommands } from "@/hooks/useVoiceCommands";
+import { VOICE_COMMANDS, voiceHelp, voiceLabels, type VoiceCommand } from "@/lib/voice-commands";
 import { detailValue, hintFor, speechFor, textFor, type Guide, type Language } from "@/lib/guides";
 
 export default function GuideSession({
@@ -25,6 +27,11 @@ export default function GuideSession({
   const valueRef = useRef<HTMLParagraphElement | null>(null);
 
   const { speak, stop, describeVoice, speaking, voicesReady } = useStepSpeech();
+  const labels = voiceLabels(language.code);
+  const mic = useVoiceCommands({
+    speechLang: language.code === "en" ? "en-IN" : "hi-IN",
+    onCommand: handleVoiceCommand,
+  });
 
   const total = guide.steps.length;
   const step = guide.steps[stepIndex];
@@ -123,6 +130,33 @@ export default function GuideSession({
       if (!current) stop();
       return !current;
     });
+  }
+
+  function handleVoiceCommand(command: VoiceCommand) {
+    if (command === "repeat") {
+      repeat();
+      return;
+    }
+
+    if (command === "next") {
+      next();
+      return;
+    }
+
+    if (command === "back") {
+      back();
+      return;
+    }
+
+    if (command === "stop") {
+      mic.stop();
+      stop();
+      return;
+    }
+
+    const help = voiceHelp(language.code);
+    setMuted(false);
+    speak(help.spoken, language);
   }
 
   function repeat() {
@@ -293,6 +327,79 @@ export default function GuideSession({
             {muted ? "Unmute" : "Mute"}
           </button>
         </div>
+
+        <div className="mt-4">
+          {mic.supported ? (
+            <button
+              type="button"
+              data-voice-toggle
+              aria-pressed={mic.listening}
+              onClick={() => (mic.listening ? mic.stop() : mic.start())}
+              className={`min-h-[64px] w-full rounded-2xl text-lg font-semibold transition-colors ${
+                mic.listening
+                  ? "bg-clay text-[#2a1810] hover:bg-clay-deep"
+                  : "bg-white/8 text-cream ring-1 ring-white/15 hover:bg-white/15"
+              }`}
+            >
+              <span aria-hidden className="mr-2">
+                &#127908;
+              </span>
+              {mic.listening ? labels.turnOff : labels.turnOn}
+            </button>
+          ) : (
+            <p data-voice-unsupported className="text-base leading-relaxed text-cream/50">
+              {labels.unsupported}
+            </p>
+          )}
+
+          {mic.state === "blocked" ? (
+            <p data-voice-blocked className="mt-3 text-base leading-relaxed text-cream/80">
+              {labels.blocked}
+            </p>
+          ) : null}
+        </div>
+
+        {mic.listening ? (
+          <div
+            data-voice-panel
+            className="mt-4 rounded-2xl border border-clay/50 bg-clay/10 px-4 py-4"
+          >
+            <p data-voice-state className="text-lg font-semibold text-cream">
+              {labels.listening}
+            </p>
+            <p className="mt-2 text-sm uppercase tracking-[0.14em] text-cream/50">
+              {labels.commands}
+            </p>
+            <ul className="mt-2 flex flex-col gap-1">
+              {VOICE_COMMANDS.map((spec) => (
+                <li key={spec.command} data-voice-command={spec.command} className="text-base text-cream/85">
+                  {spec.words.join(" / ")}
+                </li>
+              ))}
+            </ul>
+
+            {mic.heard ? (
+              <p data-voice-heard className="mt-3 text-base text-cream/70">
+                {labels.heard}: &quot;{mic.heard}&quot;
+              </p>
+            ) : null}
+
+            {mic.missed ? (
+              <p data-voice-unknown className="mt-2 text-base leading-relaxed text-cream/85">
+                {labels.unknown}
+              </p>
+            ) : null}
+
+            <button
+              type="button"
+              data-voice-stop
+              onClick={mic.stop}
+              className="mt-4 min-h-[64px] w-full rounded-2xl bg-clay text-lg font-semibold text-[#2a1810] transition-colors hover:bg-clay-deep"
+            >
+              {labels.turnOff}
+            </button>
+          </div>
+        ) : null}
 
         <p className="mt-4 text-sm text-cream/35">
           {speaking ? "Speaking now." : "Tap Repeat any time you want to hear the step again."}

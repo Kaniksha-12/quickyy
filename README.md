@@ -49,6 +49,22 @@ Day 2 is the guide engine. It does not care what the phone task is.
   button. No bank or company branding anywhere. The first two are written in all
   six languages; the six newer ones carry Hinglish and English
 
+Day 5 is hands-free control: someone stuck on a step can say what they need.
+
+- A microphone button on the guide screen turns on voice commands. It is off by
+  default, and while it listens the panel says so and offers a big Stop
+- The words it acts on are `phir se bolo` / `say that again` / `repeat`,
+  `aage` / `next`, `peeche` / `back`, `ruko` / `stop` and `madad` / `help`.
+  Matching is tolerant, so "phir se", "again" or "aagay" still land on the
+  right command, and a phrase that is not a command never moves the step: the
+  panel just says it did not understand and shows what it heard
+- It uses the browser's own speech recognition in hi-IN, or en-IN when the
+  guide is being read in English. A browser without recognition shows a plain
+  line saying so, and every button keeps working
+- `lib/voice-commands.ts` holds the words, the tolerant matcher and the lines;
+  `hooks/useVoiceCommands.ts` owns the microphone, restarts the engine when it
+  stops itself, and never leaves it running without the panel on screen
+
 Day 4 is typing, so a guide can fill a form and not only point at buttons.
 
 - A step is either a tap step, which rings a spot on the screenshot, or a type

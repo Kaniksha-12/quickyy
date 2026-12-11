@@ -82,3 +82,78 @@ body {
     display: none;
   }
 }
+
+/* Landing: sections lift in as they come into view, and the hero settles on
+   load. Everything is off when the device asks for less motion. */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-shown {
+  opacity: 1;
+  transform: none;
+}
+
+.hero-in {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-in {
+    animation: hero-in 720ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .hero-in:nth-of-type(1) {
+    animation-delay: 60ms;
+  }
+
+  .hero-in:nth-of-type(2) {
+    animation-delay: 160ms;
+  }
+
+  .hero-in:nth-of-type(3) {
+    animation-delay: 260ms;
+  }
+
+  .hero-in:nth-of-type(4) {
+    animation-delay: 360ms;
+  }
+
+  @keyframes hero-in {
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .hero-ring {
+    animation: hero-ring 2.6s ease-in-out infinite;
+  }
+
+  @keyframes hero-ring {
+    0%,
+    100% {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1;
+    }
+    50% {
+      transform: translate(-50%, -50%) scale(1.06);
+      opacity: 0.85;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .hero-in {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    animation: none;
+  }
+}

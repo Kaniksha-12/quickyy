@@ -31,10 +31,19 @@ export default function DemoPage() {
         </PhoneFrame>
       </div>
 
-      <p className="relative z-10 mx-auto mt-10 max-w-sm text-center text-sm leading-relaxed text-cream/40">
-        Dummy data only. The highlighted steps and the spoken instructions come
-        in the next build.
-      </p>
+      <div className="relative z-10 mx-auto mt-10 max-w-sm text-center">
+        <p className="text-sm leading-relaxed text-cream/40">
+          Dummy data only. The same three screens also run as a guided walk
+          through, one spoken step at a time.
+        </p>
+        <Link
+          href="/guide"
+          className="mt-5 inline-flex min-h-[56px] items-center gap-2 rounded-full bg-clay px-7 text-base font-semibold text-[#2a1810] transition-colors hover:bg-clay-deep"
+        >
+          Open the guided version
+          <span aria-hidden>→</span>
+        </Link>
+      </div>
     </main>
   );
 }

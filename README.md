@@ -13,6 +13,23 @@ Day 1 is the shell of the product.
 - Navigation between the three screens
 - A landing page that links into the demo
 
+Day 2 is the guided walk through those screens.
+
+- `data/steps.json` holds a guide: an id, a title, its languages, and an ordered
+  list of steps. Each step names its screen, the element it points at, a short
+  title and the instruction in Hindi and in English
+- `components/guide/GuideRunner.tsx` walks the guide: next, back, "Step 2 of 5",
+  and a finish state
+- `components/guide/HighlightOverlay.tsx` rings the current target and dims the
+  rest of the phone screen. The overlay takes no pointer events, so the target
+  stays tappable. The pulse turns itself off under `prefers-reduced-motion`
+- `hooks/useStepSpeech.ts` speaks each step with the browser's
+  `speechSynthesis`: a Hindi voice (`hi-IN`) when the device has one, Indian
+  English (`en-IN`) as the fallback, and a plain line in the UI when there is
+  no usable voice at all
+- Mute and Repeat buttons, and a Hindi / English toggle that changes both the
+  words on screen and the words spoken
+
 Everything is dummy data. No payments, no bank, no backend.
 
 ## Run it
@@ -24,6 +41,7 @@ npm run dev
 
 - Landing page: http://localhost:3000
 - Phone demo: http://localhost:3000/demo
+- Guided demo: http://localhost:3000/guide
 
 Production build:
 
@@ -32,10 +50,15 @@ npm run build
 npm start
 ```
 
+## How the guide is wired
+
+A step finds its target by the `data-guide-target` attribute on the mock
+screen, so the guide data never has to know about CSS classes or element order.
+The runner also drives which mock screen is showing, and tapping a real button
+inside the phone moves the guide to the matching step.
+
 ## What comes next
 
-- Steps engine: each step carries a target on the screen and an instruction in Hindi and English
-- Highlight overlay plus speech out loud through the browser voice
 - A setup view where the family member records the steps
 - A shareable link so the guide opens on the parent's phone
 

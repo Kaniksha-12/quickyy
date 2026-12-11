@@ -174,9 +174,22 @@ function PinScreen({
           type="button"
           onClick={onBackspace}
           aria-label="Delete last digit"
-          className="h-14 rounded-2xl text-xl font-semibold text-mocha active:bg-sand"
+          className="flex h-14 items-center justify-center rounded-2xl text-mocha active:bg-sand"
         >
-          ⌫
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden>
+            <path
+              d="M9 5h11a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9L2.5 12 9 5Z"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M12.2 9.6l4.8 4.8M17 9.6l-4.8 4.8"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+            />
+          </svg>
         </button>
       </div>
 

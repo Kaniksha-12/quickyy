@@ -1,70 +1,320 @@
 {
+  "defaultLanguage": "hi",
+  "languages": [
+    {
+      "code": "hi",
+      "label": "हिंदी",
+      "speechLang": "hi-IN",
+      "voiceMissing": "इस डिवाइस में हिंदी की आवाज़ नहीं है, इसलिए यह कदम बोला नहीं जा सकता। शब्द नीचे लिखे हैं।"
+    },
+    {
+      "code": "en",
+      "label": "English",
+      "speechLang": "en-IN",
+      "voiceMissing": "This device has no English voice, so this step cannot be read aloud. The words are still on screen."
+    },
+    {
+      "code": "mr",
+      "label": "मराठी",
+      "speechLang": "mr-IN",
+      "voiceMissing": "या डिव्हाइसमध्ये मराठीचा आवाज नाही, म्हणून हे पाऊल बोलून सांगता येणार नाही. शब्द खाली लिहिलेले आहेत."
+    },
+    {
+      "code": "pa",
+      "label": "ਪੰਜਾਬੀ",
+      "speechLang": "pa-IN",
+      "voiceMissing": "ਇਸ ਡਿਵਾਈਸ ਵਿੱਚ ਪੰਜਾਬੀ ਦੀ ਆਵਾਜ਼ ਨਹੀਂ ਹੈ, ਇਸ ਲਈ ਇਹ ਕਦਮ ਬੋਲਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ। ਸ਼ਬਦ ਹੇਠਾਂ ਲਿਖੇ ਹਨ।"
+    },
+    {
+      "code": "gu",
+      "label": "ગુજરાતી",
+      "speechLang": "gu-IN",
+      "voiceMissing": "આ ડિવાઇસમાં ગુજરાતી અવાજ નથી, તેથી આ પગલું બોલી શકાશે નહીં. શબ્દો નીચે લખેલા છે."
+    },
+    {
+      "code": "bn",
+      "label": "বাংলা",
+      "speechLang": "bn-IN",
+      "voiceMissing": "এই ডিভাইসে বাংলা ভয়েস নেই, তাই এই ধাপটা বলা যাবে না। শব্দগুলো নিচে লেখা আছে।"
+    }
+  ],
   "defaultGuide": "send-money-upi",
   "guides": [
     {
       "id": "send-money-upi",
       "title": {
         "hi": "UPI से पैसे भेजना",
-        "en": "Sending money with UPI"
+        "en": "Sending money with UPI",
+        "mr": "UPI ने पैसे पाठवणे",
+        "pa": "UPI ਨਾਲ ਪੈਸੇ ਭੇਜਣਾ",
+        "gu": "UPI થી પૈસા મોકલવા",
+        "bn": "UPI দিয়ে টাকা পাঠানো"
       },
-      "languages": ["hi", "en"],
+      "languages": [
+        "hi",
+        "en",
+        "mr",
+        "pa",
+        "gu",
+        "bn"
+      ],
       "steps": [
         {
-          "id": "check-amount",
-          "screen": "amount",
-          "target": "amount-card",
-          "title": { "hi": "रकम देखिए", "en": "Check the amount" },
+          "id": "amount",
+          "image": "/guides/upi/1-amount.png",
+          "target": {
+            "x": 50,
+            "y": 53.3,
+            "radius": 18
+          },
+          "title": {
+            "hi": "रकम",
+            "en": "Amount",
+            "mr": "रक्कम",
+            "pa": "ਰਕਮ",
+            "gu": "રકમ",
+            "bn": "টাকার পরিমাণ"
+          },
           "instruction": {
-            "hi": "यहाँ रकम लिखी है, एक हज़ार दो सौ पचास रुपये, रमेश कुमार को। ठीक लगे तो आगे बढ़िए।",
-            "en": "This is the amount: one thousand two hundred fifty rupees, going to Ramesh Kumar. If it looks right, go ahead."
+            "hi": "जितने पैसे भेजने हैं, उतने यहाँ लिखो।",
+            "en": "Type the amount you want to send.",
+            "mr": "जितके पैसे पाठवायचे आहेत, तितके इथे लिहा.",
+            "pa": "ਜਿੰਨੇ ਪੈਸੇ ਭੇਜਣੇ ਹਨ, ਓਨੇ ਇੱਥੇ ਲਿਖੋ।",
+            "gu": "જેટલા પૈસા મોકલવા છે, એટલા અહીં લખો.",
+            "bn": "যত টাকা পাঠাতে চান, ততটা এখানে লিখুন।"
           }
         },
         {
-          "id": "tap-continue",
-          "screen": "amount",
-          "target": "amount-continue",
-          "title": { "hi": "Continue दबाइए", "en": "Tap Continue" },
+          "id": "continue",
+          "image": "/guides/upi/1-amount.png",
+          "target": {
+            "x": 50,
+            "y": 90.3,
+            "radius": 13
+          },
+          "title": {
+            "hi": "Continue दबाओ",
+            "en": "Continue",
+            "mr": "Continue दाबा",
+            "pa": "Continue ਦਬਾਓ",
+            "gu": "Continue દબાવો",
+            "bn": "Continue চাপুন"
+          },
           "instruction": {
-            "hi": "नीचे काला Continue बटन है। उसे दबाइए।",
-            "en": "The black Continue button is at the bottom. Tap it."
+            "hi": "अब नीचे वाला बड़ा बटन दबाओ, Continue।",
+            "en": "Now tap the big button below, Continue.",
+            "mr": "आता खालचं मोठं बटण दाबा, Continue.",
+            "pa": "ਹੁਣ ਹੇਠਾਂ ਵਾਲਾ ਵੱਡਾ ਬਟਨ ਦਬਾਓ, Continue।",
+            "gu": "હવે નીચેનું મોટું બટન દબાવો, Continue.",
+            "bn": "এখন নিচের বড় বোতামটা চাপুন, Continue।"
           }
         },
         {
-          "id": "enter-pin",
-          "screen": "pin",
-          "target": "pin-keypad",
-          "title": { "hi": "PIN डालिए", "en": "Enter your PIN" },
+          "id": "pin",
+          "image": "/guides/upi/2-pin-empty.png",
+          "target": {
+            "x": 50,
+            "y": 57.7,
+            "radius": 20
+          },
+          "title": {
+            "hi": "PIN डालो",
+            "en": "Enter your PIN",
+            "mr": "PIN टाका",
+            "pa": "PIN ਪਾਓ",
+            "gu": "PIN નાખો",
+            "bn": "PIN দিন"
+          },
           "instruction": {
-            "hi": "अब अपना छह अंकों का UPI PIN डालिए। यह PIN किसी को न बताइए।",
-            "en": "Now type your six digit UPI PIN. Never share this PIN with anyone."
+            "hi": "अब अपना UPI PIN डालो। ये किसी को मत बताना, बैंक वाला भी नहीं मांगेगा।",
+            "en": "Now enter your UPI PIN. Never share it with anyone, not even your bank.",
+            "mr": "आता तुमचा UPI PIN टाका. हा कोणालाही सांगू नका, बँकचे लोकही विचारणार नाहीत.",
+            "pa": "ਹੁਣ ਆਪਣਾ UPI PIN ਪਾਓ। ਇਹ ਕਿਸੇ ਨੂੰ ਨਾ ਦੱਸੋ, ਬੈਂਕ ਵਾਲੇ ਵੀ ਨਹੀਂ ਮੰਗਣਗੇ।",
+            "gu": "હવે તમારો UPI PIN નાખો. આ કોઈને ન કહો, બેંકવાળા પણ નહીં માંગે.",
+            "bn": "এখন আপনার UPI PIN দিন। এটা কাউকে বলবেন না, ব্যাঙ্কের লোকও চাইবে না।"
           }
         },
         {
-          "id": "tap-pay",
-          "screen": "pin",
-          "target": "pin-pay",
-          "title": { "hi": "Pay दबाइए", "en": "Tap Pay" },
+          "id": "done",
+          "image": "/guides/upi/4-success.png",
+          "target": {
+            "x": 50,
+            "y": 59.7,
+            "radius": 13
+          },
+          "title": {
+            "hi": "हो गया",
+            "en": "Done",
+            "mr": "झालं",
+            "pa": "ਹੋ ਗਿਆ",
+            "gu": "થઈ ગયું",
+            "bn": "হয়ে গেছে"
+          },
           "instruction": {
-            "hi": "PIN भरने के बाद नीचे Pay लिखा बटन दबाइए।",
-            "en": "Once the six digits are in, tap the Pay button at the bottom."
-          }
-        },
-        {
-          "id": "check-receipt",
-          "screen": "success",
-          "target": "success-summary",
-          "title": { "hi": "पैसे चले गए", "en": "Money sent" },
-          "instruction": {
-            "hi": "पैसे चले गए। यह पर्ची आपकी रसीद है, रेफरेंस नंबर चार चार सात एक, आठ आठ दो शून्य।",
-            "en": "The money has gone through. This slip is your receipt, reference number four four seven one, eight eight two zero."
+            "hi": "हो गया। पैसे चले गए। नीचे लिखा है कितने गए, एक बार देख लो।",
+            "en": "Done, the money has been sent. Check the amount below.",
+            "mr": "झालं. पैसे गेले. खाली किती गेले ते लिहिलंय, एकदा बघा.",
+            "pa": "ਹੋ ਗਿਆ। ਪੈਸੇ ਚਲੇ ਗਏ। ਹੇਠਾਂ ਲਿਖਿਆ ਹੈ ਕਿੰਨੇ ਗਏ, ਇੱਕ ਵਾਰ ਦੇਖ ਲਓ।",
+            "gu": "થઈ ગયું. પૈસા ગયા. નીચે લખ્યું છે કેટલા ગયા, એક વાર જોઈ લો.",
+            "bn": "হয়ে গেছে। টাকা চলে গেছে। নিচে লেখা আছে কত গেছে, একবার দেখে নিন।"
           }
         }
       ],
       "finish": {
-        "title": { "hi": "गाइड पूरी हुई", "en": "Guide complete" },
+        "title": {
+          "hi": "गाइड पूरी हुई",
+          "en": "Guide complete",
+          "mr": "गाइड पूर्ण झाली",
+          "pa": "ਗਾਈਡ ਪੂਰੀ ਹੋਈ",
+          "gu": "ગાઇડ પૂરી થઈ",
+          "bn": "গাইড শেষ"
+        },
         "instruction": {
-          "hi": "आपने पाँचों कदम पूरे कर लिए। शाबाश।",
-          "en": "You finished all five steps. Well done."
+          "hi": "आपने चारों कदम पूरे कर लिए। शाबाश।",
+          "en": "You finished all four steps. Well done.",
+          "mr": "तुम्ही चारही पायऱ्या पूर्ण केल्या. छान केलं.",
+          "pa": "ਤੁਸੀਂ ਚਾਰੇ ਕਦਮ ਪੂਰੇ ਕਰ ਲਏ। ਸ਼ਾਬਾਸ਼।",
+          "gu": "તમે ચારેય પગલાં પૂરાં કર્યાં. શાબાશ.",
+          "bn": "আপনি চারটি ধাপই শেষ করেছেন। বাহবা।"
+        }
+      }
+    },
+    {
+      "id": "pay-electricity-bill",
+      "title": {
+        "hi": "बिजली का बिल भरना",
+        "en": "Paying the electricity bill",
+        "mr": "वीजेचं बिल भरणं",
+        "pa": "ਬਿਜਲੀ ਦਾ ਬਿੱਲ ਭਰਨਾ",
+        "gu": "વીજળીનું બિલ ભરવું",
+        "bn": "বিদ্যুতের বিল দেওয়া"
+      },
+      "languages": [
+        "hi",
+        "en",
+        "mr",
+        "pa",
+        "gu",
+        "bn"
+      ],
+      "steps": [
+        {
+          "id": "check-bill",
+          "image": "/guides/bill/1-bill.png",
+          "target": {
+            "x": 50,
+            "y": 25.3,
+            "radius": 18
+          },
+          "title": {
+            "hi": "बिल देखिए",
+            "en": "Check the bill",
+            "mr": "बिल बघा",
+            "pa": "ਬਿੱਲ ਦੇਖੋ",
+            "gu": "બિલ જુઓ",
+            "bn": "বিল দেখুন"
+          },
+          "instruction": {
+            "hi": "ये आपका बिजली का बिल है। एक हज़ार तीन सौ चालीस रुपये, अठारह दिसंबर तक जमा करना है।",
+            "en": "This is your electricity bill. One thousand three hundred forty rupees, due by the eighteenth of December.",
+            "mr": "हे तुमचं वीजेचं बिल आहे. एक हजार तीनशे चाळीस रुपये, अठरा डिसेंबरपर्यंत भरायचे आहेत.",
+            "pa": "ਇਹ ਤੁਹਾਡਾ ਬਿਜਲੀ ਦਾ ਬਿੱਲ ਹੈ। ਇਕ ਹਜ਼ਾਰ ਤਿੰਨ ਸੌ ਚਾਲੀ ਰੁਪਏ, ਅਠਾਰਾਂ ਦਸੰਬਰ ਤੱਕ ਜਮ੍ਹਾਂ ਕਰਨੇ ਹਨ।",
+            "gu": "આ તમારું વીજળીનું બિલ છે. એક હજાર ત્રણસો ચાલીસ રૂપિયા, અઢાર ડિસેમ્બર સુધીમાં ભરવાના છે.",
+            "bn": "এটা আপনার বিদ্যুতের বিল। এক হাজার তিনশো চল্লিশ টাকা, আঠারো ডিসেম্বরের মধ্যে জমা দিতে হবে।"
+          }
+        },
+        {
+          "id": "pay-now",
+          "image": "/guides/bill/1-bill.png",
+          "target": {
+            "x": 50,
+            "y": 93.5,
+            "radius": 13
+          },
+          "title": {
+            "hi": "Pay now दबाइए",
+            "en": "Tap Pay now",
+            "mr": "Pay now दाबा",
+            "pa": "Pay now ਦਬਾਓ",
+            "gu": "Pay now દબાવો",
+            "bn": "Pay now চাপুন"
+          },
+          "instruction": {
+            "hi": "नीचे नीला Pay now बटन है। उसे दबाइए।",
+            "en": "The blue Pay now button is at the bottom. Tap it.",
+            "mr": "खाली निळं Pay now बटण आहे. ते दाबा.",
+            "pa": "ਹੇਠਾਂ ਨੀਲਾ Pay now ਬਟਨ ਹੈ। ਉਸ ਨੂੰ ਦਬਾਓ।",
+            "gu": "નીચે વાદળી Pay now બટન છે. એ દબાવો.",
+            "bn": "নিচে নীল Pay now বোতাম আছে। ওটা চাপুন।"
+          }
+        },
+        {
+          "id": "confirm",
+          "image": "/guides/bill/2-confirm.png",
+          "target": {
+            "x": 50,
+            "y": 93.5,
+            "radius": 13
+          },
+          "title": {
+            "hi": "जाँच कर दबाइए",
+            "en": "Check, then tap",
+            "mr": "बघून दाबा",
+            "pa": "ਦੇਖ ਕੇ ਦਬਾਓ",
+            "gu": "જોઈને દબાવો",
+            "bn": "দেখে চাপুন"
+          },
+          "instruction": {
+            "hi": "रकम और नंबर देख लीजिए। सब ठीक है तो नीचे Pay एक हज़ार तीन सौ चालीस दबाइए।",
+            "en": "Look at the amount and the consumer number. If they are right, tap Pay one thousand three hundred forty.",
+            "mr": "रक्कम आणि नंबर बघून घ्या. सगळं बरोबर असेल तर खाली Pay एक हजार तीनशे चाळीस दाबा.",
+            "pa": "ਰਕਮ ਅਤੇ ਨੰਬਰ ਦੇਖ ਲਓ। ਸਭ ਠੀਕ ਹੈ ਤਾਂ ਹੇਠਾਂ Pay ਇਕ ਹਜ਼ਾਰ ਤਿੰਨ ਸੌ ਚਾਲੀ ਦਬਾਓ।",
+            "gu": "રકમ અને નંબર જોઈ લો. બધું બરાબર હોય તો નીચે Pay એક હજાર ત્રણસો ચાલીસ દબાવો.",
+            "bn": "টাকার পরিমাণ আর নম্বর দেখে নিন। সব ঠিক থাকলে নিচে Pay এক হাজার তিনশো চল্লিশ চাপুন।"
+          }
+        },
+        {
+          "id": "receipt",
+          "image": "/guides/bill/3-success.png",
+          "target": {
+            "x": 50,
+            "y": 76.3,
+            "radius": 24.1
+          },
+          "title": {
+            "hi": "पैसे जमा हो गए",
+            "en": "Bill paid",
+            "mr": "बिल भरलं",
+            "pa": "ਬਿੱਲ ਭਰ ਗਿਆ",
+            "gu": "બિલ ભરાઈ ગયું",
+            "bn": "বিল জমা হয়েছে"
+          },
+          "instruction": {
+            "hi": "बिल जमा हो गया। यह पर्ची रसीद है, रेफरेंस बी एस सी एम नौ नौ तीन एक।",
+            "en": "The bill is paid. This slip is your receipt, reference B S C M nine nine three one.",
+            "mr": "बिल भरलं. ही पर्ची तुमची पावती आहे, रेफरन्स बी एस सी एम नऊ नऊ तीन एक.",
+            "pa": "ਬਿੱਲ ਭਰ ਗਿਆ। ਇਹ ਪਰਚੀ ਤੁਹਾਡੀ ਰਸੀਦ ਹੈ, ਰੈਫਰੈਂਸ ਬੀ ਐਸ ਸੀ ਐਮ ਨੌਂ ਨੌਂ ਤਿੰਨ ਇੱਕ।",
+            "gu": "બિલ ભરાઈ ગયું. આ પરચી તમારી રસીદ છે, રેફરન્સ બી એસ સી એમ નવ નવ ત્રણ એક.",
+            "bn": "বিল জমা হয়ে গেছে। এই কাগজটাই আপনার রসিদ, রেফারেন্স বি এস সি এম নয় নয় তিন এক।"
+          }
+        }
+      ],
+      "finish": {
+        "title": {
+          "hi": "गाइड पूरी हुई",
+          "en": "Guide complete",
+          "mr": "गाइड पूर्ण झाली",
+          "pa": "ਗਾਈਡ ਪੂਰੀ ਹੋਈ",
+          "gu": "ગાઇડ પૂરી થઈ",
+          "bn": "গাইড শেষ"
+        },
+        "instruction": {
+          "hi": "आपने चारों कदम पूरे कर लिए। शाबाश।",
+          "en": "You finished all four steps. Well done.",
+          "mr": "तुम्ही चारही पायऱ्या पूर्ण केल्या. छान केलं.",
+          "pa": "ਤੁਸੀਂ ਚਾਰੇ ਕਦਮ ਪੂਰੇ ਕਰ ਲਏ। ਸ਼ਾਬਾਸ਼।",
+          "gu": "તમે ચારેય પગલાં પૂરાં કર્યાં. શાબાશ.",
+          "bn": "আপনি চারটি ধাপই শেষ করেছেন। বাহবা।"
         }
       }
     }

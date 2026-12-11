@@ -1,36 +1,85 @@
 import raw from "@/data/steps.json";
 
-export const LANGUAGES = ["hi", "en"] as const;
+/** A language the guide can be shown and spoken in. All of it comes from data. */
+export type Language = {
+  code: string;
+  /** Shown on the language button. */
+  label: string;
+  /** BCP 47 tag handed to the browser's speech engine. */
+  speechLang: string;
+  /** Said plainly when the device has no voice for this language. */
+  voiceMissing: string;
+};
 
-export type Language = (typeof LANGUAGES)[number];
+export type LocalisedText = Record<string, string>;
 
-export type ScreenId = "amount" | "pin" | "success";
-
-export type LocalisedText = Record<Language, string>;
+/** Where the step points on its screenshot, as a percentage of the image. */
+export type StepTarget = {
+  /** Distance from the left edge, in percent of the image width. */
+  x: number;
+  /** Distance from the top edge, in percent of the image height. */
+  y: number;
+  /** Ring radius, in percent of the image width. Defaults to DEFAULT_RADIUS. */
+  radius?: number;
+};
 
 export type GuideStep = {
   id: string;
-  screen: ScreenId;
-  /** Value of the data-guide-target attribute on the element this step points at. */
-  target: string;
+  /** Screenshot shown inside the phone, served from /public. */
+  image: string;
+  target: StepTarget;
   title: LocalisedText;
   instruction: LocalisedText;
+  /** Optional pre-recorded voice per language; replaces the device voice. */
+  audio?: Record<string, string>;
 };
 
 export type Guide = {
   id: string;
   title: LocalisedText;
-  languages: Language[];
+  /** Language codes this guide has text for. */
+  languages: string[];
   steps: GuideStep[];
   finish: { title: LocalisedText; instruction: LocalisedText };
 };
 
 type GuideFile = {
+  defaultLanguage: string;
+  languages: Language[];
   defaultGuide: string;
   guides: Guide[];
 };
 
+export const DEFAULT_RADIUS = 18;
+
 const file = raw as unknown as GuideFile;
+
+export function getLanguages(): Language[] {
+  return file.languages;
+}
+
+export function getLanguage(code: string): Language {
+  const language = file.languages.find((candidate) => candidate.code === code);
+
+  if (!language) {
+    throw new Error(`data/steps.json has no language "${code}"`);
+  }
+
+  return language;
+}
+
+export function getDefaultLanguage(): string {
+  return file.defaultLanguage;
+}
+
+/** The languages one guide can be shown in, in the order the data lists them. */
+export function languagesFor(guide: Guide): Language[] {
+  return guide.languages.map(getLanguage);
+}
+
+export function getGuides(): Guide[] {
+  return file.guides;
+}
 
 export function getGuide(id: string): Guide | undefined {
   return file.guides.find((guide) => guide.id === id);
@@ -44,4 +93,9 @@ export function getDefaultGuide(): Guide {
   }
 
   return guide;
+}
+
+/** Text for a language, falling back to the guide's first language. */
+export function textFor(text: LocalisedText, language: string): string {
+  return text[language] ?? Object.values(text)[0] ?? "";
 }

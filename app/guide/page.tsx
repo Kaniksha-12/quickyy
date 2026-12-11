@@ -1,5 +1,6 @@
 import Link from "next/link";
 import GuideRunner from "@/components/guide/GuideRunner";
+import SyncBar from "@/components/SyncBar";
 import { getDefaultGuide, getDefaultLanguage, getGuides } from "@/lib/guides";
 
 export const metadata = {
@@ -26,6 +27,7 @@ export default function GuidePage() {
       </div>
 
       <div className="relative z-10 mt-8 sm:mt-10">
+        <SyncBar />
         <GuideRunner
           guides={getGuides()}
           initialGuideId={getDefaultGuide().id}

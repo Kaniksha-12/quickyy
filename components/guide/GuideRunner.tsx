@@ -5,6 +5,7 @@ import GuideSession from "@/components/guide/GuideSession";
 import { getLanguage, languagesFor, textFor, type Guide } from "@/lib/guides";
 import { deleteStoredGuide, hydrateStoredGuide, listStoredGuides } from "@/lib/local-guides";
 import { downloadJson, exportGuideFile, importGuideFile } from "@/lib/guide-transfer";
+import { SYNCED_EVENT, deleteRemote } from "@/lib/sync";
 
 export default function GuideRunner({
   guides,
@@ -50,8 +51,15 @@ export default function GuideRunner({
       if ([...guides, ...loaded].some((guide) => guide.id === wanted)) setGuideId(wanted);
     })();
 
+    function onSynced() {
+      void loadLocal();
+    }
+
+    window.addEventListener(SYNCED_EVENT, onSynced);
+
     return () => {
       alive = false;
+      window.removeEventListener(SYNCED_EVENT, onSynced);
       for (const url of urls.current) URL.revokeObjectURL(url);
     };
     // The sample guides and the starting language come from the server once.
@@ -77,6 +85,7 @@ export default function GuideRunner({
     }
 
     await deleteStoredGuide(id);
+    void deleteRemote(id);
     const loaded = await loadLocal();
 
     if (guideId === id) setGuideId(loaded[0]?.id ?? guides[0].id);

@@ -1,0 +1,379 @@
+import type { GuideStep } from "@/lib/guides";
+import { dataUrlToBlob, readAsDataUrl } from "@/lib/guide-transfer";
+import {
+  SCREEN_PREFIX,
+  getScreen,
+  getStoredGuide,
+  listStoredGuides,
+  putScreen,
+  saveStoredGuide,
+  type StoredGuide,
+} from "@/lib/local-guides";
+import { SYNC_CONFIGURED, supabase } from "@/lib/supabase/client";
+
+/** When each guide last agreed with the cloud, kept next to the guides. */
+const LAST_SYNC_KEY = "quickyy:sync:last-synced";
+
+/** A screenshot over this is not pushed; that guide simply stays local. */
+const MAX_SCREEN_BYTES = 2_000_000;
+
+/** Told to the guide list after a pull, so it can show what arrived. */
+export const SYNCED_EVENT = "quickyy:synced";
+
+export type SyncOutcome = {
+  status: "off" | "signed-out" | "done" | "failed";
+  pulled: number;
+  pushed: number;
+  /** Guides that could not be pushed, with the reason. */
+  skipped: string[];
+  message: string;
+};
+
+const OFF: SyncOutcome = {
+  status: "off",
+  pulled: 0,
+  pushed: 0,
+  skipped: [],
+  message: "Sync band hai. Guides sirf is device par hain.",
+};
+
+function messageOf(error: unknown): string {
+  return error instanceof Error ? error.message : "Kuch galat ho gaya.";
+}
+
+function readLastSynced(): Record<string, string> {
+  try {
+    const raw = window.localStorage.getItem(LAST_SYNC_KEY);
+    return raw ? (JSON.parse(raw) as Record<string, string>) : {};
+  } catch {
+    return {};
+  }
+}
+
+function writeLastSynced(map: Record<string, string>): void {
+  try {
+    window.localStorage.setItem(LAST_SYNC_KEY, JSON.stringify(map));
+  } catch {
+    // Private mode, or storage full. The guides themselves are still on disk.
+  }
+}
+
+function markSynced(id: string, iso: string): void {
+  const map = readLastSynced();
+  map[id] = iso;
+  writeLastSynced(map);
+}
+
+function forgetSynced(id: string): void {
+  const map = readLastSynced();
+  delete map[id];
+  writeLastSynced(map);
+}
+
+function time(value: string | null | undefined): number {
+  const ms = value ? Date.parse(value) : NaN;
+  return Number.isFinite(ms) ? ms : 0;
+}
+
+type StepRow = {
+  guide_id: string;
+  id: string;
+  position: number;
+  type: string;
+  title: Record<string, string> | null;
+  instruction: Record<string, string> | null;
+  spoken: Record<string, string> | null;
+  audio: Record<string, string> | null;
+  image: string;
+  detail_key: string | null;
+  value: string | null;
+  target: { x?: number; y?: number; radius?: number } | null;
+};
+
+type GuideRow = {
+  id: string;
+  title: Record<string, string> | null;
+  languages: string[] | null;
+  created_at: string | null;
+  updated_at: string | null;
+};
+
+function filled(map: Record<string, string> | null | undefined): Record<string, string> | undefined {
+  if (!map) return undefined;
+  const kept = Object.entries(map).filter(([, value]) => typeof value === "string" && value.trim().length > 0);
+  return kept.length > 0 ? Object.fromEntries(kept) : undefined;
+}
+
+/** The cloud row for one local step, screenshots carried inside the row. */
+async function stepRow(guideId: string, step: GuideStep, position: number): Promise<StepRow> {
+  let image = step.image;
+
+  if (image.startsWith(SCREEN_PREFIX)) {
+    const blob = await getScreen(image.slice(SCREEN_PREFIX.length));
+    if (!blob) throw new Error("Is guide ka ek screenshot is device par nahi mila.");
+    if (blob.size > MAX_SCREEN_BYTES) throw new Error("Ek screenshot sync ke liye bahut bada hai.");
+    image = await readAsDataUrl(blob);
+  }
+
+  return {
+    guide_id: guideId,
+    id: step.id,
+    position,
+    type: step.type === "type" ? "type" : "tap",
+    title: step.title ?? {},
+    instruction: step.instruction ?? {},
+    spoken: filled(step.spoken) ?? {},
+    audio: filled(step.audio) ?? {},
+    image,
+    detail_key: step.detail ?? null,
+    value: step.value ?? null,
+    target: {
+      x: step.target?.x ?? 50,
+      y: step.target?.y ?? 50,
+      radius: step.target?.radius,
+    },
+  };
+}
+
+/** Sends one guide up, replacing what the cloud has for it. Throws on failure. */
+export async function pushGuide(guide: StoredGuide): Promise<void> {
+  const client = supabase();
+  if (!client) return;
+
+  const rows: StepRow[] = [];
+  for (const [position, step] of guide.steps.entries()) {
+    rows.push(await stepRow(guide.id, step, position));
+  }
+
+  const { error: guideError } = await client.from("guides").upsert({
+    id: guide.id,
+    title: guide.title,
+    languages: guide.languages,
+    created_at: guide.createdAt,
+    updated_at: guide.updatedAt,
+  });
+  if (guideError) throw new Error(guideError.message);
+
+  if (rows.length > 0) {
+    const { error: stepError } = await client.from("guide_steps").upsert(rows);
+    if (stepError) throw new Error(stepError.message);
+  }
+
+  const keep = rows.map((row) => row.id);
+  const prune = client.from("guide_steps").delete().eq("guide_id", guide.id);
+  const { error: pruneError } =
+    keep.length === 0
+      ? await prune
+      : await prune.not("id", "in", `(${keep.map((id) => `"${id.replace(/"/g, "")}"`).join(",")})`);
+  if (pruneError) throw new Error(pruneError.message);
+
+  markSynced(guide.id, guide.updatedAt);
+}
+
+function localSteps(rows: StepRow[]): GuideStep[] {
+  return rows
+    .slice()
+    .sort((a, b) => a.position - b.position)
+    .map((row) => {
+      const target = row.target ?? {};
+      return {
+        id: row.id,
+        image: row.image,
+        target: {
+          x: Number(target.x ?? 50),
+          y: Number(target.y ?? 50),
+          ...(typeof target.radius === "number" ? { radius: target.radius } : {}),
+        },
+        title: row.title ?? {},
+        instruction: row.instruction ?? {},
+        ...(filled(row.spoken) ? { spoken: filled(row.spoken) } : {}),
+        ...(filled(row.audio) ? { audio: filled(row.audio) } : {}),
+        ...(row.type === "type" ? { type: "type" as const } : {}),
+        ...(row.detail_key ? { detail: row.detail_key } : {}),
+        ...(row.value ? { value: row.value } : {}),
+      };
+    });
+}
+
+/** Puts a screenshot carried in the cloud row into this device's store. */
+async function localImage(guideId: string, row: StepRow): Promise<string> {
+  if (!row.image.startsWith("data:")) return row.image;
+
+  const screenId = `${guideId}-${row.id}`;
+  await putScreen(screenId, await dataUrlToBlob(row.image));
+  return `${SCREEN_PREFIX}${screenId}`;
+}
+
+/**
+ * Brings down every guide that changed in the cloud and this device has not
+ * touched since. Local wins when both sides moved, so nothing made here is lost.
+ */
+export async function pullGuides(): Promise<number> {
+  const client = supabase();
+  if (!client) return 0;
+
+  const { data: guides, error } = await client
+    .from("guides")
+    .select("id, title, languages, created_at, updated_at")
+    .order("updated_at", { ascending: false });
+  if (error) throw new Error(error.message);
+
+  const rows = (guides ?? []) as GuideRow[];
+  if (rows.length === 0) return 0;
+
+  const { data: steps, error: stepError } = await client
+    .from("guide_steps")
+    .select("guide_id, id, position, type, title, instruction, spoken, audio, image, detail_key, value, target")
+    .in("guide_id", rows.map((row) => row.id))
+    .order("position", { ascending: true });
+  if (stepError) throw new Error(stepError.message);
+
+  const allSteps = (steps ?? []) as StepRow[];
+  const lastSynced = readLastSynced();
+  let applied = 0;
+
+  for (const row of rows) {
+    const local = await getStoredGuide(row.id);
+    const last = time(lastSynced[row.id]);
+    const localChanged = !local || time(local.updatedAt) > last;
+    const cloudChanged = time(row.updated_at) > last;
+
+    if (local && !(cloudChanged && !localChanged)) continue;
+
+    const mine: StepRow[] = [];
+    for (const step of allSteps) {
+      if (step.guide_id !== row.id) continue;
+      mine.push({ ...step, image: await localImage(row.id, step) });
+    }
+
+    await saveStoredGuide({
+      id: row.id,
+      title: row.title ?? {},
+      languages: row.languages ?? Object.keys(row.title ?? {}),
+      steps: localSteps(mine),
+      // The details block never leaves the device, so a pull keeps what is here.
+      details: local?.details ?? [],
+      createdAt: row.created_at ?? new Date().toISOString(),
+      updatedAt: row.updated_at ?? new Date().toISOString(),
+    });
+
+    markSynced(row.id, row.updated_at ?? "");
+    applied += 1;
+  }
+
+  return applied;
+}
+
+/** One full pass: pull what changed, then push what changed here. */
+export async function syncNow(): Promise<SyncOutcome> {
+  if (!SYNC_CONFIGURED) return OFF;
+
+  const client = supabase();
+  if (!client) return OFF;
+
+  const { data } = await client.auth.getSession();
+  if (!data.session) {
+    return {
+      status: "signed-out",
+      pulled: 0,
+      pushed: 0,
+      skipped: [],
+      message: "Sync band hai. Sign in kijiye to guides doosre device par bhi milenge.",
+    };
+  }
+
+  let pulled = 0;
+  try {
+    pulled = await pullGuides();
+  } catch (error) {
+    // The person gets a plain line; the reason is for whoever is debugging.
+    console.warn("quickyy sync: could not reach the cloud", error);
+    return {
+      status: "failed",
+      pulled: 0,
+      pushed: 0,
+      skipped: [],
+      message: "Cloud se kuch nahi aaya. Guides is device par safe hain.",
+    };
+  }
+
+  const skipped: string[] = [];
+  let pushed = 0;
+  const lastSynced = readLastSynced();
+
+  for (const guide of await listStoredGuides()) {
+    if (time(guide.updatedAt) <= time(lastSynced[guide.id])) continue;
+
+    try {
+      await pushGuide(guide);
+      pushed += 1;
+    } catch (error) {
+      skipped.push(`${guide.id}: ${messageOf(error)}`);
+    }
+  }
+
+  const message =
+    pulled === 0 && pushed === 0
+      ? "Sab sync hai."
+      : `${pulled > 0 ? `${pulled} guide cloud se aaye. ` : ""}${pushed > 0 ? `${pushed} guide cloud par gaye.` : ""}`.trim();
+
+  return { status: "done", pulled, pushed, skipped, message };
+}
+
+/** After a save: the local copy is already written, this only updates the cloud. */
+export async function pushAfterSave(id: string): Promise<void> {
+  if (!SYNC_CONFIGURED) return;
+
+  const client = supabase();
+  if (!client) return;
+
+  const { data } = await client.auth.getSession();
+  if (!data.session) return;
+
+  const guide = await getStoredGuide(id);
+  if (!guide) return;
+
+  try {
+    await pushGuide(guide);
+  } catch {
+    // The guide is saved here. The next sync will try again.
+  }
+}
+
+/** When a guide is deleted here, take it off the cloud too. */
+export async function deleteRemote(id: string): Promise<void> {
+  if (!SYNC_CONFIGURED) return;
+
+  const client = supabase();
+  if (!client) return;
+
+  const { data } = await client.auth.getSession();
+  if (!data.session) return;
+
+  try {
+    const { error } = await client.from("guides").delete().eq("id", id);
+    if (!error) forgetSynced(id);
+  } catch {
+    // Offline: the row stays in the cloud and the next pull would bring it back.
+  }
+}
+
+/** Magic link only: no passwords anywhere in this app. */
+export async function signInWithEmail(email: string): Promise<string> {
+  const client = supabase();
+  if (!client) throw new Error("Is build mein cloud sync set nahi hai.");
+
+  const { error } = await client.auth.signInWithOtp({
+    email,
+    options: { emailRedirectTo: `${window.location.origin}/create` },
+  });
+  if (error) throw new Error(error.message);
+
+  return "Link bhej diya. Mail kholiye, link par tap kijiye, phir sync chalu ho jayega.";
+}
+
+export async function signOutNow(): Promise<void> {
+  const client = supabase();
+  if (!client) return;
+  await client.auth.signOut();
+}

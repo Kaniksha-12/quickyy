@@ -1,4 +1,5 @@
 import GuideEditor from "@/components/create/GuideEditor";
+import SyncBar from "@/components/SyncBar";
 import { getLanguages } from "@/lib/guides";
 
 export const metadata = {
@@ -15,6 +16,7 @@ export default function CreatePage() {
       />
 
       <div className="relative z-10">
+        <SyncBar />
         <GuideEditor languages={getLanguages()} />
       </div>
     </main>

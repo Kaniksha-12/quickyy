@@ -13,6 +13,7 @@ import {
   putScreen,
   saveStoredGuide,
 } from "@/lib/local-guides";
+import { pushAfterSave } from "@/lib/sync";
 
 /** The two languages every step has to be written in. */
 const REQUIRED = ["hi", "en"];
@@ -344,6 +345,7 @@ export default function GuideEditor({ languages }: { languages: Language[] }) {
       updatedAt: now,
     });
 
+    void pushAfterSave(id);
     router.push(`/guide?guide=${id}`);
   }
 

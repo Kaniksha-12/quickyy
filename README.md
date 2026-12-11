@@ -150,6 +150,25 @@ so the ring lands in the same place at any screen size. The editor uses the same
 maths: a pointer position becomes a percentage of the image's own box, which is
 why a marker placed on a laptop rings the right spot on a phone.
 
+## Cloud sync (optional)
+
+With no environment variables the app runs exactly as before: every guide lives
+in this browser's IndexedDB and nothing leaves the device. To sync guides
+between devices, make a Supabase project, run `Docs/supabase-schema.sql` in its
+SQL Editor, then put the project URL and the publishable key in `.env.local`:
+
+```
+NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=sb_publishable_...
+```
+
+Sign-in is an email magic link, no passwords. Without signing in, sync is off
+and a plain line says so. The guide's details block (name, date of birth,
+address) never syncs: it stays in this browser, which is what the app promises.
+
+Only the publishable key belongs in the browser. A service role key must never
+be put in `.env.local` or anywhere in this repo.
+
 ## What comes next
 
 - A shareable link so the guide opens on the parent's phone without a file

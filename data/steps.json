@@ -3,9 +3,11 @@
   "languages": [
     {
       "code": "hi",
-      "label": "हिंदी",
+      "label": "Hinglish",
       "speechLang": "hi-IN",
-      "voiceMissing": "इस डिवाइस में हिंदी की आवाज़ नहीं है, इसलिए यह कदम बोला नहीं जा सकता। शब्द नीचे लिखे हैं।"
+      "voiceMissing": "Is device mein Hindi ki awaaz nahi hai, isliye ye kadam bol nahi sakta. Shabd neeche likhe hain.",
+      "voiceMissingSpoken": "इस डिवाइस में हिंदी की आवाज़ नहीं है, इसलिए यह कदम बोला नहीं जा सकता। शब्द नीचे लिखे हैं।",
+      "needsSpokenText": true
     },
     {
       "code": "en",
@@ -43,7 +45,7 @@
     {
       "id": "send-money-upi",
       "title": {
-        "hi": "UPI से पैसे भेजना",
+        "hi": "UPI se paise bhejna",
         "en": "Sending money with UPI",
         "mr": "UPI ने पैसे पाठवणे",
         "pa": "UPI ਨਾਲ ਪੈਸੇ ਭੇਜਣਾ",
@@ -68,7 +70,7 @@
             "radius": 18
           },
           "title": {
-            "hi": "रकम",
+            "hi": "Rakam",
             "en": "Amount",
             "mr": "रक्कम",
             "pa": "ਰਕਮ",
@@ -76,12 +78,15 @@
             "bn": "টাকার পরিমাণ"
           },
           "instruction": {
-            "hi": "जितने पैसे भेजने हैं, उतने यहाँ लिखो।",
+            "hi": "Jitne paise bhejne hain, utne yahan likho.",
             "en": "Type the amount you want to send.",
             "mr": "जितके पैसे पाठवायचे आहेत, तितके इथे लिहा.",
             "pa": "ਜਿੰਨੇ ਪੈਸੇ ਭੇਜਣੇ ਹਨ, ਓਨੇ ਇੱਥੇ ਲਿਖੋ।",
             "gu": "જેટલા પૈસા મોકલવા છે, એટલા અહીં લખો.",
             "bn": "যত টাকা পাঠাতে চান, ততটা এখানে লিখুন।"
+          },
+          "spoken": {
+            "hi": "जितने पैसे भेजने हैं, उतने यहाँ लिखो।"
           }
         },
         {
@@ -93,7 +98,7 @@
             "radius": 13
           },
           "title": {
-            "hi": "Continue दबाओ",
+            "hi": "Continue dabao",
             "en": "Continue",
             "mr": "Continue दाबा",
             "pa": "Continue ਦਬਾਓ",
@@ -101,12 +106,15 @@
             "bn": "Continue চাপুন"
           },
           "instruction": {
-            "hi": "अब नीचे वाला बड़ा बटन दबाओ, Continue।",
+            "hi": "Ab neeche wala bada button dabao, Continue.",
             "en": "Now tap the big button below, Continue.",
             "mr": "आता खालचं मोठं बटण दाबा, Continue.",
             "pa": "ਹੁਣ ਹੇਠਾਂ ਵਾਲਾ ਵੱਡਾ ਬਟਨ ਦਬਾਓ, Continue।",
             "gu": "હવે નીચેનું મોટું બટન દબાવો, Continue.",
             "bn": "এখন নিচের বড় বোতামটা চাপুন, Continue।"
+          },
+          "spoken": {
+            "hi": "अब नीचे वाला बड़ा बटन दबाओ, Continue।"
           }
         },
         {
@@ -118,7 +126,7 @@
             "radius": 20
           },
           "title": {
-            "hi": "PIN डालो",
+            "hi": "PIN daalo",
             "en": "Enter your PIN",
             "mr": "PIN टाका",
             "pa": "PIN ਪਾਓ",
@@ -126,12 +134,15 @@
             "bn": "PIN দিন"
           },
           "instruction": {
-            "hi": "अब अपना UPI PIN डालो। ये किसी को मत बताना, बैंक वाला भी नहीं मांगेगा।",
+            "hi": "Ab apna UPI PIN daalo. Ye kisi ko mat batana, bank wala bhi nahi maangega.",
             "en": "Now enter your UPI PIN. Never share it with anyone, not even your bank.",
             "mr": "आता तुमचा UPI PIN टाका. हा कोणालाही सांगू नका, बँकचे लोकही विचारणार नाहीत.",
             "pa": "ਹੁਣ ਆਪਣਾ UPI PIN ਪਾਓ। ਇਹ ਕਿਸੇ ਨੂੰ ਨਾ ਦੱਸੋ, ਬੈਂਕ ਵਾਲੇ ਵੀ ਨਹੀਂ ਮੰਗਣਗੇ।",
             "gu": "હવે તમારો UPI PIN નાખો. આ કોઈને ન કહો, બેંકવાળા પણ નહીં માંગે.",
             "bn": "এখন আপনার UPI PIN দিন। এটা কাউকে বলবেন না, ব্যাঙ্কের লোকও চাইবে না।"
+          },
+          "spoken": {
+            "hi": "अब अपना UPI PIN डालो। ये किसी को मत बताना, बैंक वाला भी नहीं मांगेगा।"
           }
         },
         {
@@ -143,7 +154,7 @@
             "radius": 13
           },
           "title": {
-            "hi": "हो गया",
+            "hi": "Ho gaya",
             "en": "Done",
             "mr": "झालं",
             "pa": "ਹੋ ਗਿਆ",
@@ -151,18 +162,21 @@
             "bn": "হয়ে গেছে"
           },
           "instruction": {
-            "hi": "हो गया। पैसे चले गए। नीचे लिखा है कितने गए, एक बार देख लो।",
+            "hi": "Ho gaya. Paise chale gaye. Neeche likha hai kitne gaye, ek baar dekh lo.",
             "en": "Done, the money has been sent. Check the amount below.",
             "mr": "झालं. पैसे गेले. खाली किती गेले ते लिहिलंय, एकदा बघा.",
             "pa": "ਹੋ ਗਿਆ। ਪੈਸੇ ਚਲੇ ਗਏ। ਹੇਠਾਂ ਲਿਖਿਆ ਹੈ ਕਿੰਨੇ ਗਏ, ਇੱਕ ਵਾਰ ਦੇਖ ਲਓ।",
             "gu": "થઈ ગયું. પૈસા ગયા. નીચે લખ્યું છે કેટલા ગયા, એક વાર જોઈ લો.",
             "bn": "হয়ে গেছে। টাকা চলে গেছে। নিচে লেখা আছে কত গেছে, একবার দেখে নিন।"
+          },
+          "spoken": {
+            "hi": "हो गया। पैसे चले गए। नीचे लिखा है कितने गए, एक बार देख लो।"
           }
         }
       ],
       "finish": {
         "title": {
-          "hi": "गाइड पूरी हुई",
+          "hi": "Guide poori hui",
           "en": "Guide complete",
           "mr": "गाइड पूर्ण झाली",
           "pa": "ਗਾਈਡ ਪੂਰੀ ਹੋਈ",
@@ -170,19 +184,22 @@
           "bn": "গাইড শেষ"
         },
         "instruction": {
-          "hi": "आपने चारों कदम पूरे कर लिए। शाबाश।",
+          "hi": "Aapne chaaron kadam poore kar liye. Shaabaash.",
           "en": "You finished all four steps. Well done.",
           "mr": "तुम्ही चारही पायऱ्या पूर्ण केल्या. छान केलं.",
           "pa": "ਤੁਸੀਂ ਚਾਰੇ ਕਦਮ ਪੂਰੇ ਕਰ ਲਏ। ਸ਼ਾਬਾਸ਼।",
           "gu": "તમે ચારેય પગલાં પૂરાં કર્યાં. શાબાશ.",
           "bn": "আপনি চারটি ধাপই শেষ করেছেন। বাহবা।"
+        },
+        "spoken": {
+          "hi": "आपने चारों कदम पूरे कर लिए। शाबाश।"
         }
       }
     },
     {
       "id": "pay-electricity-bill",
       "title": {
-        "hi": "बिजली का बिल भरना",
+        "hi": "Bijli ka bill bharna",
         "en": "Paying the electricity bill",
         "mr": "वीजेचं बिल भरणं",
         "pa": "ਬਿਜਲੀ ਦਾ ਬਿੱਲ ਭਰਨਾ",
@@ -207,7 +224,7 @@
             "radius": 18
           },
           "title": {
-            "hi": "बिल देखिए",
+            "hi": "Bill dekhiye",
             "en": "Check the bill",
             "mr": "बिल बघा",
             "pa": "ਬਿੱਲ ਦੇਖੋ",
@@ -215,12 +232,15 @@
             "bn": "বিল দেখুন"
           },
           "instruction": {
-            "hi": "ये आपका बिजली का बिल है। एक हज़ार तीन सौ चालीस रुपये, अठारह दिसंबर तक जमा करना है।",
+            "hi": "Ye aapka bijli ka bill hai. Ek hazaar teen sau chaalees rupaye, athaarah December tak jama karna hai.",
             "en": "This is your electricity bill. One thousand three hundred forty rupees, due by the eighteenth of December.",
             "mr": "हे तुमचं वीजेचं बिल आहे. एक हजार तीनशे चाळीस रुपये, अठरा डिसेंबरपर्यंत भरायचे आहेत.",
             "pa": "ਇਹ ਤੁਹਾਡਾ ਬਿਜਲੀ ਦਾ ਬਿੱਲ ਹੈ। ਇਕ ਹਜ਼ਾਰ ਤਿੰਨ ਸੌ ਚਾਲੀ ਰੁਪਏ, ਅਠਾਰਾਂ ਦਸੰਬਰ ਤੱਕ ਜਮ੍ਹਾਂ ਕਰਨੇ ਹਨ।",
             "gu": "આ તમારું વીજળીનું બિલ છે. એક હજાર ત્રણસો ચાલીસ રૂપિયા, અઢાર ડિસેમ્બર સુધીમાં ભરવાના છે.",
             "bn": "এটা আপনার বিদ্যুতের বিল। এক হাজার তিনশো চল্লিশ টাকা, আঠারো ডিসেম্বরের মধ্যে জমা দিতে হবে।"
+          },
+          "spoken": {
+            "hi": "ये आपका बिजली का बिल है। एक हज़ार तीन सौ चालीस रुपये, अठारह दिसंबर तक जमा करना है।"
           }
         },
         {
@@ -232,7 +252,7 @@
             "radius": 13
           },
           "title": {
-            "hi": "Pay now दबाइए",
+            "hi": "Pay now dabaiye",
             "en": "Tap Pay now",
             "mr": "Pay now दाबा",
             "pa": "Pay now ਦਬਾਓ",
@@ -240,12 +260,15 @@
             "bn": "Pay now চাপুন"
           },
           "instruction": {
-            "hi": "नीचे नीला Pay now बटन है। उसे दबाइए।",
+            "hi": "Neeche neela Pay now button hai. Use dabaiye.",
             "en": "The blue Pay now button is at the bottom. Tap it.",
             "mr": "खाली निळं Pay now बटण आहे. ते दाबा.",
             "pa": "ਹੇਠਾਂ ਨੀਲਾ Pay now ਬਟਨ ਹੈ। ਉਸ ਨੂੰ ਦਬਾਓ।",
             "gu": "નીચે વાદળી Pay now બટન છે. એ દબાવો.",
             "bn": "নিচে নীল Pay now বোতাম আছে। ওটা চাপুন।"
+          },
+          "spoken": {
+            "hi": "नीचे नीला Pay now बटन है। उसे दबाइए।"
           }
         },
         {
@@ -257,7 +280,7 @@
             "radius": 13
           },
           "title": {
-            "hi": "जाँच कर दबाइए",
+            "hi": "Jaanch kar dabaiye",
             "en": "Check, then tap",
             "mr": "बघून दाबा",
             "pa": "ਦੇਖ ਕੇ ਦਬਾਓ",
@@ -265,12 +288,15 @@
             "bn": "দেখে চাপুন"
           },
           "instruction": {
-            "hi": "रकम और नंबर देख लीजिए। सब ठीक है तो नीचे Pay एक हज़ार तीन सौ चालीस दबाइए।",
+            "hi": "Rakam aur number dekh lijiye. Sab theek hai to neeche Pay ek hazaar teen sau chaalees dabaiye.",
             "en": "Look at the amount and the consumer number. If they are right, tap Pay one thousand three hundred forty.",
             "mr": "रक्कम आणि नंबर बघून घ्या. सगळं बरोबर असेल तर खाली Pay एक हजार तीनशे चाळीस दाबा.",
             "pa": "ਰਕਮ ਅਤੇ ਨੰਬਰ ਦੇਖ ਲਓ। ਸਭ ਠੀਕ ਹੈ ਤਾਂ ਹੇਠਾਂ Pay ਇਕ ਹਜ਼ਾਰ ਤਿੰਨ ਸੌ ਚਾਲੀ ਦਬਾਓ।",
             "gu": "રકમ અને નંબર જોઈ લો. બધું બરાબર હોય તો નીચે Pay એક હજાર ત્રણસો ચાલીસ દબાવો.",
             "bn": "টাকার পরিমাণ আর নম্বর দেখে নিন। সব ঠিক থাকলে নিচে Pay এক হাজার তিনশো চল্লিশ চাপুন।"
+          },
+          "spoken": {
+            "hi": "रकम और नंबर देख लीजिए। सब ठीक है तो नीचे Pay एक हज़ार तीन सौ चालीस दबाइए।"
           }
         },
         {
@@ -282,7 +308,7 @@
             "radius": 24.1
           },
           "title": {
-            "hi": "पैसे जमा हो गए",
+            "hi": "Paise jama ho gaye",
             "en": "Bill paid",
             "mr": "बिल भरलं",
             "pa": "ਬਿੱਲ ਭਰ ਗਿਆ",
@@ -290,18 +316,21 @@
             "bn": "বিল জমা হয়েছে"
           },
           "instruction": {
-            "hi": "बिल जमा हो गया। यह पर्ची रसीद है, रेफरेंस बी एस सी एम नौ नौ तीन एक।",
+            "hi": "Bill jama ho gaya. Ye parchi raseed hai, reference B S C M nau nau teen ek.",
             "en": "The bill is paid. This slip is your receipt, reference B S C M nine nine three one.",
             "mr": "बिल भरलं. ही पर्ची तुमची पावती आहे, रेफरन्स बी एस सी एम नऊ नऊ तीन एक.",
             "pa": "ਬਿੱਲ ਭਰ ਗਿਆ। ਇਹ ਪਰਚੀ ਤੁਹਾਡੀ ਰਸੀਦ ਹੈ, ਰੈਫਰੈਂਸ ਬੀ ਐਸ ਸੀ ਐਮ ਨੌਂ ਨੌਂ ਤਿੰਨ ਇੱਕ।",
             "gu": "બિલ ભરાઈ ગયું. આ પરચી તમારી રસીદ છે, રેફરન્સ બી એસ સી એમ નવ નવ ત્રણ એક.",
             "bn": "বিল জমা হয়ে গেছে। এই কাগজটাই আপনার রসিদ, রেফারেন্স বি এস সি এম নয় নয় তিন এক।"
+          },
+          "spoken": {
+            "hi": "बिल जमा हो गया। यह पर्ची रसीद है, रेफरेंस बी एस सी एम नौ नौ तीन एक।"
           }
         }
       ],
       "finish": {
         "title": {
-          "hi": "गाइड पूरी हुई",
+          "hi": "Guide poori hui",
           "en": "Guide complete",
           "mr": "गाइड पूर्ण झाली",
           "pa": "ਗਾਈਡ ਪੂਰੀ ਹੋਈ",
@@ -309,12 +338,15 @@
           "bn": "গাইড শেষ"
         },
         "instruction": {
-          "hi": "आपने चारों कदम पूरे कर लिए। शाबाश।",
+          "hi": "Aapne chaaron kadam poore kar liye. Shaabaash.",
           "en": "You finished all four steps. Well done.",
           "mr": "तुम्ही चारही पायऱ्या पूर्ण केल्या. छान केलं.",
           "pa": "ਤੁਸੀਂ ਚਾਰੇ ਕਦਮ ਪੂਰੇ ਕਰ ਲਏ। ਸ਼ਾਬਾਸ਼।",
           "gu": "તમે ચારેય પગલાં પૂરાં કર્યાં. શાબાશ.",
           "bn": "আপনি চারটি ধাপই শেষ করেছেন। বাহবা।"
+        },
+        "spoken": {
+          "hi": "आपने चारों कदम पूरे कर लिए। शाबाश।"
         }
       }
     }

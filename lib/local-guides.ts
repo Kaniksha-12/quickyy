@@ -161,11 +161,12 @@ export async function hydrateStoredGuide(guide: StoredGuide): Promise<{ guide: G
       steps,
       source: "local",
       finish: {
-        title: { hi: "हो गया", en: "All done" },
+        title: { hi: "Ho gaya", en: "All done" },
         instruction: {
-          hi: "बस, यह काम पूरा हुआ। कुछ और सीखना हो तो नीचे से दूसरा गाइड चुन लीजिए।",
+          hi: "Bas, yeh kaam poora hua. Kuch aur seekhna ho to neeche se doosra guide chun lijiye.",
           en: "That is the whole task. Pick another guide below whenever you want.",
         },
+        spoken: { hi: "बस, यह काम पूरा हुआ। कुछ और सीखना हो तो नीचे से दूसरा गाइड चुन लीजिए।" },
       },
     },
     urls,

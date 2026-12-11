@@ -5,7 +5,7 @@ import Image from "next/image";
 import PhoneShell from "@/components/PhoneShell";
 import HighlightOverlay from "@/components/guide/HighlightOverlay";
 import { useStepSpeech } from "@/hooks/useStepSpeech";
-import { textFor, type Guide, type Language } from "@/lib/guides";
+import { speechFor, textFor, type Guide, type Language } from "@/lib/guides";
 
 export default function GuideSession({
   guide,
@@ -29,8 +29,13 @@ export default function GuideSession({
   const voice = describeVoice(language);
   const spokenKey = useRef("");
 
-  const speechText = textFor(
+  const shownText = textFor(
     finished ? guide.finish.instruction : step.instruction,
+    language.code,
+  );
+  const speechText = speechFor(
+    finished ? guide.finish.instruction : step.instruction,
+    finished ? guide.finish.spoken : step.spoken,
     language.code,
   );
   const audioUrl = finished ? null : step.audio?.[language.code];
@@ -172,7 +177,7 @@ export default function GuideSession({
             lang={language.code}
             className="mt-3 text-[26px] leading-[1.35] font-medium text-cream sm:text-[28px]"
           >
-            {speechText}
+            {shownText}
           </p>
           {voice.note ? (
             <p aria-live="polite" lang={language.code} className="mt-4 text-base text-clay/90">

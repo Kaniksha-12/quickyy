@@ -23,6 +23,11 @@ Day 2 is the guide engine. It does not care what the phone task is.
 - Adding a language is a data change: add an entry to `languages` (code, button
   label, speech tag, and the line shown when the device has no such voice) and
   the text for it to each step
+- Hinglish is written the way the family speaks: the line on screen is Roman,
+  and each step also carries `spoken` in Devanagari, because a Hindi voice
+  reading Roman letters says them with English sounds. The screen shows one
+  string and the voice reads the other. A language whose voice reads the same
+  script it is written in needs no `spoken` entry
 - `components/guide/GuideSession.tsx` walks the guide: next, back, "Step 2 of 4",
   a finish state, mute, repeat, and a language button for every language in the
   data, one tap away
@@ -54,7 +59,9 @@ Day 3 is the editor, so a new task never needs a code change.
   through the same `GuideSession`. Edit and delete only touch her own copy; the
   two sample guides stay server-side in `data/steps.json`
 - A step missing a language falls back to the English line, and to any language
-  that was filled in, so a half-written guide never shows a blank step
+  that was filled in, so a half-written guide never shows a blank step. For
+  Hinglish the editor has two boxes, what she reads on screen and what the voice
+  says, and the second one uses the first when left empty
 - Export writes one JSON file with the screenshots inlined, and import reads it
   back on another device: a guide made on a laptop plays on the phone
 

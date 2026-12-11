@@ -9,6 +9,13 @@ export type Language = {
   speechLang: string;
   /** Said plainly when the device has no voice for this language. */
   voiceMissing: string;
+  /** The same line in the script the voice reads, when it is written differently. */
+  voiceMissingSpoken?: string;
+  /**
+   * True when the words on screen are written in a different script than the
+   * one the voice reads, so a step carries a spoken line of its own.
+   */
+  needsSpokenText?: boolean;
 };
 
 export type LocalisedText = Record<string, string>;
@@ -30,6 +37,11 @@ export type GuideStep = {
   target: StepTarget;
   title: LocalisedText;
   instruction: LocalisedText;
+  /**
+   * What the voice reads, per language, when the script on screen is not the
+   * script the voice needs. Missing means the screen text is spoken as it is.
+   */
+  spoken?: LocalisedText;
   /** Optional pre-recorded voice per language; replaces the device voice. */
   audio?: Record<string, string>;
 };
@@ -40,7 +52,7 @@ export type Guide = {
   /** Language codes this guide has text for. */
   languages: string[];
   steps: GuideStep[];
-  finish: { title: LocalisedText; instruction: LocalisedText };
+  finish: { title: LocalisedText; instruction: LocalisedText; spoken?: LocalisedText };
   /** Where the guide came from: the sample data, or one she made on her own device. */
   source?: "sample" | "local";
 };
@@ -95,6 +107,21 @@ export function getDefaultGuide(): Guide {
   }
 
   return guide;
+}
+
+/**
+ * The words the voice reads: the step's own spoken line when it has one, and
+ * the words on screen when it does not.
+ */
+export function speechFor(
+  shown: LocalisedText,
+  spoken: LocalisedText | undefined,
+  language: string,
+): string {
+  const own = spoken?.[language];
+  if (own && own.trim().length > 0) return own;
+
+  return textFor(shown, language);
 }
 
 /**

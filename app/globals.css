@@ -29,3 +29,55 @@ body {
   background-color: var(--color-clay);
   color: #2a1810;
 }
+
+/* Guide highlight: a ring around the current step's target, with the rest of
+   the phone screen dimmed by a very large spread shadow. */
+.guide-spotlight {
+  position: absolute;
+  border-radius: 18px;
+  box-shadow:
+    0 0 0 3px var(--color-clay),
+    0 0 0 9999px rgb(20 17 16 / 0.45);
+  transition:
+    top 220ms ease,
+    left 220ms ease,
+    width 220ms ease,
+    height 220ms ease;
+}
+
+.guide-pulse {
+  position: absolute;
+  border-radius: 22px;
+  border: 2px solid var(--color-clay);
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes guide-pulse {
+    0% {
+      opacity: 0.9;
+      transform: scale(0.99);
+    }
+    70% {
+      opacity: 0;
+      transform: scale(1.045);
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+
+  .guide-pulse {
+    animation: guide-pulse 2.2s ease-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guide-spotlight {
+    transition: none;
+  }
+
+  .guide-pulse {
+    display: none;
+  }
+}

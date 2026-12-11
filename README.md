@@ -1,5 +1,7 @@
 # quickyy
 
+![quickyy: a guide, one step at a time](Docs/demo.gif)
+
 Step-by-step phone guidance for older adults, in their own language.
 
 A younger family member sets the steps up once. The older person then follows them on a phone screen: one step highlighted at a time, each one spoken out loud in the language they think in.

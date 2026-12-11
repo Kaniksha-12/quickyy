@@ -1,0 +1,100 @@
+import type { Guide } from "@/lib/guides";
+import { DEFAULT_FINISH, getStoredGuide } from "@/lib/local-guides";
+import { SYNC_CONFIGURED, supabase } from "@/lib/supabase/client";
+import { pushGuide, stepsFromRows, type StepRow } from "@/lib/sync";
+
+/** The link that plays a published guide for anyone, signed in or not. */
+export function shareLink(id: string): string {
+  return `${window.location.origin}/g/${id}`;
+}
+
+/** Puts the guide in the cloud as it is now, then opens it to anyone with the link. */
+export async function publishGuide(id: string): Promise<string> {
+  const client = supabase();
+  if (!SYNC_CONFIGURED || !client) {
+    throw new Error("Share karne ke liye cloud sync set hona chahiye.");
+  }
+
+  const { data } = await client.auth.getSession();
+  if (!data.session) throw new Error("Share karne ke liye pehle sign in kijiye.");
+
+  const guide = await getStoredGuide(id);
+  if (!guide) throw new Error("Yeh guide is device par nahi mila.");
+
+  // The cloud copy has to be current before anyone opens the link.
+  await pushGuide(guide);
+
+  const { error } = await client.from("guides").update({ published: true }).eq("id", id);
+  if (error) throw new Error(error.message);
+
+  return shareLink(id);
+}
+
+/** Closes the link for everyone, straight away. */
+export async function unpublishGuide(id: string): Promise<void> {
+  const client = supabase();
+  if (!SYNC_CONFIGURED || !client) throw new Error("Cloud sync set nahi hai.");
+
+  const { data } = await client.auth.getSession();
+  if (!data.session) throw new Error("Link band karne ke liye pehle sign in kijiye.");
+
+  const { error } = await client.from("guides").update({ published: false }).eq("id", id);
+  if (error) throw new Error(error.message);
+}
+
+/** Whether this guide can be read by anyone right now. */
+export async function isPublished(id: string): Promise<boolean> {
+  const client = supabase();
+  if (!SYNC_CONFIGURED || !client) return false;
+
+  const { data, error } = await client.from("guides").select("published").eq("id", id).limit(1);
+  if (error) return false;
+
+  return Boolean(data?.[0]?.published);
+}
+
+export type PublicGuideResult =
+  | { kind: "off" }
+  | { kind: "missing" }
+  | { kind: "ready"; guide: Guide };
+
+/**
+ * Reads a published guide the way a stranger's phone would: no session, only
+ * what the anon policy allows. The details block is never part of this.
+ */
+export async function fetchPublishedGuide(id: string): Promise<PublicGuideResult> {
+  const client = supabase();
+  if (!SYNC_CONFIGURED || !client) return { kind: "off" };
+
+  const { data: rows, error } = await client
+    .from("guides")
+    .select("id, title, languages")
+    .eq("id", id)
+    .eq("published", true)
+    .limit(1);
+
+  if (error) throw new Error(error.message);
+
+  const row = rows?.[0];
+  if (!row) return { kind: "missing" };
+
+  const { data: steps, error: stepError } = await client
+    .from("guide_steps")
+    .select("guide_id, id, position, type, title, instruction, spoken, audio, image, detail_key, value, target")
+    .eq("guide_id", id)
+    .order("position", { ascending: true });
+
+  if (stepError) throw new Error(stepError.message);
+
+  const guide: Guide = {
+    id: row.id,
+    title: row.title ?? {},
+    languages: (row.languages as string[] | null) ?? Object.keys(row.title ?? {}),
+    steps: stepsFromRows((steps ?? []) as StepRow[]),
+    finish: DEFAULT_FINISH,
+    // Nothing of the owner's own details travels with a shared guide.
+    details: [],
+  };
+
+  return { kind: "ready", guide };
+}

@@ -6,6 +6,7 @@ import { getLanguage, languagesFor, textFor, type Guide } from "@/lib/guides";
 import { deleteStoredGuide, hydrateStoredGuide, listStoredGuides } from "@/lib/local-guides";
 import { downloadJson, exportGuideFile, importGuideFile } from "@/lib/guide-transfer";
 import { SYNCED_EVENT, deleteRemote } from "@/lib/sync";
+import ShareControl from "@/components/ShareControl";
 
 export default function GuideRunner({
   guides,
@@ -211,6 +212,7 @@ export default function GuideRunner({
                 >
                   Delete
                 </button>
+                <ShareControl id={option.id} />
               </li>
             ))}
           </ul>

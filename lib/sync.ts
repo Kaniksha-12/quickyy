@@ -75,7 +75,7 @@ function time(value: string | null | undefined): number {
   return Number.isFinite(ms) ? ms : 0;
 }
 
-type StepRow = {
+export type StepRow = {
   guide_id: string;
   id: string;
   position: number;
@@ -170,7 +170,7 @@ export async function pushGuide(guide: StoredGuide): Promise<void> {
   markSynced(guide.id, guide.updatedAt);
 }
 
-function localSteps(rows: StepRow[]): GuideStep[] {
+export function stepsFromRows(rows: StepRow[]): GuideStep[] {
   return rows
     .slice()
     .sort((a, b) => a.position - b.position)
@@ -250,7 +250,7 @@ export async function pullGuides(): Promise<number> {
       id: row.id,
       title: row.title ?? {},
       languages: row.languages ?? Object.keys(row.title ?? {}),
-      steps: localSteps(mine),
+      steps: stepsFromRows(mine),
       // The details block never leaves the device, so a pull keeps what is here.
       details: local?.details ?? [],
       createdAt: row.created_at ?? new Date().toISOString(),

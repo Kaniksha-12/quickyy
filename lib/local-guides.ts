@@ -1,5 +1,15 @@
 import type { Guide, GuideDetail, GuideStep } from "@/lib/guides";
 
+/** The closing words every guide ends on, until a guide carries its own. */
+export const DEFAULT_FINISH = {
+  title: { hi: "Ho gaya", en: "All done" },
+  instruction: {
+    hi: "Bas, yeh kaam poora hua. Kuch aur seekhna ho to neeche se doosra guide chun lijiye.",
+    en: "That is the whole task. Pick another guide below whenever you want.",
+  },
+  spoken: { hi: "बस, यह काम पूरा हुआ। कुछ और सीखना हो तो नीचे से दूसरा गाइड चुन लीजिए।" },
+};
+
 /** A screenshot stored in IndexedDB is referenced from a step by this prefix. */
 export const SCREEN_PREFIX = "screen:";
 
@@ -163,14 +173,7 @@ export async function hydrateStoredGuide(guide: StoredGuide): Promise<{ guide: G
       steps,
       source: "local",
       details: guide.details ?? [],
-      finish: {
-        title: { hi: "Ho gaya", en: "All done" },
-        instruction: {
-          hi: "Bas, yeh kaam poora hua. Kuch aur seekhna ho to neeche se doosra guide chun lijiye.",
-          en: "That is the whole task. Pick another guide below whenever you want.",
-        },
-        spoken: { hi: "बस, यह काम पूरा हुआ। कुछ और सीखना हो तो नीचे से दूसरा गाइड चुन लीजिए।" },
-      },
+      finish: DEFAULT_FINISH,
     },
     urls,
   };

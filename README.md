@@ -39,6 +39,25 @@ Day 2 is the guide engine. It does not care what the phone task is.
   screens) and paying an electricity bill (placeholder screenshots). The engine
   treats both the same way
 
+Day 3 is the editor, so a new task never needs a code change.
+
+- `/create` is one screen: name the guide, add the screenshots in order, tap the
+  screenshot to place the marker (drag to move it, a slider for the ring size),
+  and write the line in each of the six languages. Hindi and English are the two
+  that must be filled in; the rest can wait
+- A saved guide lives in the browser, in IndexedDB: `guides` holds the guide
+  (title, languages, steps, timestamps) and `screens` holds the screenshot blobs,
+  so both survive a reload. Steps keep the exact shape the runner already reads,
+  with the screenshot as a `screen:<id>` reference that becomes a blob URL while
+  the guide is on screen
+- Her guides show up in the same picker as the samples, marked "mine", and play
+  through the same `GuideSession`. Edit and delete only touch her own copy; the
+  two sample guides stay server-side in `data/steps.json`
+- A step missing a language falls back to the English line, and to any language
+  that was filled in, so a half-written guide never shows a blank step
+- Export writes one JSON file with the screenshots inlined, and import reads it
+  back on another device: a guide made on a laptop plays on the phone
+
 Everything is dummy data. No payments, no bank, no backend.
 
 ## Run it
@@ -51,6 +70,7 @@ npm run dev
 - Landing page: http://localhost:3000
 - Phone demo: http://localhost:3000/demo
 - Guided demo: http://localhost:3000/guide (two sample guides, six languages)
+- Make a guide: http://localhost:3000/create
 
 Production build:
 
@@ -59,17 +79,19 @@ npm run build
 npm start
 ```
 
-## How the guide is wired
+## How a step is wired
 
-A step finds its target by the `data-guide-target` attribute on the mock
-screen, so the guide data never has to know about CSS classes or element order.
-The runner also drives which mock screen is showing, and tapping a real button
-inside the phone moves the guide to the matching step.
+Each step carries a screenshot and a spot on it, as percentages of the picture
+itself. The runner draws the picture with `object-contain`, works out the
+picture's own box inside the phone screen, and puts the ring at that percentage,
+so the ring lands in the same place at any screen size. The editor uses the same
+maths: a pointer position becomes a percentage of the image's own box, which is
+why a marker placed on a laptop rings the right spot on a phone.
 
 ## What comes next
 
-- A setup view where the family member records the steps
-- A shareable link so the guide opens on the parent's phone
+- A shareable link so the guide opens on the parent's phone without a file
+- Recording her own voice for a step instead of the device voice
 
 ## Stack
 

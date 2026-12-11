@@ -92,15 +92,24 @@ export default function GuideSession({
     <div className="flex w-full flex-col items-center gap-10 lg:flex-row lg:items-start lg:justify-center lg:gap-14">
       <PhoneShell>
         <div className="relative h-full w-full">
-          <Image
-            data-guide-image
-            src={step.image}
-            alt=""
-            fill
-            sizes="(max-width: 640px) 320px, 360px"
-            priority
-            className="object-contain"
-          />
+          {step.image.startsWith("blob:") ? (
+            <img
+              data-guide-image
+              src={step.image}
+              alt=""
+              className="absolute inset-0 h-full w-full object-contain"
+            />
+          ) : (
+            <Image
+              data-guide-image
+              src={step.image}
+              alt=""
+              fill
+              sizes="(max-width: 640px) 320px, 360px"
+              priority
+              className="object-contain"
+            />
+          )}
           <HighlightOverlay target={finished ? null : step.target} />
         </div>
       </PhoneShell>

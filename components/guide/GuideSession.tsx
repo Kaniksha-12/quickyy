@@ -190,7 +190,7 @@ export default function GuideSession({
               className="object-contain"
             />
           )}
-          <HighlightOverlay target={finished ? null : step.target} />
+          <HighlightOverlay target={finished ? null : step.target ?? null} />
         </div>
       </PhoneShell>
 

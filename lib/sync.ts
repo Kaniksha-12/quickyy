@@ -127,11 +127,7 @@ async function stepRow(guideId: string, step: GuideStep, position: number): Prom
     image,
     detail_key: step.detail ?? null,
     value: step.value ?? null,
-    target: {
-      x: step.target?.x ?? 50,
-      y: step.target?.y ?? 50,
-      radius: step.target?.radius,
-    },
+    target: step.target ? { x: step.target.x, y: step.target.y, radius: step.target.radius } : null,
   };
 }
 
@@ -175,15 +171,18 @@ export function stepsFromRows(rows: StepRow[]): GuideStep[] {
     .slice()
     .sort((a, b) => a.position - b.position)
     .map((row) => {
-      const target = row.target ?? {};
+      const marked =
+        row.target && typeof row.target.x === "number" && typeof row.target.y === "number"
+          ? {
+              x: row.target.x,
+              y: row.target.y,
+              ...(typeof row.target.radius === "number" ? { radius: row.target.radius } : {}),
+            }
+          : null;
       return {
         id: row.id,
         image: row.image,
-        target: {
-          x: Number(target.x ?? 50),
-          y: Number(target.y ?? 50),
-          ...(typeof target.radius === "number" ? { radius: target.radius } : {}),
-        },
+        ...(marked ? { target: marked } : {}),
         title: row.title ?? {},
         instruction: row.instruction ?? {},
         ...(filled(row.spoken) ? { spoken: filled(row.spoken) } : {}),

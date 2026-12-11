@@ -46,7 +46,8 @@ type Draft = {
   screenId: string;
   url: string;
   blob: Blob;
-  target: StepTarget;
+  /** null until she marks the spot on the screenshot. */
+  target: StepTarget | null;
   label: string;
   instruction: Record<string, string>;
   spoken: Record<string, string>;
@@ -100,7 +101,7 @@ export default function GuideEditor({ languages }: { languages: Language[] }) {
           screenId,
           url,
           blob,
-          target: step.target,
+          target: step.target ?? null,
           label: firstText(step.title),
           instruction: step.instruction,
           spoken: step.spoken ?? {},
@@ -157,7 +158,7 @@ export default function GuideEditor({ languages }: { languages: Language[] }) {
         screenId,
         url,
         blob: file,
-        target: { x: 50, y: 50, radius: DEFAULT_RADIUS },
+        target: null,
         label: "",
         instruction: {},
         spoken: {},
@@ -181,14 +182,16 @@ export default function GuideEditor({ languages }: { languages: Language[] }) {
     const y = clampPercent(((event.clientY - box.top) / box.height) * 100);
 
     setSteps((current) =>
-      current.map((step) => (step.key === key ? { ...step, target: { ...step.target, x, y } } : step)),
+      current.map((step) =>
+        step.key === key ? { ...step, target: { x, y, radius: step.target?.radius ?? DEFAULT_RADIUS } } : step,
+      ),
     );
   }
 
   function setRadius(key: string, radius: number) {
     clearProblems();
     setSteps((current) =>
-      current.map((step) => (step.key === key ? { ...step, target: { ...step.target, radius } } : step)),
+      current.map((step) => (step.key === key && step.target ? { ...step, target: { ...step.target, radius } } : step)),
     );
   }
 
@@ -289,6 +292,10 @@ export default function GuideEditor({ languages }: { languages: Language[] }) {
         }
       }
 
+      if (!step.target) {
+        found.push(`Step ${index + 1}: tap the screenshot to mark the spot she should tap.`);
+      }
+
       for (const code of REQUIRED) {
         if ((step.instruction[code] ?? "").trim().length === 0) {
           const label = languages.find((language) => language.code === code)?.label ?? code;
@@ -317,11 +324,15 @@ export default function GuideEditor({ languages }: { languages: Language[] }) {
       steps: steps.map((step, index) => ({
         id: `step-${index + 1}`,
         image: `${SCREEN_PREFIX}${step.screenId}`,
-        target: {
-          x: round(step.target.x),
-          y: round(step.target.y),
-          radius: step.target.radius ?? DEFAULT_RADIUS,
-        },
+        ...(step.target
+          ? {
+              target: {
+                x: round(step.target.x),
+                y: round(step.target.y),
+                radius: step.target.radius ?? DEFAULT_RADIUS,
+              },
+            }
+          : {}),
         title: Object.fromEntries(
           languages.map((language) => [language.code, step.label.trim() || `Step ${index + 1}`]),
         ),
@@ -440,7 +451,7 @@ export default function GuideEditor({ languages }: { languages: Language[] }) {
       ) : null}
 
       {steps.map((step, index) => {
-        const radius = step.target.radius ?? DEFAULT_RADIUS;
+        const radius = step.target?.radius ?? DEFAULT_RADIUS;
 
         return (
           <section
@@ -509,18 +520,30 @@ export default function GuideEditor({ languages }: { languages: Language[] }) {
                     }}
                     className="w-full touch-none select-none rounded-xl"
                   />
-                  <div
-                    data-step-ring
-                    data-x={round(step.target.x)}
-                    data-y={round(step.target.y)}
-                    aria-hidden
-                    className="pointer-events-none absolute aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-clay bg-clay/20"
-                    style={{
-                      left: `${step.target.x}%`,
-                      top: `${step.target.y}%`,
-                      width: `${radius * 2}%`,
-                    }}
-                  />
+                  {step.target ? (
+                    <div
+                      data-step-ring
+                      data-x={round(step.target.x)}
+                      data-y={round(step.target.y)}
+                      aria-hidden
+                      className="pointer-events-none absolute aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-clay bg-clay/20"
+                      style={{
+                        left: `${step.target.x}%`,
+                        top: `${step.target.y}%`,
+                        width: `${radius * 2}%`,
+                      }}
+                    />
+                  ) : (
+                    <div
+                      data-step-unset
+                      aria-hidden
+                      className="pointer-events-none absolute inset-0 flex items-center justify-center rounded-xl border-2 border-dashed border-clay/70 bg-black/45"
+                    >
+                      <span className="rounded-full bg-clay px-3 py-1 text-sm font-semibold text-[#2a1810]">
+                        Tap the spot
+                      </span>
+                    </div>
+                  )}
                 </div>
 
                 <label className="mt-3 flex flex-col gap-1">
@@ -539,8 +562,10 @@ export default function GuideEditor({ languages }: { languages: Language[] }) {
               </div>
 
               <div className="flex flex-1 flex-col gap-3">
-                <p className="text-sm text-cream/45">
-                  Tap or drag on the screenshot to place the marker.
+                <p data-step-hint className="text-sm text-cream/45">
+                  {step.target
+                    ? "Tap or drag on the screenshot to move the marker."
+                    : "No spot marked yet. Tap the screenshot where she should tap, or this step cannot be saved."}
                 </p>
 
                 <label className="flex flex-col gap-1">

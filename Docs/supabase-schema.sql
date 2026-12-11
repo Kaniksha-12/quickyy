@@ -26,13 +26,15 @@ create table if not exists public.guide_steps (
   image       text not null,
   detail_key  text,
   value       text,
-  target      jsonb not null default '{"x": 50, "y": 50, "radius": 18}'::jsonb,
+  target      jsonb,
   primary key (guide_id, id)
 );
 
--- Where the ring points on the screenshot, in percent of the image.
-alter table public.guide_steps
-  add column if not exists target jsonb not null default '{"x": 50, "y": 50, "radius": 18}'::jsonb;
+-- Where the ring points on the screenshot, in percent of the image. NULL means
+-- nobody marked a spot, and then the app draws no ring at all.
+alter table public.guide_steps add column if not exists target jsonb;
+alter table public.guide_steps alter column target drop default;
+alter table public.guide_steps alter column target drop not null;
 
 -- 3. The details block: name, date of birth, address and the labelled slots.
 create table if not exists public.guide_details (

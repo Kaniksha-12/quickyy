@@ -50,7 +50,11 @@ export type GuideStep = {
   id: string;
   /** Screenshot shown inside the phone, served from /public. */
   image: string;
-  target: StepTarget;
+  /**
+   * Where the ring goes. Absent means nobody marked a spot yet, and then no
+   * ring is drawn: a ring in the wrong place is worse than no ring.
+   */
+  target?: StepTarget;
   title: LocalisedText;
   instruction: LocalisedText;
   /**

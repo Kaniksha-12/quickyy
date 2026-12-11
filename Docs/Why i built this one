@@ -1,0 +1,56 @@
+
+*Inspiration*
+We're living in a time where technology is moving faster than ever. What used to take development teams months to build can now be done in hours. But while technology is becoming easier to create, is it becoming easier for everyone to use?
+
+As more essential parts of our lives move online, from banking and shopping to healthcare appointments and government services, we're unintentionally leaving millions of people behind.
+
+And one group feels this more than most: older adults.
+
+Imagine your parent trying to refill a prescription online. The website has changed, the buttons have moved, and they're unsure what to click next.
+
+So they call you.
+
+You walk them through it over the phone. A few days later, it happens again. Maybe it's paying a bill, booking an appointment, or signing into an account. For many families, becoming their parents' personal tech support has become part of everyday life.
+
+The problem isn't that older adults can't learn technology. It's that technology rarely teaches them in a way that works for them.
+
+Research supports this. Nielsen Norman Group's 2013 study found that adults aged 65 and older completed 55.3% of web tasks, compared with 74.5% for adults aged 21–55. Pew Research Center found that 77% of adults aged 65 and older would need someone to walk them through learning a new device.
+
+Traditional solutions offer lengthy tutorials, videos, or generic instructions. But when someone is stuck on a specific button, they don't need a 20-minute video. They need someone to show them exactly what to do next.
+
+That's why we built Quickyy.
+
+We wanted to turn the knowledge of someone you trust into reusable, personalized guidance, helping older adults navigate the internet independently without having to call someone every time they get stuck.
+
+Because technology should bring people together, not leave them behind.
+
+*What it does*
+Quickyy is an intelligent, interactive browser companion that helps older adults navigate the internet independently, confidently, and safely.
+
+Teach once, repeat independently.
+
+A family member opens Quickyy and records themselves completing a task, such as refilling a prescription online. Quickyy remembers the sequence of buttons and actions, but never records what someone types. Password and payment fields are marked "type this yourself".
+
+Later, their parent can simply open Quickyy and say, "I need to refill my prescription."
+
+A friendly little narwhal appears on the screen, swims to the correct button, and points at it with its horn. A voice explains what to do next. When the person clicks, Quickyy automatically guides them to the next step.
+
+Users can speak naturally to Quickyy using commands like:
+
+"Say that again." "Next." "Go back." "Stop." More than just replaying instructions.
+
+Websites change, and people don't always know what to do next. With Gemini, users can ask questions like "Where do I sign in?" or "How do I pay?"
+
+Gemini analyzes the current webpage, identifies the relevant button or field, and directs Quickyy where to point. When payment is involved, Quickyy reminds users to check that they're on a trusted website before entering card details.
+
+Accessibility means being there when someone needs help.
+
+Quickyy supports Spanish voice interaction. We demonstrated this by opening a phishing email and asking, "¿Es este correo una estafa?" Quickyy analyzed the page and explained the warning signs aloud in Spanish.
+
+If someone gets stuck, they can say "I'm stuck". Quickyy asks permission to contact their trusted family member, then sends an email explaining which task they were completing and where they stopped. It can also offer to contact their helper after repeated missed clicks.
+
+A small Quickyy floats along the bottom of every webpage, making help accessible whenever it's needed.
+
+It's not another chatbot that simply tells you what to do. It's an interactive tutor that shows you exactly where to go, one step at a time.
+
+---

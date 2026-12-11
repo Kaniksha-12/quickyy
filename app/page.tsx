@@ -50,13 +50,11 @@ const STATS = [
     figure: "55.3%",
     body: "website ke kaam 65 saal se badi umar ke log poore kar paate hain, jabki 21 se 55 saal walon ka 74.5% hota hai.",
     source: "Nielsen Norman Group, 2013",
-    href: "https://www.nngroup.com/articles/usability-for-senior-citizens/",
   },
   {
     figure: "77%",
     body: "65 saal se badi umar ke log kehte hain ki naya device chalane ke liye unhe kisi ka saath chahiye.",
     source: "Pew Research Center, 2014",
-    href: "https://www.pewresearch.org/internet/2014/04/03/older-adults-and-technology-use/",
   },
 ];
 
@@ -133,24 +131,24 @@ export default function Home() {
           <div className="mx-auto w-full max-w-[360px]">
             <div className="relative rounded-[2.2rem] border border-white/10 bg-[#211d1a] p-2.5 shadow-[0_40px_90px_-40px_rgba(0,0,0,0.9)]">
               <div className="relative overflow-hidden rounded-[1.9rem] bg-cream">
-                <div className="relative aspect-[760/1484] w-full">
+                <div className="relative aspect-[1014/1980] w-full">
                   <Image
                     src="/guides/upi/1-amount.png"
                     alt=""
                     fill
                     sizes="(max-width: 640px) 320px, 360px"
-                    className="object-cover"
+                    className="object-contain"
                     priority
                   />
                   <span
                     aria-hidden
                     data-hero-ring
-                    className="hero-ring absolute left-1/2 top-[53%] aspect-square w-[34%] -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-clay bg-clay/20"
+                    className="hero-ring absolute left-1/2 top-[62%] aspect-square w-[34%] -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-clay bg-clay/20"
                   />
                 </div>
               </div>
             </div>
-            <div className="relative -mt-6 ml-2 max-w-[280px] rounded-2xl border border-clay/40 bg-ink-2/95 px-4 py-3 text-base leading-snug text-cream shadow-lg">
+            <div className="relative ml-2 mt-3 max-w-[280px] rounded-2xl border border-clay/40 bg-ink-2/95 px-4 py-3 text-base leading-snug text-cream shadow-lg">
               <span className="text-clay">Quickyy:</span> “Rakam wale khaane mein 1,250 likho, phir neeche
               Continue dabao.”
             </div>
@@ -258,14 +256,7 @@ export default function Home() {
               <article data-stat-card className="h-full rounded-2xl border border-white/10 bg-white/[0.04] p-6">
                 <p className="font-display text-5xl tracking-tight text-clay">{stat.figure}</p>
                 <p className="mt-3 text-base leading-relaxed text-cream/70">{stat.body}</p>
-                <a
-                  href={stat.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-3 inline-block text-sm text-cream/45 underline decoration-white/20 underline-offset-4 hover:text-cream/70"
-                >
-                  {stat.source}
-                </a>
+                <p className="mt-3 text-sm text-cream/45">{stat.source}</p>
               </article>
             </Reveal>
           ))}

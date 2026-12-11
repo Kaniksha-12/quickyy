@@ -1,0 +1,72 @@
+{
+  "defaultGuide": "send-money-upi",
+  "guides": [
+    {
+      "id": "send-money-upi",
+      "title": {
+        "hi": "UPI से पैसे भेजना",
+        "en": "Sending money with UPI"
+      },
+      "languages": ["hi", "en"],
+      "steps": [
+        {
+          "id": "check-amount",
+          "screen": "amount",
+          "target": "amount-card",
+          "title": { "hi": "रकम देखिए", "en": "Check the amount" },
+          "instruction": {
+            "hi": "यहाँ रकम लिखी है, एक हज़ार दो सौ पचास रुपये, रमेश कुमार को। ठीक लगे तो आगे बढ़िए।",
+            "en": "This is the amount: one thousand two hundred fifty rupees, going to Ramesh Kumar. If it looks right, go ahead."
+          }
+        },
+        {
+          "id": "tap-continue",
+          "screen": "amount",
+          "target": "amount-continue",
+          "title": { "hi": "Continue दबाइए", "en": "Tap Continue" },
+          "instruction": {
+            "hi": "नीचे काला Continue बटन है। उसे दबाइए।",
+            "en": "The black Continue button is at the bottom. Tap it."
+          }
+        },
+        {
+          "id": "enter-pin",
+          "screen": "pin",
+          "target": "pin-keypad",
+          "title": { "hi": "PIN डालिए", "en": "Enter your PIN" },
+          "instruction": {
+            "hi": "अब अपना छह अंकों का UPI PIN डालिए। यह PIN किसी को न बताइए।",
+            "en": "Now type your six digit UPI PIN. Never share this PIN with anyone."
+          }
+        },
+        {
+          "id": "tap-pay",
+          "screen": "pin",
+          "target": "pin-pay",
+          "title": { "hi": "Pay दबाइए", "en": "Tap Pay" },
+          "instruction": {
+            "hi": "PIN भरने के बाद नीचे Pay लिखा बटन दबाइए।",
+            "en": "Once the six digits are in, tap the Pay button at the bottom."
+          }
+        },
+        {
+          "id": "check-receipt",
+          "screen": "success",
+          "target": "success-summary",
+          "title": { "hi": "पैसे चले गए", "en": "Money sent" },
+          "instruction": {
+            "hi": "पैसे चले गए। यह पर्ची आपकी रसीद है, रेफरेंस नंबर चार चार सात एक, आठ आठ दो शून्य।",
+            "en": "The money has gone through. This slip is your receipt, reference number four four seven one, eight eight two zero."
+          }
+        }
+      ],
+      "finish": {
+        "title": { "hi": "गाइड पूरी हुई", "en": "Guide complete" },
+        "instruction": {
+          "hi": "आपने पाँचों कदम पूरे कर लिए। शाबाश।",
+          "en": "You finished all five steps. Well done."
+        }
+      }
+    }
+  ]
+}

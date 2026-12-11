@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import PhoneShell from "@/components/PhoneShell";
 import HighlightOverlay from "@/components/guide/HighlightOverlay";
+import HelpRequest from "@/components/guide/HelpRequest";
 import { useStepSpeech } from "@/hooks/useStepSpeech";
 import { useVoiceCommands } from "@/hooks/useVoiceCommands";
 import { VOICE_COMMANDS, voiceHelp, voiceLabels, type VoiceCommand } from "@/lib/voice-commands";
@@ -400,6 +401,14 @@ export default function GuideSession({
             </button>
           </div>
         ) : null}
+
+        <HelpRequest
+          guide={guide}
+          guideTitle={textFor(guide.title, language.code)}
+          stepTitle={textFor(step.title, language.code)}
+          stepNumber={stepIndex + 1}
+          languageCode={language.code}
+        />
 
         <p className="mt-4 text-sm text-cream/35">
           {speaking ? "Speaking now." : "Tap Repeat any time you want to hear the step again."}

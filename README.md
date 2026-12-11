@@ -49,6 +49,24 @@ Day 2 is the guide engine. It does not care what the phone task is.
   button. No bank or company branding anywhere. The first two are written in all
   six languages; the six newer ones carry Hinglish and English
 
+Day 6 is the escape hatch: "Main atak gayi", the button for the moment the
+guide is not enough.
+
+- Every step carries a large "Main atak gayi" button. It asks once, in plain
+  Hinglish, whether to message the helper who set the guide up, and it never
+  does anything without that yes
+- On confirm it opens a `wa.me` link for the helper's number with a short
+  message ready: the guide's name, the step number and title, the person's name
+  and a plain request for help. There is no backend and no account: WhatsApp
+  opens with the text in the box and she presses Send. The app says the message
+  is ready, never that it was sent
+- The helper's name and number are saved once in the guide's details, on this
+  device only. Without a number the button says so plainly and points at the
+  editor, with a note that the number never leaves the phone
+- `lib/help-message.ts` holds the message, the Indian mobile number check and
+  the wa.me link; `components/guide/HelpRequest.tsx` owns the asking, the
+  opening and the honest wording
+
 Day 5 is hands-free control: someone stuck on a step can say what they need.
 
 - A microphone button on the guide screen turns on voice commands. It is off by

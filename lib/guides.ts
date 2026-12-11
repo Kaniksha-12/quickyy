@@ -41,6 +41,8 @@ export type Guide = {
   languages: string[];
   steps: GuideStep[];
   finish: { title: LocalisedText; instruction: LocalisedText };
+  /** Where the guide came from: the sample data, or one she made on her own device. */
+  source?: "sample" | "local";
 };
 
 type GuideFile = {
@@ -95,7 +97,17 @@ export function getDefaultGuide(): Guide {
   return guide;
 }
 
-/** Text for a language, falling back to the guide's first language. */
+/**
+ * Text for a language. A half-filled guide never shows a blank step, so an
+ * empty line falls back to English, then to whatever language was filled in.
+ */
 export function textFor(text: LocalisedText, language: string): string {
-  return text[language] ?? Object.values(text)[0] ?? "";
+  const exact = text[language];
+  if (exact && exact.trim().length > 0) return exact;
+
+  const english = text.en;
+  if (english && english.trim().length > 0) return english;
+
+  const any = Object.values(text).find((value) => value && value.trim().length > 0);
+  return any ?? "";
 }

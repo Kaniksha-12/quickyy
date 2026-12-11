@@ -349,6 +349,742 @@
           "hi": "आपने चारों कदम पूरे कर लिए। शाबाश।"
         }
       }
+    },
+    {
+      "id": "mobile-recharge",
+      "title": {
+        "hi": "Mobile recharge karna",
+        "en": "Recharging a mobile"
+      },
+      "languages": [
+        "hi",
+        "en"
+      ],
+      "steps": [
+        {
+          "id": "1-number-value",
+          "image": "/guides/recharge/1-number.png",
+          "target": {
+            "x": 50,
+            "y": 20.12,
+            "radius": 17.8
+          },
+          "title": {
+            "hi": "Number check karo",
+            "en": "Check the number"
+          },
+          "instruction": {
+            "hi": "Pehle dekho ki upar 98765 43210 aapka number hai. Galat ho to peeche jaakar badal lo.",
+            "en": "First check that 98765 43210 is your number. If it is wrong, go back and change it."
+          },
+          "spoken": {
+            "hi": "पहले देखो कि ऊपर नौ आठ सात छह पाँच चार तीन दो एक शून्य, आपका नंबर है। गलत हो तो पीछे जाकर बदल लो।"
+          }
+        },
+        {
+          "id": "1-number-primary",
+          "image": "/guides/recharge/1-number.png",
+          "target": {
+            "x": 50,
+            "y": 93.13,
+            "radius": 13
+          },
+          "title": {
+            "hi": "Plans kholo",
+            "en": "Open the plans"
+          },
+          "instruction": {
+            "hi": "Number sahi hai to neeche kaala button dabao, See plans. Aage plan ki list khulegi.",
+            "en": "If the number is right, tap the black button, See plans. The list of plans opens next."
+          },
+          "spoken": {
+            "hi": "नंबर सही है तो नीचे काला बटन दबाओ, सी प्लान्स। आगे प्लान की लिस्ट खुलेगी।"
+          }
+        },
+        {
+          "id": "2-plans-row0",
+          "image": "/guides/recharge/2-plans.png",
+          "target": {
+            "x": 50,
+            "y": 17.49,
+            "radius": 11.7
+          },
+          "title": {
+            "hi": "₹239 plan chuno",
+            "en": "Pick the ₹239 plan"
+          },
+          "instruction": {
+            "hi": "Sabse upar wala plan ₹239 ka hai: 28 din, roz 1.5 GB. Yahi dabao.",
+            "en": "The top plan is ₹239: 28 days, 1.5 GB a day. Tap that one."
+          },
+          "spoken": {
+            "hi": "सबसे ऊपर वाला प्लान दो सौ उनतालीस रुपये का है: अट्ठाईस दिन, रोज़ डेढ़ जीबी। यही दबाओ।"
+          }
+        },
+        {
+          "id": "3-pin-keypad",
+          "image": "/guides/recharge/3-pin.png",
+          "target": {
+            "x": 50,
+            "y": 40.63,
+            "radius": 20
+          },
+          "title": {
+            "hi": "UPI PIN daalo",
+            "en": "Enter the UPI PIN"
+          },
+          "instruction": {
+            "hi": "Ab UPI PIN daalo. Paisa isi waqt katega, ₹239. PIN kisi ko mat batana, bank wala bhi nahi maangega.",
+            "en": "Now enter the UPI PIN. The money leaves right now, ₹239. Never share the PIN, not even with the bank."
+          },
+          "spoken": {
+            "hi": "अब यूपीआई पिन डालो। पैसा इसी वक़्त कटेगा, दो सौ उनतालीस रुपये। पिन किसी को मत बताना, बैंक वाला भी नहीं माँगेगा।"
+          }
+        },
+        {
+          "id": "4-done-valid",
+          "image": "/guides/recharge/4-done.png",
+          "target": {
+            "x": 50,
+            "y": 44.14,
+            "radius": 11
+          },
+          "title": {
+            "hi": "Recharge ki jaanch",
+            "en": "Check the recharge"
+          },
+          "instruction": {
+            "hi": "Ho gaya. Neeche \"Valid till\" dekho, 8 January tak recharge chalu hai. Nova ka message aayega, use delete mat karna.",
+            "en": "Done. Look at \"Valid till\": the recharge runs until 8 January. Nova will send a message, do not delete it."
+          },
+          "spoken": {
+            "hi": "हो गया। नीचे वैलिड टिल देखो, आठ जनवरी तक रिचार्ज चालू है। नोवा का मैसेज आएगा, उसे डिलीट मत करना।"
+          }
+        }
+      ],
+      "finish": {
+        "title": {
+          "hi": "Guide poori hui",
+          "en": "Guide complete"
+        },
+        "instruction": {
+          "hi": "Recharge ho gaya. Plan aur validity ek baar dekh lena.",
+          "en": "The recharge is done. Check the plan and the validity once."
+        },
+        "spoken": {
+          "hi": "रिचार्ज हो गया। प्लान और वैलिडिटी एक बार देख लेना।"
+        }
+      }
+    },
+    {
+      "id": "gas-cylinder",
+      "title": {
+        "hi": "Gas cylinder book karna",
+        "en": "Booking a gas cylinder"
+      },
+      "languages": [
+        "hi",
+        "en"
+      ],
+      "steps": [
+        {
+          "id": "1-book-value",
+          "image": "/guides/gas/1-book.png",
+          "target": {
+            "x": 50,
+            "y": 20.12,
+            "radius": 17.8
+          },
+          "title": {
+            "hi": "Consumer number dekho",
+            "en": "Check the consumer number"
+          },
+          "instruction": {
+            "hi": "Upar jo consumer number hai, 1234 5678 9012, wo aapke gas connection ka hai. Sahi ho to aage badho.",
+            "en": "The consumer number on top, 1234 5678 9012, is your gas connection. If it is right, carry on."
+          },
+          "spoken": {
+            "hi": "ऊपर जो कंज़्यूमर नंबर है, एक दो तीन चार, पाँच छह सात आठ, नौ शून्य एक दो, वो आपके गैस कनेक्शन का है। सही हो तो आगे बढ़ो।"
+          }
+        },
+        {
+          "id": "1-book-primary",
+          "image": "/guides/gas/1-book.png",
+          "target": {
+            "x": 50,
+            "y": 93.13,
+            "radius": 13
+          },
+          "title": {
+            "hi": "Book now dabao",
+            "en": "Tap Book now"
+          },
+          "instruction": {
+            "hi": "Neeche kaala button dabao, Book now. Agle screen par rakam dikhegi.",
+            "en": "Tap the black button, Book now. The amount shows on the next screen."
+          },
+          "spoken": {
+            "hi": "नीचे काला बटन दबाओ, बुक नाउ। अगले स्क्रीन पर रकम दिखेगी।"
+          }
+        },
+        {
+          "id": "2-confirm-amount",
+          "image": "/guides/gas/2-confirm.png",
+          "target": {
+            "x": 50,
+            "y": 24.06,
+            "radius": 11
+          },
+          "title": {
+            "hi": "Rakam check karo",
+            "en": "Check the amount"
+          },
+          "instruction": {
+            "hi": "Ek cylinder ka ₹903 hai. Theek lage to neeche Pay ₹903 dabao, phir PIN maangega.",
+            "en": "One cylinder costs ₹903. If that looks right, tap Pay ₹903 below, then it asks for the PIN."
+          },
+          "spoken": {
+            "hi": "एक सिलेंडर का नौ सौ तीन रुपये है। ठीक लगे तो नीचे पे नौ सौ तीन दबाओ, फिर पिन माँगेगा।"
+          }
+        },
+        {
+          "id": "3-pin-keypad",
+          "image": "/guides/gas/3-pin.png",
+          "target": {
+            "x": 50,
+            "y": 40.63,
+            "radius": 20
+          },
+          "title": {
+            "hi": "UPI PIN daalo",
+            "en": "Enter the UPI PIN"
+          },
+          "instruction": {
+            "hi": "PIN daalne par ₹903 turant kat jayenge. PIN kisi ko mat batana, delivery wala bhi nahi maangega.",
+            "en": "The ₹903 leaves as soon as you enter the PIN. Never share the PIN, not even with the delivery person."
+          },
+          "spoken": {
+            "hi": "पिन डालने पर नौ सौ तीन रुपये तुरंत कट जाएँगे। पिन किसी को मत बताना, डिलीवरी वाला भी नहीं माँगेगा।"
+          }
+        },
+        {
+          "id": "4-done-delivery",
+          "image": "/guides/gas/4-done.png",
+          "target": {
+            "x": 50,
+            "y": 44.14,
+            "radius": 11
+          },
+          "title": {
+            "hi": "Delivery date yaad rakho",
+            "en": "Note the delivery date"
+          },
+          "instruction": {
+            "hi": "Booking number 4482 1093 hai. Neeche delivery date dekho, 14 December tak cylinder aayega. Delivery se pehle phone aayega.",
+            "en": "The booking number is 4482 1093. Look at the delivery date below: the cylinder comes by 14 December. They will call first."
+          },
+          "spoken": {
+            "hi": "बुकिंग नंबर चार चार आठ दो, एक शून्य नौ तीन है। नीचे डिलीवरी डेट देखो, चौदह दिसंबर तक सिलेंडर आएगा। डिलीवरी से पहले फ़ोन आएगा।"
+          }
+        }
+      ],
+      "finish": {
+        "title": {
+          "hi": "Guide poori hui",
+          "en": "Guide complete"
+        },
+        "instruction": {
+          "hi": "Booking ho gayi. Booking number aur delivery date sambhaal ke rakhna.",
+          "en": "The booking is done. Keep the booking number and the delivery date."
+        },
+        "spoken": {
+          "hi": "बुकिंग हो गई। बुकिंग नंबर और डिलीवरी की तारीख़ संभाल के रखना।"
+        }
+      }
+    },
+    {
+      "id": "train-ticket",
+      "title": {
+        "hi": "Train ka ticket book karna",
+        "en": "Booking a train ticket"
+      },
+      "languages": [
+        "hi",
+        "en"
+      ],
+      "steps": [
+        {
+          "id": "1-search-to",
+          "image": "/guides/train/1-search.png",
+          "target": {
+            "x": 50,
+            "y": 24.06,
+            "radius": 11
+          },
+          "title": {
+            "hi": "From aur To dekho",
+            "en": "Check From and To"
+          },
+          "instruction": {
+            "hi": "From Pune Jn hai aur To Mumbai CSMT. Dono sahi hain to neeche Search trains dabao.",
+            "en": "From is Pune Jn and To is Mumbai CSMT. If both are right, tap Search trains below."
+          },
+          "spoken": {
+            "hi": "फ़्रॉम पुणे जंक्शन है और टू मुंबई सीएसएमटी। दोनों सही हैं तो नीचे सर्च ट्रेन्स दबाओ।"
+          }
+        },
+        {
+          "id": "2-trains-row0",
+          "image": "/guides/train/2-trains.png",
+          "target": {
+            "x": 50,
+            "y": 17.49,
+            "radius": 11.7
+          },
+          "title": {
+            "hi": "12127 chuno",
+            "en": "Pick 12127"
+          },
+          "instruction": {
+            "hi": "Sabse upar 12127 Intercity Express hai, subah 6:15 chhukar 9:40 pahunchegi. Yahi dabao.",
+            "en": "The top train is 12127 Intercity Express, leaving 6:15 and arriving 9:40. Tap that one."
+          },
+          "spoken": {
+            "hi": "सबसे ऊपर एक दो एक दो सात इंटरसिटी एक्सप्रेस है, सुबह छह बजकर पंद्रह मिनट पर छूटकर नौ बजकर चालीस पर पहुँचेगी। यही दबाओ।"
+          }
+        },
+        {
+          "id": "3-passenger-fare",
+          "image": "/guides/train/3-passenger.png",
+          "target": {
+            "x": 50,
+            "y": 32.28,
+            "radius": 11
+          },
+          "title": {
+            "hi": "Naam aur kiraya check karo",
+            "en": "Check the name and the fare"
+          },
+          "instruction": {
+            "hi": "Naam Kaniksha Anand hai aur sleeper ka kiraya ₹185. Theek ho to neeche Continue dabao.",
+            "en": "The name is Kaniksha Anand and the sleeper fare is ₹185. If that is right, tap Continue."
+          },
+          "spoken": {
+            "hi": "नाम कनिक्षा आनंद है और स्लीपर का किराया एक सौ पचासी रुपये है। ठीक हो तो नीचे कंटिन्यू दबाओ।"
+          }
+        },
+        {
+          "id": "4-pin-keypad",
+          "image": "/guides/train/4-pin.png",
+          "target": {
+            "x": 50,
+            "y": 40.63,
+            "radius": 20
+          },
+          "title": {
+            "hi": "UPI PIN daalo",
+            "en": "Enter the UPI PIN"
+          },
+          "instruction": {
+            "hi": "PIN daalte hi ₹185 kat jayenge. PIN kisi ko mat batana, kisi agent ko bhi nahi.",
+            "en": "The ₹185 leaves the moment you enter the PIN. Never share the PIN, not with any agent either."
+          },
+          "spoken": {
+            "hi": "पिन डालते ही एक सौ पचासी रुपये कट जाएँगे। पिन किसी को मत बताना, किसी एजेंट को भी नहीं।"
+          }
+        },
+        {
+          "id": "5-done-pnr",
+          "image": "/guides/train/5-done.png",
+          "target": {
+            "x": 50,
+            "y": 35.92,
+            "radius": 11
+          },
+          "title": {
+            "hi": "PNR aur seat dekho",
+            "en": "Check the PNR and seat"
+          },
+          "instruction": {
+            "hi": "PNR 4521 8890 hai. Seat S4 coach mein 32 number, boarding Pune Jn se subah 6:15. Ye teen cheezein ek baar dekh lo.",
+            "en": "The PNR is 4521 8890. Seat 32 in coach S4, boarding at Pune Jn at 6:15. Look at all three once."
+          },
+          "spoken": {
+            "hi": "पीएनआर चार पाँच दो एक, आठ आठ नौ शून्य है। सीट एस चार कोच में बत्तीस नंबर, बोर्डिंग पुणे जंक्शन से सुबह छह बजकर पंद्रह मिनट। ये तीन चीज़ें एक बार देख लो।"
+          }
+        }
+      ],
+      "finish": {
+        "title": {
+          "hi": "Guide poori hui",
+          "en": "Guide complete"
+        },
+        "instruction": {
+          "hi": "Ticket book ho gaya. PNR number sambhaal ke rakhna, station par kaam aayega.",
+          "en": "The ticket is booked. Keep the PNR number, you will need it at the station."
+        },
+        "spoken": {
+          "hi": "टिकट बुक हो गया। पीएनआर नंबर संभाल के रखना, स्टेशन पर काम आएगा।"
+        }
+      }
+    },
+    {
+      "id": "aadhaar-download",
+      "title": {
+        "hi": "Aadhaar download karna",
+        "en": "Downloading Aadhaar"
+      },
+      "languages": [
+        "hi",
+        "en"
+      ],
+      "steps": [
+        {
+          "id": "1-wallet-row0",
+          "image": "/guides/aadhaar/1-wallet.png",
+          "target": {
+            "x": 50,
+            "y": 17.49,
+            "radius": 11.7
+          },
+          "title": {
+            "hi": "Aadhaar card kholo",
+            "en": "Open the Aadhaar card"
+          },
+          "instruction": {
+            "hi": "List mein sabse upar Aadhaar card hai. Uspar ungli rakho, aage uska naam aur number dikhega.",
+            "en": "The Aadhaar card is at the top of the list. Tap it and its name and number open."
+          },
+          "spoken": {
+            "hi": "लिस्ट में सबसे ऊपर आधार कार्ड है। उस पर उंगली रखो, आगे उसका नाम और नंबर दिखेगा।"
+          }
+        },
+        {
+          "id": "2-aadhaar-primary",
+          "image": "/guides/aadhaar/2-aadhaar.png",
+          "target": {
+            "x": 50,
+            "y": 93.13,
+            "radius": 13
+          },
+          "title": {
+            "hi": "Naam check karke Download",
+            "en": "Check the name, then Download"
+          },
+          "instruction": {
+            "hi": "Naam Kaniksha Anand aur date of birth 11 April 2008 hai. Sahi hai to neeche Download dabao.",
+            "en": "The name is Kaniksha Anand and the date of birth is 11 April 2008. If that is right, tap Download."
+          },
+          "spoken": {
+            "hi": "नाम कनिक्षा आनंद और जन्म तिथि ग्यारह अप्रैल दो हज़ार आठ है। सही है तो नीचे डाउनलोड दबाओ।"
+          }
+        },
+        {
+          "id": "3-otp-dots",
+          "image": "/guides/aadhaar/3-otp.png",
+          "target": {
+            "x": 50,
+            "y": 19.74,
+            "radius": 20
+          },
+          "title": {
+            "hi": "OTP daalo",
+            "en": "Enter the OTP"
+          },
+          "instruction": {
+            "hi": "Aapke number par 6 ank ka OTP aaya hai. Wahi daalo aur Verify dabao. OTP kisi ko mat batana, phone par bhi kisi ko mat dikhana.",
+            "en": "A six digit OTP has come to your number. Type it and tap Verify. Never tell the OTP to anyone or show the phone."
+          },
+          "spoken": {
+            "hi": "आपके नंबर पर छह अंकों का ओटीपी आया है। वही डालो और वेरिफ़ाई दबाओ। ओटीपी किसी को मत बताना, फ़ोन पर भी किसी को मत दिखाना।"
+          }
+        },
+        {
+          "id": "4-done-file",
+          "image": "/guides/aadhaar/4-done.png",
+          "target": {
+            "x": 50,
+            "y": 35.92,
+            "radius": 11
+          },
+          "title": {
+            "hi": "File kahan gayi",
+            "en": "Find the file"
+          },
+          "instruction": {
+            "hi": "Aadhaar aadhaar-kaniksha.pdf naam se Downloads folder mein save hua hai. Yahi file kisi ko bhejni ho to bhejo, warna phone mein hi rakhna.",
+            "en": "The Aadhaar is saved as aadhaar-kaniksha.pdf in the Downloads folder. Send that file only when you really need to, otherwise keep it on the phone."
+          },
+          "spoken": {
+            "hi": "आधार आधार-कनिक्षा डॉट पीडीएफ़ नाम से डाउनलोड्स फ़ोल्डर में सेव हुआ है। यही फ़ाइल किसी को भेजनी हो तो भेजो, वरना फ़ोन में ही रखना।"
+          }
+        }
+      ],
+      "finish": {
+        "title": {
+          "hi": "Guide poori hui",
+          "en": "Guide complete"
+        },
+        "instruction": {
+          "hi": "Aadhaar download ho gaya. File phone ke Downloads folder mein hai.",
+          "en": "The Aadhaar is downloaded. The file is in the Downloads folder on the phone."
+        },
+        "spoken": {
+          "hi": "आधार डाउनलोड हो गया। फ़ाइल फ़ोन के डाउनलोड्स फ़ोल्डर में है।"
+        }
+      }
+    },
+    {
+      "id": "fastag-recharge",
+      "title": {
+        "hi": "FASTag recharge karna",
+        "en": "Recharging a FASTag"
+      },
+      "languages": [
+        "hi",
+        "en"
+      ],
+      "steps": [
+        {
+          "id": "1-tag-balance",
+          "image": "/guides/fastag/1-tag.png",
+          "target": {
+            "x": 50,
+            "y": 24.06,
+            "radius": 11
+          },
+          "title": {
+            "hi": "Gaadi aur balance dekho",
+            "en": "Check the vehicle and the balance"
+          },
+          "instruction": {
+            "hi": "Upar gaadi ka number MH 12 AB 3456 hai aur balance ₹120 bacha hai. Number sahi hai to aage badho.",
+            "en": "The vehicle is MH 12 AB 3456 and ₹120 is left. If the number is right, carry on."
+          },
+          "spoken": {
+            "hi": "ऊपर गाड़ी का नंबर एम एच बारह ए बी तीन चार पाँच छह है और बैलेंस एक सौ बीस रुपये बचा है। नंबर सही है तो आगे बढ़ो।"
+          }
+        },
+        {
+          "id": "1-tag-primary",
+          "image": "/guides/fastag/1-tag.png",
+          "target": {
+            "x": 50,
+            "y": 93.13,
+            "radius": 13
+          },
+          "title": {
+            "hi": "Recharge dabao",
+            "en": "Tap Recharge"
+          },
+          "instruction": {
+            "hi": "Neeche kaala button dabao, Recharge. Aage rakam chunne ka screen aayega.",
+            "en": "Tap the black button, Recharge. The amount screen comes next."
+          },
+          "spoken": {
+            "hi": "नीचे काला बटन दबाओ, रिचार्ज। आगे रकम चुनने का स्क्रीन आएगा।"
+          }
+        },
+        {
+          "id": "2-amount-primary",
+          "image": "/guides/fastag/2-amount.png",
+          "target": {
+            "x": 50,
+            "y": 93.13,
+            "radius": 13
+          },
+          "title": {
+            "hi": "₹500 pakka karo",
+            "en": "Confirm ₹500"
+          },
+          "instruction": {
+            "hi": "₹500 daalne par naya balance ₹620 ho jayega. Theek hai to neeche Pay ₹500 dabao, phir PIN maangega.",
+            "en": "Adding ₹500 brings the balance to ₹620. If that is right, tap Pay ₹500, then it asks for the PIN."
+          },
+          "spoken": {
+            "hi": "पाँच सौ रुपये डालने पर नया बैलेंस छह सौ बीस रुपये हो जाएगा। ठीक है तो नीचे पे पाँच सौ दबाओ, फिर पिन माँगेगा।"
+          }
+        },
+        {
+          "id": "3-pin-keypad",
+          "image": "/guides/fastag/3-pin.png",
+          "target": {
+            "x": 50,
+            "y": 40.63,
+            "radius": 20
+          },
+          "title": {
+            "hi": "UPI PIN daalo",
+            "en": "Enter the UPI PIN"
+          },
+          "instruction": {
+            "hi": "PIN daalne par ₹500 turant kat jayenge. PIN kisi ko mat batana, toll wala bhi nahi maangega.",
+            "en": "The ₹500 leaves as soon as you enter the PIN. Never share the PIN, not even with the toll staff."
+          },
+          "spoken": {
+            "hi": "पिन डालने पर पाँच सौ रुपये तुरंत कट जाएँगे। पिन किसी को मत बताना, टोल वाला भी नहीं माँगेगा।"
+          }
+        },
+        {
+          "id": "4-done-balance",
+          "image": "/guides/fastag/4-done.png",
+          "target": {
+            "x": 50,
+            "y": 35.92,
+            "radius": 11
+          },
+          "title": {
+            "hi": "Naya balance dekho",
+            "en": "Check the new balance"
+          },
+          "instruction": {
+            "hi": "Ab balance ₹620 dikh raha hai. Toll app ka message bhi aayega, usme amount aur gaadi ka number check kar lena.",
+            "en": "The balance now reads ₹620. The toll app will also send a message, check the amount and the vehicle number in it."
+          },
+          "spoken": {
+            "hi": "अब बैलेंस छह सौ बीस रुपये दिख रहा है। टोल ऐप का मैसेज भी आएगा, उसमें रकम और गाड़ी का नंबर चेक कर लेना।"
+          }
+        }
+      ],
+      "finish": {
+        "title": {
+          "hi": "Guide poori hui",
+          "en": "Guide complete"
+        },
+        "instruction": {
+          "hi": "FASTag recharge ho gaya. Naya balance aur vehicle number ek baar dekh lena.",
+          "en": "The FASTag is recharged. Check the new balance and the vehicle number once."
+        },
+        "spoken": {
+          "hi": "फ़ास्टैग रिचार्ज हो गया। नया बैलेंस और गाड़ी का नंबर एक बार देख लेना।"
+        }
+      }
+    },
+    {
+      "id": "doctor-appointment",
+      "title": {
+        "hi": "Doctor ka appointment lena",
+        "en": "Booking a doctor appointment"
+      },
+      "languages": [
+        "hi",
+        "en"
+      ],
+      "steps": [
+        {
+          "id": "1-doctor-primary",
+          "image": "/guides/doctor/1-doctor.png",
+          "target": {
+            "x": 50,
+            "y": 93.13,
+            "radius": 13
+          },
+          "title": {
+            "hi": "Doctor dekho",
+            "en": "Check the doctor"
+          },
+          "instruction": {
+            "hi": "Doctor Dr. A. Kulkarni hain, general physician, Kothrud clinic. Fee ₹300 hai. Sahi hai to neeche See times dabao.",
+            "en": "The doctor is Dr. A. Kulkarni, a general physician at the Kothrud clinic. The fee is ₹300. If that is right, tap See times."
+          },
+          "spoken": {
+            "hi": "डॉक्टर डॉ ए कुलकर्णी हैं, जनरल फ़िज़िशियन, कोथरुड क्लिनिक। फ़ीस तीन सौ रुपये है। सही है तो नीचे सी टाइम्स दबाओ।"
+          }
+        },
+        {
+          "id": "2-slots-row0",
+          "image": "/guides/doctor/2-slots.png",
+          "target": {
+            "x": 50,
+            "y": 17.49,
+            "radius": 11.7
+          },
+          "title": {
+            "hi": "Kal 11:30 ka time",
+            "en": "Pick 11:30 tomorrow"
+          },
+          "instruction": {
+            "hi": "Kal subah 11:30 ka slot sabse upar hai. Wahi dabao, phir patient ki details maangega.",
+            "en": "Tomorrow 11:30 am is the top slot. Tap it and the patient details come next."
+          },
+          "spoken": {
+            "hi": "कल सुबह ग्यारह बजकर तीस मिनट का स्लॉट सबसे ऊपर है। वही दबाओ, फिर पेशेंट की डिटेल्स माँगेगा।"
+          }
+        },
+        {
+          "id": "3-details-fee",
+          "image": "/guides/doctor/3-details.png",
+          "target": {
+            "x": 50,
+            "y": 32.28,
+            "radius": 11
+          },
+          "title": {
+            "hi": "Details check karo",
+            "en": "Check the details"
+          },
+          "instruction": {
+            "hi": "Naam Kaniksha Anand aur phone number aapka hai. Fee ₹300 hai. Theek ho to neeche Confirm and pay dabao.",
+            "en": "The name is Kaniksha Anand and the phone number is yours. The fee is ₹300. If that is right, tap Confirm and pay."
+          },
+          "spoken": {
+            "hi": "नाम कनिक्षा आनंद और फ़ोन नंबर आपका है। फ़ीस तीन सौ रुपये है। ठीक हो तो नीचे कन्फ़र्म एंड पे दबाओ।"
+          }
+        },
+        {
+          "id": "4-pin-keypad",
+          "image": "/guides/doctor/4-pin.png",
+          "target": {
+            "x": 50,
+            "y": 40.63,
+            "radius": 20
+          },
+          "title": {
+            "hi": "UPI PIN daalo",
+            "en": "Enter the UPI PIN"
+          },
+          "instruction": {
+            "hi": "PIN daalte hi ₹300 kat jayenge. PIN kisi ko mat batana, clinic wala bhi nahi maangega.",
+            "en": "The ₹300 leaves the moment you enter the PIN. Never share the PIN, not even with the clinic."
+          },
+          "spoken": {
+            "hi": "पिन डालते ही तीन सौ रुपये कट जाएँगे। पिन किसी को मत बताना, क्लिनिक वाला भी नहीं माँगेगा।"
+          }
+        },
+        {
+          "id": "5-done-token",
+          "image": "/guides/doctor/5-done.png",
+          "target": {
+            "x": 50,
+            "y": 35.92,
+            "radius": 11
+          },
+          "title": {
+            "hi": "Token aur time dekho",
+            "en": "Check the token and the time"
+          },
+          "instruction": {
+            "hi": "Token number 12 hai, time kal 11:30. Clinic Kothrud mein hai. Das minute pehle pahunch kar token dikhana.",
+            "en": "The token number is 12, the time is 11:30 tomorrow. The clinic is in Kothrud. Reach ten minutes early and show the token."
+          },
+          "spoken": {
+            "hi": "टोकन नंबर बारह है, समय कल ग्यारह बजकर तीस मिनट। क्लिनिक कोथरुड में है। दस मिनट पहले पहुँच कर टोकन दिखाना।"
+          }
+        }
+      ],
+      "finish": {
+        "title": {
+          "hi": "Guide poori hui",
+          "en": "Guide complete"
+        },
+        "instruction": {
+          "hi": "Appointment ho gaya. Token number aur time yaad rakhna, clinic mein kaam aayega.",
+          "en": "The appointment is booked. Remember the token number and the time for the clinic."
+        },
+        "spoken": {
+          "hi": "अपॉइंटमेंट हो गया। टोकन नंबर और समय याद रखना, क्लिनिक में काम आएगा।"
+        }
+      }
     }
   ]
 }

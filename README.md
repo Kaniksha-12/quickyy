@@ -40,9 +40,13 @@ Day 2 is the guide engine. It does not care what the phone task is.
   no speech and a plain line saying so, never a different language. A step can
   also carry `audio` per language, and a recorded file then replaces the device
   voice
-- Two sample guides ship: sending money with UPI (screenshots of the three mock
-  screens) and paying an electricity bill (placeholder screenshots). The engine
-  treats both the same way
+- Eight sample guides ship: sending money with UPI, paying an electricity bill,
+  a mobile recharge, booking a gas cylinder, a train ticket, downloading Aadhaar
+  from the document wallet, a FASTag recharge and a doctor appointment. Each one
+  has its own mock screens in `public/guides/`, drawn from a small screen
+  template: a clear label, the real-looking number or amount, and one primary
+  button. No bank or company branding anywhere. The first two are written in all
+  six languages; the six newer ones carry Hinglish and English
 
 Day 3 is the editor, so a new task never needs a code change.
 

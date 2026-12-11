@@ -16,6 +16,27 @@ import {
 /** The two languages every step has to be written in. */
 const REQUIRED = ["hi", "en"];
 
+/** The three details every guide offers, plus room for four of her own. */
+const FIXED_DETAILS = [
+  { key: "name", label: "Name", placeholder: "Poora naam" },
+  { key: "dob", label: "Date of birth", placeholder: "11 Apr 2008" },
+  { key: "address", label: "Address", placeholder: "Ghar ka pata" },
+];
+const EXTRA_SLOTS = 4;
+
+type DetailDraft = { key: string; label: string; value: string };
+
+function emptyDetails(): DetailDraft[] {
+  return [
+    ...FIXED_DETAILS.map((detail) => ({ key: detail.key, label: detail.label, value: "" })),
+    ...Array.from({ length: EXTRA_SLOTS }, (_, index) => ({
+      key: `extra${index + 1}`,
+      label: "",
+      value: "",
+    })),
+  ];
+}
+
 type Draft = {
   key: string;
   screenId: string;
@@ -25,6 +46,12 @@ type Draft = {
   label: string;
   instruction: Record<string, string>;
   spoken: Record<string, string>;
+  /** "tap" rings a spot; "type" asks for a value to be pasted in. */
+  type: "tap" | "type";
+  /** The saved detail a type step asks for, or "" for free text. */
+  detail: string;
+  /** Free text a type step asks for. */
+  value: string;
 };
 
 const clampPercent = (value: number) => Math.min(100, Math.max(0, value));
@@ -39,6 +66,7 @@ export default function GuideEditor({ languages }: { languages: Language[] }) {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [createdAt, setCreatedAt] = useState<string | null>(null);
   const [problems, setProblems] = useState<string[]>([]);
+  const [details, setDetails] = useState<DetailDraft[]>(emptyDetails);
   const [saving, setSaving] = useState(false);
   const dragging = useRef<string | null>(null);
   const urls = useRef<string[]>([]);
@@ -72,12 +100,21 @@ export default function GuideEditor({ languages }: { languages: Language[] }) {
           label: firstText(step.title),
           instruction: step.instruction,
           spoken: step.spoken ?? {},
+          type: step.type === "type" ? "type" : "tap",
+          detail: step.detail ?? "",
+          value: step.value ?? "",
         });
       }
 
       if (!alive) return;
 
       setName(firstText(stored.title));
+      setDetails(
+        emptyDetails().map((slot) => {
+          const saved = stored.details?.find((detail) => detail.key === slot.key);
+          return saved ? { ...slot, label: saved.label || slot.label, value: saved.value } : slot;
+        }),
+      );
       setSteps(drafts);
       setEditingId(stored.id);
       setCreatedAt(stored.createdAt);
@@ -120,6 +157,9 @@ export default function GuideEditor({ languages }: { languages: Language[] }) {
         label: "",
         instruction: {},
         spoken: {},
+        type: "tap",
+        detail: "",
+        value: "",
       });
     }
 
@@ -162,6 +202,33 @@ export default function GuideEditor({ languages }: { languages: Language[] }) {
     );
   }
 
+  function setStepType(key: string, type: "tap" | "type") {
+    clearProblems();
+    setSteps((current) => current.map((step) => (step.key === key ? { ...step, type } : step)));
+  }
+
+  function setStepDetail(key: string, detail: string) {
+    clearProblems();
+    setSteps((current) => current.map((step) => (step.key === key ? { ...step, detail } : step)));
+  }
+
+  function setStepValue(key: string, value: string) {
+    clearProblems();
+    setSteps((current) => current.map((step) => (step.key === key ? { ...step, value } : step)));
+  }
+
+  function setDetailValue(key: string, value: string) {
+    setDetails((current) =>
+      current.map((detail) => (detail.key === key ? { ...detail, value } : detail)),
+    );
+  }
+
+  function setDetailLabel(key: string, label: string) {
+    setDetails((current) =>
+      current.map((detail) => (detail.key === key ? { ...detail, label } : detail)),
+    );
+  }
+
   function setSpoken(key: string, code: string, value: string) {
     setSteps((current) =>
       current.map((step) =>
@@ -194,7 +261,25 @@ export default function GuideEditor({ languages }: { languages: Language[] }) {
     if (!name.trim()) found.push("Give the guide a name.");
     if (steps.length === 0) found.push("Add at least one screenshot.");
 
+    const filled = details.filter((detail) => detail.value.trim().length > 0);
+
+    details.forEach((detail, index) => {
+      const extra = index >= FIXED_DETAILS.length;
+      if (extra && detail.value.trim() && !detail.label.trim()) {
+        found.push(`Saved detail ${index + 1}: give this value a name, like Vehicle number.`);
+      }
+    });
+
     steps.forEach((step, index) => {
+      if (step.type === "type") {
+        const fromDetail = step.detail
+          ? filled.some((detail) => detail.key === step.detail)
+          : step.value.trim().length > 0;
+        if (!fromDetail) {
+          found.push(`Step ${index + 1}: choose a saved detail or write the value to paste.`);
+        }
+      }
+
       for (const code of REQUIRED) {
         if ((step.instruction[code] ?? "").trim().length === 0) {
           const label = languages.find((language) => language.code === code)?.label ?? code;
@@ -217,6 +302,9 @@ export default function GuideEditor({ languages }: { languages: Language[] }) {
       id,
       title: Object.fromEntries(languages.map((language) => [language.code, name.trim()])),
       languages: languages.map((language) => language.code),
+      details: details
+        .map((detail) => ({ key: detail.key, label: detail.label.trim(), value: detail.value.trim() }))
+        .filter((detail) => detail.value.length > 0),
       steps: steps.map((step, index) => ({
         id: `step-${index + 1}`,
         image: `${SCREEN_PREFIX}${step.screenId}`,
@@ -237,6 +325,12 @@ export default function GuideEditor({ languages }: { languages: Language[] }) {
             .map((language) => [language.code, (step.spoken[language.code] ?? "").trim()])
             .filter(([, value]) => value.length > 0),
         ),
+        type: step.type,
+        ...(step.type === "type"
+          ? step.detail
+            ? { detail: step.detail }
+            : { value: step.value.trim() }
+          : {}),
       })),
       createdAt: createdAt ?? now,
       updatedAt: now,
@@ -270,6 +364,47 @@ export default function GuideEditor({ languages }: { languages: Language[] }) {
           className="min-h-[64px] rounded-2xl border border-white/15 bg-white/5 px-5 text-xl text-cream outline-none placeholder:text-cream/25 focus:border-clay"
         />
       </label>
+
+      <section
+        data-details-block
+        className="rounded-3xl border border-white/10 bg-white/5 p-4 sm:p-6"
+      >
+        <p className="text-sm font-semibold uppercase tracking-[0.16em] text-clay">
+          Details she can paste
+        </p>
+        <p className="mt-2 text-sm text-cream/45">
+          Fill these once. A type step can ask for one of them by name. They stay on this device,
+          and only leave it inside a guide file you export.
+        </p>
+        <div className="mt-4 flex flex-col gap-3">
+          {details.map((detail, index) => {
+            const fixed = index < FIXED_DETAILS.length;
+            return (
+              <div key={detail.key} className="flex flex-col gap-2 sm:flex-row sm:items-center">
+                <input
+                  data-detail-label={detail.key}
+                  value={detail.label}
+                  readOnly={fixed}
+                  onChange={(event) => setDetailLabel(detail.key, event.target.value)}
+                  placeholder="Name this detail"
+                  aria-label={`Detail ${index + 1} name`}
+                  className={`min-h-[52px] rounded-xl border border-white/15 px-4 text-base text-cream outline-none placeholder:text-cream/25 focus:border-clay sm:w-44 ${
+                    fixed ? "bg-white/5 text-cream/70" : "bg-ink-2/60"
+                  }`}
+                />
+                <input
+                  data-detail-value={detail.key}
+                  value={detail.value}
+                  onChange={(event) => setDetailValue(detail.key, event.target.value)}
+                  placeholder={fixed ? FIXED_DETAILS[index].placeholder : "Value"}
+                  aria-label={`Detail ${index + 1} value`}
+                  className="min-h-[52px] flex-1 rounded-xl border border-white/15 bg-ink-2/60 px-4 text-base text-cream outline-none placeholder:text-cream/25 focus:border-clay"
+                />
+              </div>
+            );
+          })}
+        </div>
+      </section>
 
       <div className="flex flex-wrap items-center gap-4">
         <label className="inline-flex min-h-[64px] cursor-pointer items-center rounded-2xl bg-clay px-6 text-lg font-semibold text-[#2a1810] transition-colors hover:bg-clay-deep">
@@ -408,6 +543,73 @@ export default function GuideEditor({ languages }: { languages: Language[] }) {
                     className="min-h-[56px] rounded-xl border border-white/15 bg-ink-2/60 px-4 text-base text-cream outline-none placeholder:text-cream/25 focus:border-clay"
                   />
                 </label>
+
+                <div className="flex flex-col gap-2">
+                  <span className="text-sm text-cream/55">What does this step ask for?</span>
+                  <div
+                    className="flex flex-wrap gap-2"
+                    role="group"
+                    aria-label={`Step ${index + 1} type`}
+                  >
+                    <button
+                      type="button"
+                      data-step-type="tap"
+                      aria-pressed={step.type === "tap"}
+                      onClick={() => setStepType(step.key, "tap")}
+                      className={`min-h-[52px] rounded-xl px-4 text-base font-semibold ring-1 transition-colors ${
+                        step.type === "tap"
+                          ? "bg-clay text-[#2a1810] ring-clay"
+                          : "bg-white/8 text-cream ring-white/15"
+                      }`}
+                    >
+                      Tap a spot
+                    </button>
+                    <button
+                      type="button"
+                      data-step-type="type"
+                      aria-pressed={step.type === "type"}
+                      onClick={() => setStepType(step.key, "type")}
+                      className={`min-h-[52px] rounded-xl px-4 text-base font-semibold ring-1 transition-colors ${
+                        step.type === "type"
+                          ? "bg-clay text-[#2a1810] ring-clay"
+                          : "bg-white/8 text-cream ring-white/15"
+                      }`}
+                    >
+                      Type a value
+                    </button>
+                  </div>
+
+                  {step.type === "type" ? (
+                    <div className="flex flex-col gap-2">
+                      <select
+                        data-step-detail
+                        value={step.detail}
+                        onChange={(event) => setStepDetail(step.key, event.target.value)}
+                        aria-label={`Value for step ${index + 1}`}
+                        className="min-h-[52px] rounded-xl border border-white/15 bg-ink-2/60 px-3 text-base text-cream outline-none focus:border-clay"
+                      >
+                        <option value="">Write the value here</option>
+                        {details
+                          .filter((detail) => detail.value.trim().length > 0)
+                          .map((detail) => (
+                            <option key={detail.key} value={detail.key}>
+                              {detail.label || detail.key}: {detail.value}
+                            </option>
+                          ))}
+                      </select>
+                      {step.detail === "" ? (
+                        <textarea
+                          data-step-value
+                          rows={2}
+                          value={step.value}
+                          onChange={(event) => setStepValue(step.key, event.target.value)}
+                          placeholder="The value she should paste"
+                          className="rounded-xl border border-white/15 bg-ink-2/60 px-4 py-3 text-lg text-cream outline-none placeholder:text-cream/20 focus:border-clay"
+                        />
+                      ) : null}
+                    </div>
+                  ) : null}
+                </div>
 
                 {languages.map((language) => (
                   <div key={language.code} className="flex flex-col gap-3">

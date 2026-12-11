@@ -1,6 +1,12 @@
 import type { ReactNode } from "react";
 
-export default function PhoneFrame({ children }: { children: ReactNode }) {
+export default function PhoneFrame({
+  children,
+  overlay,
+}: {
+  children: ReactNode;
+  overlay?: ReactNode;
+}) {
   return (
     <div className="relative w-[320px] shrink-0 sm:w-[360px]">
       <div
@@ -22,7 +28,10 @@ export default function PhoneFrame({ children }: { children: ReactNode }) {
           className="absolute -right-[3px] top-[152px] h-20 w-[3px] rounded-r bg-[#3b332d]"
         />
 
-        <div className="relative h-[660px] overflow-hidden rounded-[2.45rem] bg-cream">
+        <div
+          data-phone-screen
+          className="relative h-[660px] overflow-hidden rounded-[2.45rem] bg-cream"
+        >
           <div
             aria-hidden
             className="absolute left-1/2 top-[10px] z-30 h-[26px] w-[96px] -translate-x-1/2 rounded-full bg-[#151210]"
@@ -31,6 +40,7 @@ export default function PhoneFrame({ children }: { children: ReactNode }) {
           <div className="flex h-full flex-col px-6 pb-8 pt-[52px]">
             {children}
           </div>
+          {overlay}
           <div
             aria-hidden
             className="absolute bottom-2.5 left-1/2 h-[5px] w-[110px] -translate-x-1/2 rounded-full bg-espresso/25"

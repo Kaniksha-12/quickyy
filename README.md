@@ -40,13 +40,30 @@ Day 2 is the guide engine. It does not care what the phone task is.
   no speech and a plain line saying so, never a different language. A step can
   also carry `audio` per language, and a recorded file then replaces the device
   voice
-- Eight sample guides ship: sending money with UPI, paying an electricity bill,
+- Nine sample guides ship: sending money with UPI, paying an electricity bill,
   a mobile recharge, booking a gas cylinder, a train ticket, downloading Aadhaar
-  from the document wallet, a FASTag recharge and a doctor appointment. Each one
+  from the document wallet, a FASTag recharge, a doctor appointment, and a form
+  filled with a name and an address. Each one
   has its own mock screens in `public/guides/`, drawn from a small screen
   template: a clear label, the real-looking number or amount, and one primary
   button. No bank or company branding anywhere. The first two are written in all
   six languages; the six newer ones carry Hinglish and English
+
+Day 4 is typing, so a guide can fill a form and not only point at buttons.
+
+- A step is either a tap step, which rings a spot on the screenshot, or a type
+  step, which asks for a value to be pasted into a field. A type step carries
+  `type: "type"` and either `detail` (the key of a saved detail) or `value`
+  (literal text)
+- A guide can carry a `details` block: name, date of birth, address, and up to
+  four of her own labelled values. They live in IndexedDB with the guide and
+  never leave the device, except inside a guide file she chooses to export
+- On a type step the runner shows the value in large type with a big Copy
+  button and the Hinglish line that says to paste it, not type it. If the
+  clipboard API is unavailable it selects the value on screen and says so,
+  instead of claiming it copied
+- A ninth sample guide, "Form mein naam aur address bharna", uses typing: it
+  carries the name and address as details and two type steps that paste them
 
 Day 3 is the editor, so a new task never needs a code change.
 

@@ -7,13 +7,19 @@
       "speechLang": "hi-IN",
       "voiceMissing": "Is device mein Hindi ki awaaz nahi hai, isliye ye kadam bol nahi sakta. Shabd neeche likhe hain.",
       "voiceMissingSpoken": "इस डिवाइस में हिंदी की आवाज़ नहीं है, इसलिए यह कदम बोला नहीं जा सकता। शब्द नीचे लिखे हैं।",
-      "needsSpokenText": true
+      "needsSpokenText": true,
+      "pasteHint": "Ise copy karke paste karo, type mat karo.",
+      "pasteCopied": "Copy ho gaya. Ab screenshot wale khaane mein paste karo.",
+      "pasteSelected": "Copy nahi hua. Value select kar di hai, uspar ungli rakho aur Copy dabao."
     },
     {
       "code": "en",
       "label": "English",
       "speechLang": "en-IN",
-      "voiceMissing": "This device has no English voice, so this step cannot be read aloud. The words are still on screen."
+      "voiceMissing": "This device has no English voice, so this step cannot be read aloud. The words are still on screen.",
+      "pasteHint": "Copy this and paste it, do not type it.",
+      "pasteCopied": "Copied. Now paste it into the box on the phone screen.",
+      "pasteSelected": "Copy did not work. The value is selected: press and hold it, then tap Copy."
     },
     {
       "code": "mr",
@@ -1083,6 +1089,148 @@
         },
         "spoken": {
           "hi": "अपॉइंटमेंट हो गया। टोकन नंबर और समय याद रखना, क्लिनिक में काम आएगा।"
+        }
+      }
+    },
+    {
+      "id": "form-filling",
+      "title": {
+        "hi": "Form mein naam aur address bharna",
+        "en": "Filling a form"
+      },
+      "languages": [
+        "hi",
+        "en"
+      ],
+      "details": [
+        {
+          "key": "name",
+          "label": "Name",
+          "value": "Kaniksha Anand"
+        },
+        {
+          "key": "address",
+          "label": "Address",
+          "value": "Flat 12, Shanti Residency, Kothrud, Pune 411038"
+        }
+      ],
+      "steps": [
+        {
+          "id": "1-form-name",
+          "image": "/guides/form/1-form.png",
+          "target": {
+            "x": 50,
+            "y": 22.15,
+            "radius": 12.6
+          },
+          "title": {
+            "hi": "Naam wala khaana",
+            "en": "The name box"
+          },
+          "instruction": {
+            "hi": "Upar NAME wala khaana dekho. Usme aapka poora naam jayega. Is khaane par ungli rakho, phir paste karenge.",
+            "en": "Look at the NAME box on top. Your full name goes there. Tap that box, then we will paste."
+          },
+          "spoken": {
+            "hi": "ऊपर नेम वाला खाना देखो। उसमें आपका पूरा नाम जाएगा। इस खाने पर उंगली रखो, फिर पेस्ट करेंगे।"
+          }
+        },
+        {
+          "id": "1-form-name-type",
+          "image": "/guides/form/1-form.png",
+          "target": {
+            "x": 50,
+            "y": 22.15,
+            "radius": 12.6
+          },
+          "type": "type",
+          "detail": "name",
+          "title": {
+            "hi": "Naam paste karo",
+            "en": "Paste the name"
+          },
+          "instruction": {
+            "hi": "Neeche bada naam dikh raha hai. Copy dabao aur us khaane mein paste karo. Type mat karo, spelling galat ho jayegi.",
+            "en": "The name is in big letters below. Tap Copy and paste it into the box. Do not type it, the spelling will go wrong."
+          },
+          "spoken": {
+            "hi": "नीचे बड़ा नाम दिख रहा है। कॉपी दबाओ और उस खाने में पेस्ट करो। टाइप मत करो, स्पेलिंग ग़लत हो जाएगी।"
+          }
+        },
+        {
+          "id": "2-name-address",
+          "image": "/guides/form/2-name.png",
+          "target": {
+            "x": 50,
+            "y": 34.5,
+            "radius": 12.6
+          },
+          "title": {
+            "hi": "Address wala khaana",
+            "en": "The address box"
+          },
+          "instruction": {
+            "hi": "Naam bhar gaya. Ab ADDRESS wala khaana dabao, usme pata jayega.",
+            "en": "The name is in. Now tap the ADDRESS box, the address goes there."
+          },
+          "spoken": {
+            "hi": "नाम भर गया। अब एड्रेस वाला खाना दबाओ, उसमें पता जाएगा।"
+          }
+        },
+        {
+          "id": "2-name-address-type",
+          "image": "/guides/form/2-name.png",
+          "target": {
+            "x": 50,
+            "y": 34.5,
+            "radius": 12.6
+          },
+          "type": "type",
+          "detail": "address",
+          "title": {
+            "hi": "Address paste karo",
+            "en": "Paste the address"
+          },
+          "instruction": {
+            "hi": "Ab pata bade aksharon mein neeche hai. Copy dabao aur paste karo. Pata lamba hai, isliye type karne ki galti mat karo.",
+            "en": "The address is in big letters below. Tap Copy and paste it. The address is long, so do not risk typing it."
+          },
+          "spoken": {
+            "hi": "अब पता बड़े अक्षरों में नीचे है। कॉपी दबाओ और पेस्ट करो। पता लंबा है, इसलिए टाइप करने की ग़लती मत करो।"
+          }
+        },
+        {
+          "id": "3-address-primary",
+          "image": "/guides/form/3-address.png",
+          "target": {
+            "x": 50,
+            "y": 93.13,
+            "radius": 13
+          },
+          "title": {
+            "hi": "Submit dabao",
+            "en": "Tap Submit"
+          },
+          "instruction": {
+            "hi": "Dono khaane bhar gaye. Neeche Submit dabao. Uske baad reference number FRM 8841 aayega, use note kar lena.",
+            "en": "Both boxes are filled. Tap Submit below. After that a reference number, FRM 8841, comes up. Note it down."
+          },
+          "spoken": {
+            "hi": "दोनों खाने भर गए। नीचे सबमिट दबाओ। उसके बाद रेफ़रेंस नंबर एफ़ आर एम आठ आठ चार एक आएगा, उसे नोट कर लेना।"
+          }
+        }
+      ],
+      "finish": {
+        "title": {
+          "hi": "Guide poori hui",
+          "en": "Guide complete"
+        },
+        "instruction": {
+          "hi": "Form bhar gaya. Reference number FRM 8841 sambhaal ke rakhna.",
+          "en": "The form is filled in. Keep the reference number FRM 8841."
+        },
+        "spoken": {
+          "hi": "फ़ॉर्म भर गया। रेफ़रेंस नंबर एफ़ आर एम आठ आठ चार एक संभाल के रखना।"
         }
       }
     }

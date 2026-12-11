@@ -1,4 +1,4 @@
-import type { Guide, GuideStep } from "@/lib/guides";
+import type { Guide, GuideDetail, GuideStep } from "@/lib/guides";
 
 /** A screenshot stored in IndexedDB is referenced from a step by this prefix. */
 export const SCREEN_PREFIX = "screen:";
@@ -9,6 +9,8 @@ export type StoredGuide = {
   title: Record<string, string>;
   languages: string[];
   steps: GuideStep[];
+  /** Values she typed once; they stay on the device with the guide. */
+  details?: GuideDetail[];
   createdAt: string;
   updatedAt: string;
 };
@@ -160,6 +162,7 @@ export async function hydrateStoredGuide(guide: StoredGuide): Promise<{ guide: G
       languages: guide.languages,
       steps,
       source: "local",
+      details: guide.details ?? [],
       finish: {
         title: { hi: "Ho gaya", en: "All done" },
         instruction: {

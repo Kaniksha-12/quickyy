@@ -5,7 +5,7 @@ import Image from "next/image";
 import PhoneShell from "@/components/PhoneShell";
 import HighlightOverlay from "@/components/guide/HighlightOverlay";
 import { useStepSpeech } from "@/hooks/useStepSpeech";
-import { speechFor, textFor, type Guide, type Language } from "@/lib/guides";
+import { detailValue, hintFor, speechFor, textFor, type Guide, type Language } from "@/lib/guides";
 
 export default function GuideSession({
   guide,
@@ -21,6 +21,8 @@ export default function GuideSession({
   const [stepIndex, setStepIndex] = useState(0);
   const [finished, setFinished] = useState(false);
   const [muted, setMuted] = useState(false);
+  const [copyStatus, setCopyStatus] = useState<string | null>(null);
+  const valueRef = useRef<HTMLParagraphElement | null>(null);
 
   const { speak, stop, describeVoice, speaking, voicesReady } = useStepSpeech();
 
@@ -39,6 +41,44 @@ export default function GuideSession({
     language.code,
   );
   const audioUrl = finished ? null : step.audio?.[language.code];
+  const typedValue = step.type === "type" ? detailValue(guide, step) : "";
+
+  useEffect(() => setCopyStatus(null), [step.id]);
+
+  /**
+   * Copies the value. If the clipboard is not available, the value is selected
+   * on the screen and the line says so, instead of pretending it copied.
+   */
+  async function copyValue() {
+    const text = typedValue;
+    if (!text) return;
+
+    try {
+      if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+        setCopyStatus(hintFor(language, "copied"));
+        return;
+      }
+    } catch {
+      // No clipboard permission: fall through and select the text instead.
+    }
+
+    const node = valueRef.current;
+    let selected = false;
+
+    if (node && typeof window !== "undefined") {
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      const selection = window.getSelection();
+      if (selection) {
+        selection.removeAllRanges();
+        selection.addRange(range);
+        selected = selection.toString().trim().length > 0;
+      }
+    }
+
+    setCopyStatus(hintFor(language, selected ? "selected" : "paste"));
+  }
 
   useEffect(() => {
     if (!voicesReady) return;
@@ -179,6 +219,33 @@ export default function GuideSession({
           >
             {shownText}
           </p>
+          {!finished && step.type === "type" ? (
+            <div className="mt-5 rounded-2xl border border-clay/50 bg-clay/10 px-4 py-4">
+              <p
+                ref={valueRef}
+                data-type-value
+                className="break-words text-[34px] leading-[1.25] font-bold text-cream select-all"
+              >
+                {typedValue}
+              </p>
+              <button
+                type="button"
+                data-copy-button
+                onClick={copyValue}
+                className="mt-4 min-h-[64px] w-full rounded-2xl bg-clay text-lg font-semibold text-[#2a1810] transition-colors hover:bg-clay-deep"
+              >
+                Copy
+              </button>
+              <p
+                data-copy-status
+                aria-live="polite"
+                className="mt-3 text-base leading-relaxed text-cream/70"
+              >
+                {copyStatus ?? hintFor(language, "paste")}
+              </p>
+            </div>
+          ) : null}
+
           {voice.note ? (
             <p aria-live="polite" lang={language.code} className="mt-4 text-base text-clay/90">
               {voice.note}

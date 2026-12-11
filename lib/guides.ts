@@ -16,9 +16,25 @@ export type Language = {
    * one the voice reads, so a step carries a spoken line of its own.
    */
   needsSpokenText?: boolean;
+  /** Shown on a type step: copy the value and paste it, do not type it. */
+  pasteHint?: string;
+  /** Shown after the copy button actually put the value on the clipboard. */
+  pasteCopied?: string;
+  /** Shown when the clipboard was unavailable and the value was selected instead. */
+  pasteSelected?: string;
 };
 
 export type LocalisedText = Record<string, string>;
+
+/** A tap step rings a spot. A type step asks for a value to be pasted in. */
+export type StepType = "tap" | "type";
+
+/** One thing the person setting the guide up types once, for reuse in steps. */
+export type GuideDetail = {
+  key: string;
+  label: string;
+  value: string;
+};
 
 /** Where the step points on its screenshot, as a percentage of the image. */
 export type StepTarget = {
@@ -44,6 +60,12 @@ export type GuideStep = {
   spoken?: LocalisedText;
   /** Optional pre-recorded voice per language; replaces the device voice. */
   audio?: Record<string, string>;
+  /** "tap" (the default) or "type", where the person pastes a saved value. */
+  type?: StepType;
+  /** Which saved detail a type step asks for. */
+  detail?: string;
+  /** Literal text a type step asks for, when it is not one of the saved details. */
+  value?: string;
 };
 
 export type Guide = {
@@ -55,6 +77,8 @@ export type Guide = {
   finish: { title: LocalisedText; instruction: LocalisedText; spoken?: LocalisedText };
   /** Where the guide came from: the sample data, or one she made on her own device. */
   source?: "sample" | "local";
+  /** Values typed in once and reused by type steps. Stays on the device. */
+  details?: GuideDetail[];
 };
 
 type GuideFile = {
@@ -107,6 +131,28 @@ export function getDefaultGuide(): Guide {
   }
 
   return guide;
+}
+
+/** The value a type step asks the person to paste. */
+export function detailValue(guide: Guide, step: GuideStep): string {
+  const literal = step.value?.trim();
+  if (literal) return literal;
+
+  const saved = guide.details?.find((detail) => detail.key === step.detail);
+  return saved?.value.trim() ?? "";
+}
+
+/** One of the type-step lines, in the chosen language, falling back to English. */
+export function hintFor(
+  language: Language,
+  kind: "paste" | "copied" | "selected",
+): string {
+  const field = kind === "paste" ? "pasteHint" : kind === "copied" ? "pasteCopied" : "pasteSelected";
+  const own = language[field];
+  if (own && own.trim()) return own;
+
+  const english = getLanguages().find((candidate) => candidate.code === "en");
+  return english?.[field] ?? "";
 }
 
 /**

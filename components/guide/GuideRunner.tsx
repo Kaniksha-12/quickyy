@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import GuideSession from "@/components/guide/GuideSession";
-import { getLanguage, languagesFor, textFor, type Guide } from "@/lib/guides";
+import { availableLanguages, textFor, type Guide } from "@/lib/guides";
 import { deleteStoredGuide, hydrateStoredGuide, listStoredGuides } from "@/lib/local-guides";
 import { downloadJson, exportGuideFile, importGuideFile } from "@/lib/guide-transfer";
 import { SYNCED_EVENT, deleteRemote } from "@/lib/sync";
@@ -73,9 +73,8 @@ export default function GuideRunner({
   ];
 
   const guide = all.find((candidate) => candidate.id === guideId) ?? all[0];
-  const languages = languagesFor(guide);
-  const language =
-    languages.find((option) => option.code === languageCode) ?? getLanguage(guide.languages[0]);
+  const languages = availableLanguages(guide);
+  const language = languages.find((option) => option.code === languageCode) ?? languages[0];
 
   async function removeLocal(id: string) {
     const record = localGuides.find((candidate) => candidate.id === id);

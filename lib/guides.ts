@@ -119,6 +119,22 @@ export function languagesFor(guide: Guide): Language[] {
   return guide.languages.map(getLanguage);
 }
 
+/**
+ * The languages this guide actually has lines for. A language button that
+ * leads to a step with no words of its own is worse than no button, so a
+ * language only counts when the title and every step have a line in it.
+ */
+export function availableLanguages(guide: Guide): Language[] {
+  const filled = (code: string): boolean =>
+    (guide.title[code] ?? "").trim().length > 0 &&
+    guide.steps.every((step) => (step.instruction[code] ?? "").trim().length > 0);
+
+  const codes = guide.languages.filter(filled);
+  const usable = codes.length > 0 ? codes : guide.languages.slice(0, 1);
+
+  return usable.map(getLanguage);
+}
+
 export function getGuides(): Guide[] {
   return file.guides;
 }

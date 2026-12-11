@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import GuideSession from "@/components/guide/GuideSession";
-import { getDefaultLanguage, getLanguage, languagesFor, textFor, type Guide } from "@/lib/guides";
+import { availableLanguages, getDefaultLanguage, textFor, type Guide } from "@/lib/guides";
 import { fetchPublishedGuide } from "@/lib/share";
 
 type State =
@@ -84,8 +84,8 @@ export default function PublicGuide({ id }: { id: string }) {
   }
 
   const guide = state.guide;
-  const languages = languagesFor(guide);
-  const language = languages.find((option) => option.code === languageCode) ?? getLanguage(guide.languages[0]);
+  const languages = availableLanguages(guide);
+  const language = languages.find((option) => option.code === languageCode) ?? languages[0];
 
   return (
     <div data-public-guide={guide.id} className="flex w-full flex-col items-center gap-6">

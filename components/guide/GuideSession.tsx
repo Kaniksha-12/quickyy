@@ -5,6 +5,8 @@ import Image from "next/image";
 import PhoneShell from "@/components/PhoneShell";
 import HighlightOverlay from "@/components/guide/HighlightOverlay";
 import HelpRequest from "@/components/guide/HelpRequest";
+import AskBox from "@/components/guide/AskBox";
+import { ASK_ON } from "@/lib/ask";
 import { useStepSpeech } from "@/hooks/useStepSpeech";
 import { useVoiceCommands } from "@/hooks/useVoiceCommands";
 import { VOICE_COMMANDS, voiceHelp, voiceLabels, type VoiceCommand } from "@/lib/voice-commands";
@@ -409,6 +411,16 @@ export default function GuideSession({
           stepNumber={stepIndex + 1}
           languageCode={language.code}
         />
+
+        {ASK_ON ? (
+          <AskBox
+            language={language.code}
+            guideTitle={textFor(guide.title, language.code)}
+            stepNumber={stepIndex + 1}
+            stepTitle={textFor(step.title, language.code)}
+            stepInstruction={shownText}
+          />
+        ) : null}
 
         <p className="mt-4 text-sm text-cream/35">
           {speaking ? "Speaking now." : "Tap Repeat any time you want to hear the step again."}

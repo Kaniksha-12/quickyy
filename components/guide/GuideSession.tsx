@@ -342,7 +342,7 @@ export default function GuideSession({
               }`}
             >
               <span aria-hidden className="mr-2">
-                &#127908;
+                &#9673;
               </span>
               {mic.listening ? labels.turnOff : labels.turnOn}
             </button>

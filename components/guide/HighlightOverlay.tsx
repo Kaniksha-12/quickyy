@@ -1,51 +1,53 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { DEFAULT_RADIUS, type StepTarget } from "@/lib/guides";
 
-type Box = { top: number; left: number; width: number; height: number };
+type Ring = { left: number; top: number; size: number };
 
 /**
- * Dims the phone screen and rings the element the current step points at.
- * The overlay never takes pointer events, so the target still looks and
- * behaves like something you can tap.
+ * Dims the screenshot and rings the spot the current step points at.
+ * The target is a percentage of the image itself, so the ring stays on the
+ * right spot whatever size the phone is drawn at.
  */
-export default function HighlightOverlay({ targetId }: { targetId: string | null }) {
+export default function HighlightOverlay({ target }: { target: StepTarget | null }) {
   const rootRef = useRef<HTMLDivElement | null>(null);
-  const [box, setBox] = useState<Box | null>(null);
+  const [ring, setRing] = useState<Ring | null>(null);
 
   useEffect(() => {
     const root = rootRef.current;
-    if (!root || !targetId) {
-      setBox(null);
-      return;
-    }
+    const image = root?.parentElement?.querySelector<HTMLImageElement>("img[data-guide-image]");
 
-    const screen = root.closest("[data-phone-screen]");
-    if (!screen) {
-      setBox(null);
-      return;
-    }
-
-    const target = screen.querySelector<HTMLElement>(`[data-guide-target="${targetId}"]`);
-
-    if (!target) {
-      setBox(null);
-      if (process.env.NODE_ENV !== "production") {
-        console.warn(`quickyy: no element carries data-guide-target="${targetId}"`);
-      }
+    if (!root || !image || !target) {
+      setRing(null);
       return;
     }
 
     let frame = 0;
 
     const measure = () => {
-      const screenBox = root.getBoundingClientRect();
-      const targetBox = target.getBoundingClientRect();
-      setBox({
-        top: targetBox.top - screenBox.top,
-        left: targetBox.left - screenBox.left,
-        width: targetBox.width,
-        height: targetBox.height,
+      const box = image.getBoundingClientRect();
+      const naturalWidth = image.naturalWidth || box.width;
+      const naturalHeight = image.naturalHeight || box.height;
+
+      if (naturalWidth === 0 || naturalHeight === 0) {
+        setRing(null);
+        return;
+      }
+
+      // object-contain centres the picture, so work out the picture's own box.
+      const scale = Math.min(box.width / naturalWidth, box.height / naturalHeight);
+      const width = naturalWidth * scale;
+      const height = naturalHeight * scale;
+      const originLeft = box.left + (box.width - width) / 2;
+      const originTop = box.top + (box.height - height) / 2;
+      const radius = ((target.radius ?? DEFAULT_RADIUS) / 100) * width;
+
+      const rootBox = root.getBoundingClientRect();
+      setRing({
+        left: originLeft + (target.x / 100) * width - radius - rootBox.left,
+        top: originTop + (target.y / 100) * height - radius - rootBox.top,
+        size: radius * 2,
       });
     };
 
@@ -57,35 +59,35 @@ export default function HighlightOverlay({ targetId }: { targetId: string | null
     schedule();
 
     const observer = new ResizeObserver(schedule);
-    observer.observe(screen);
-    observer.observe(target);
+    observer.observe(image);
+    if (root.parentElement) observer.observe(root.parentElement);
+    image.addEventListener("load", schedule);
     window.addEventListener("resize", schedule);
-    window.addEventListener("scroll", schedule, true);
 
     return () => {
       cancelAnimationFrame(frame);
       observer.disconnect();
+      image.removeEventListener("load", schedule);
       window.removeEventListener("resize", schedule);
-      window.removeEventListener("scroll", schedule, true);
     };
-  }, [targetId]);
+  }, [target]);
 
   return (
     <div ref={rootRef} aria-hidden className="pointer-events-none absolute inset-0 z-40">
-      {box ? (
+      {ring ? (
         <>
           <div
             data-guide-spotlight
             className="guide-spotlight"
-            style={{ top: box.top, left: box.left, width: box.width, height: box.height }}
+            style={{ left: ring.left, top: ring.top, width: ring.size, height: ring.size }}
           />
           <div
             className="guide-pulse"
             style={{
-              top: box.top - 6,
-              left: box.left - 6,
-              width: box.width + 12,
-              height: box.height + 12,
+              left: ring.left - 6,
+              top: ring.top - 6,
+              width: ring.size + 12,
+              height: ring.size + 12,
             }}
           />
         </>

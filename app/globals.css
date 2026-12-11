@@ -34,10 +34,11 @@ body {
    the phone screen dimmed by a very large spread shadow. */
 .guide-spotlight {
   position: absolute;
-  border-radius: 18px;
+  border-radius: 50%;
   box-shadow:
-    0 0 0 3px var(--color-clay),
-    0 0 0 9999px rgb(20 17 16 / 0.45);
+    0 0 0 4px var(--color-clay),
+    inset 0 0 26px 8px rgb(233 161 120 / 0.38),
+    0 0 0 9999px rgb(20 17 16 / 0.52);
   transition:
     top 220ms ease,
     left 220ms ease,
@@ -47,7 +48,7 @@ body {
 
 .guide-pulse {
   position: absolute;
-  border-radius: 22px;
+  border-radius: 50%;
   border: 2px solid var(--color-clay);
   opacity: 0;
 }

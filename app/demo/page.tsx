@@ -9,7 +9,7 @@ export const metadata = {
 
 export default function DemoPage() {
   return (
-    <main className="relative min-h-screen px-4 pb-16 pt-8 sm:pt-12">
+    <main className="relative min-h-screen overflow-hidden px-4 pb-16 pt-8 sm:pt-12">
       <div
         aria-hidden
         className="pointer-events-none absolute left-1/2 top-1/3 h-[420px] w-[420px] -translate-x-1/2 rounded-full bg-clay/10 blur-[120px]"

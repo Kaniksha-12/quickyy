@@ -1,53 +1,20 @@
 import type { ReactNode } from "react";
+import PhoneShell from "@/components/PhoneShell";
 
-export default function PhoneFrame({
-  children,
-  overlay,
-}: {
-  children: ReactNode;
-  overlay?: ReactNode;
-}) {
+export default function PhoneFrame({ children }: { children: ReactNode }) {
   return (
-    <div className="relative w-[320px] shrink-0 sm:w-[360px]">
+    <PhoneShell>
       <div
         aria-hidden
-        className="absolute inset-x-8 -bottom-4 top-16 rounded-[3rem] bg-clay/20 blur-3xl"
+        className="absolute left-1/2 top-[10px] z-30 h-[26px] w-[96px] -translate-x-1/2 rounded-full bg-[#151210]"
       />
-
-      <div className="relative rounded-[3rem] bg-[#211d1a] p-[11px] shadow-[0_40px_90px_-35px_rgba(0,0,0,0.95)] ring-1 ring-white/10">
-        <span
-          aria-hidden
-          className="absolute -left-[3px] top-[124px] h-9 w-[3px] rounded-l bg-[#3b332d]"
-        />
-        <span
-          aria-hidden
-          className="absolute -left-[3px] top-[180px] h-14 w-[3px] rounded-l bg-[#3b332d]"
-        />
-        <span
-          aria-hidden
-          className="absolute -right-[3px] top-[152px] h-20 w-[3px] rounded-r bg-[#3b332d]"
-        />
-
-        <div
-          data-phone-screen
-          className="relative h-[660px] overflow-hidden rounded-[2.45rem] bg-cream"
-        >
-          <div
-            aria-hidden
-            className="absolute left-1/2 top-[10px] z-30 h-[26px] w-[96px] -translate-x-1/2 rounded-full bg-[#151210]"
-          />
-          <StatusBar />
-          <div className="flex h-full flex-col px-6 pb-8 pt-[52px]">
-            {children}
-          </div>
-          {overlay}
-          <div
-            aria-hidden
-            className="absolute bottom-2.5 left-1/2 h-[5px] w-[110px] -translate-x-1/2 rounded-full bg-espresso/25"
-          />
-        </div>
-      </div>
-    </div>
+      <StatusBar />
+      <div className="flex h-full flex-col px-6 pb-8 pt-[52px]">{children}</div>
+      <div
+        aria-hidden
+        className="absolute bottom-2.5 left-1/2 h-[5px] w-[110px] -translate-x-1/2 rounded-full bg-espresso/25"
+      />
+    </PhoneShell>
   );
 }
 

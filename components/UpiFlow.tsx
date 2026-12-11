@@ -2,14 +2,7 @@
 
 import { useState } from "react";
 
-export type UpiScreen = "amount" | "pin" | "success";
-
-type UpiFlowProps = {
-  /** Screen to show. Leave it out and the flow moves itself. */
-  screen?: UpiScreen;
-  /** Called when the flow wants to move to another screen. */
-  onNavigate?: (screen: UpiScreen) => void;
-};
+type Step = "amount" | "pin" | "success";
 
 const PAYEE = {
   name: "Ramesh Kumar",
@@ -19,23 +12,39 @@ const PAYEE = {
 
 const AMOUNT = "1,250";
 
-export default function UpiFlow({ screen, onNavigate }: UpiFlowProps) {
-  const [internalStep, setInternalStep] = useState<UpiScreen>("amount");
+export default function UpiFlow() {
+  const [step, setStep] = useState<Step>("amount");
+  const [pin, setPin] = useState("");
 
-  const step = screen ?? internalStep;
+  function addDigit(digit: string) {
+    setPin((current) => (current.length < 6 ? current + digit : current));
+  }
 
-  function go(next: UpiScreen) {
-    setInternalStep(next);
-    onNavigate?.(next);
+  function removeDigit() {
+    setPin((current) => current.slice(0, -1));
+  }
+
+  function startOver() {
+    setPin("");
+    setStep("amount");
   }
 
   return (
     <div className="flex h-full flex-col">
-      {step === "amount" && <AmountScreen onContinue={() => go("pin")} />}
+      {step === "amount" && <AmountScreen onContinue={() => setStep("pin")} />}
       {step === "pin" && (
-        <PinScreen onBack={() => go("amount")} onPay={() => go("success")} />
+        <PinScreen
+          pin={pin}
+          onDigit={addDigit}
+          onBackspace={removeDigit}
+          onBack={() => {
+            setPin("");
+            setStep("amount");
+          }}
+          onPay={() => setStep("success")}
+        />
       )}
-      {step === "success" && <SuccessScreen onDone={() => go("amount")} />}
+      {step === "success" && <SuccessScreen onDone={startOver} />}
     </div>
   );
 }
@@ -78,10 +87,7 @@ function AmountScreen({ onContinue }: { onContinue: () => void }) {
         <p className="text-sm text-mocha">{PAYEE.handle}</p>
       </div>
 
-      <div
-        data-guide-target="amount-card"
-        className="mt-7 rounded-3xl border border-espresso/10 bg-white/75 px-5 py-6 text-center"
-      >
+      <div className="mt-7 rounded-3xl border border-espresso/10 bg-white/75 px-5 py-6 text-center">
         <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-mocha">
           Amount
         </p>
@@ -98,7 +104,6 @@ function AmountScreen({ onContinue }: { onContinue: () => void }) {
         </p>
         <button
           type="button"
-          data-guide-target="amount-continue"
           onClick={onContinue}
           className="h-16 w-full rounded-2xl bg-espresso text-lg font-semibold text-cream active:bg-espresso/90"
         >
@@ -109,19 +114,20 @@ function AmountScreen({ onContinue }: { onContinue: () => void }) {
   );
 }
 
-function PinScreen({ onBack, onPay }: { onBack: () => void; onPay: () => void }) {
+function PinScreen({
+  pin,
+  onDigit,
+  onBackspace,
+  onBack,
+  onPay,
+}: {
+  pin: string;
+  onDigit: (digit: string) => void;
+  onBackspace: () => void;
+  onBack: () => void;
+  onPay: () => void;
+}) {
   const keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9"];
-
-  // The PIN lives with the screen, so leaving the screen clears it.
-  const [pin, setPin] = useState("");
-
-  function addDigit(digit: string) {
-    setPin((current) => (current.length < 6 ? current + digit : current));
-  }
-
-  function removeDigit() {
-    setPin((current) => current.slice(0, -1));
-  }
 
   return (
     <>
@@ -145,12 +151,12 @@ function PinScreen({ onBack, onPay }: { onBack: () => void; onPay: () => void })
         ))}
       </div>
 
-      <div data-guide-target="pin-keypad" className="mt-8 grid grid-cols-3 gap-2.5">
+      <div className="mt-8 grid grid-cols-3 gap-2.5">
         {keys.map((key) => (
           <button
             key={key}
             type="button"
-            onClick={() => addDigit(key)}
+            onClick={() => onDigit(key)}
             className="h-14 rounded-2xl bg-white/75 text-2xl font-semibold text-espresso ring-1 ring-espresso/10 active:bg-sand"
           >
             {key}
@@ -159,14 +165,14 @@ function PinScreen({ onBack, onPay }: { onBack: () => void; onPay: () => void })
         <span aria-hidden />
         <button
           type="button"
-          onClick={() => addDigit("0")}
+          onClick={() => onDigit("0")}
           className="h-14 rounded-2xl bg-white/75 text-2xl font-semibold text-espresso ring-1 ring-espresso/10 active:bg-sand"
         >
           0
         </button>
         <button
           type="button"
-          onClick={removeDigit}
+          onClick={onBackspace}
           aria-label="Delete last digit"
           className="flex h-14 items-center justify-center rounded-2xl text-mocha active:bg-sand"
         >
@@ -190,7 +196,6 @@ function PinScreen({ onBack, onPay }: { onBack: () => void; onPay: () => void })
       <div className="mt-auto pt-6">
         <button
           type="button"
-          data-guide-target="pin-pay"
           onClick={onPay}
           disabled={pin.length < 6}
           className="h-16 w-full rounded-2xl bg-espresso text-lg font-semibold text-cream transition-opacity disabled:opacity-30"
@@ -224,10 +229,7 @@ function SuccessScreen({ onDone }: { onDone: () => void }) {
         </p>
         <p className="mt-1 text-base text-mocha">to {PAYEE.name}</p>
 
-        <div
-          data-guide-target="success-summary"
-          className="mt-7 w-full space-y-2 rounded-2xl border border-espresso/10 bg-white/60 px-4 py-3.5 text-left text-xs text-mocha"
-        >
+        <div className="mt-7 w-full space-y-2 rounded-2xl border border-espresso/10 bg-white/60 px-4 py-3.5 text-left text-xs text-mocha">
           <div className="flex justify-between">
             <span>Reference</span>
             <span className="font-mono text-espresso/80">4471 8820 9931</span>

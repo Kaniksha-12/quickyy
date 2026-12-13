@@ -1,7 +1,8 @@
-import { SYNC_CONFIGURED, supabase } from "@/lib/supabase/client";
-
-/** The ask box stays hidden until the function behind it is deployed. */
-export const ASK_ON = process.env.NEXT_PUBLIC_POOCHHO === "on";
+/**
+ * One question about the step in front of her. The answer comes from
+ * `app/api/ask`, which holds the Gemini key on the server; nothing secret is in
+ * this file or in the bundle it ends up in.
+ */
 
 export type AskInput = {
   question: string;
@@ -12,46 +13,65 @@ export type AskInput = {
   stepInstruction: string;
 };
 
-/**
- * One question about the step in front of her. The answer comes from the
- * poochho function; the Gemini key lives there and never reaches this code.
- */
+/** Every way the route can say it could not answer. */
+export type AskErrorCode =
+  | "offline"
+  | "not-configured"
+  | "rate-limited"
+  | "busy"
+  | "timeout"
+  | "unreachable"
+  | "key-refused"
+  | "gemini-failed"
+  | "no-answer"
+  | "bad-json"
+  | "empty-question";
+
+const KNOWN: AskErrorCode[] = [
+  "offline",
+  "not-configured",
+  "rate-limited",
+  "busy",
+  "timeout",
+  "unreachable",
+  "key-refused",
+  "gemini-failed",
+  "no-answer",
+  "bad-json",
+  "empty-question",
+];
+
+/** Carries the code, so the box can say something useful in her language. */
+export class AskError extends Error {
+  readonly code: AskErrorCode;
+
+  constructor(code: AskErrorCode) {
+    super(code);
+    this.name = "AskError";
+    this.code = code;
+  }
+}
+
 export async function askAboutStep(input: AskInput): Promise<string> {
-  const client = supabase();
-  if (!ASK_ON || !SYNC_CONFIGURED || !client) throw new Error("Ask is not on yet.");
-
-  const { data } = await client.auth.getSession();
-  if (!data.session) throw new Error("Sign in to use Ask.");
-
-  const url = `${(process.env.NEXT_PUBLIC_SUPABASE_URL ?? "").replace(/\/$/, "")}/functions/v1/poochho`;
-
   let response: Response;
   try {
-    response = await fetch(url, {
+    response = await fetch("/api/ask", {
       method: "POST",
-      headers: {
-        Authorization: `Bearer ${data.session.access_token}`,
-        "Content-Type": "application/json",
-      },
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify(input),
     });
   } catch {
-    throw new Error("No internet. Try again in a moment.");
+    throw new AskError("offline");
   }
 
   const body = (await response.json().catch(() => ({}))) as { answer?: string; error?: string };
 
   if (!response.ok) {
-    throw new Error(
-      body.error === "not-configured"
-        ? "Ask is not ready yet."
-        : "No answer came back. Try again.",
-    );
+    throw new AskError(KNOWN.find((code) => code === body.error) ?? "gemini-failed");
   }
 
   const answer = (body.answer ?? "").trim();
-  if (!answer) throw new Error("The answer came back empty. Try again.");
+  if (!answer) throw new AskError("no-answer");
 
   return answer;
 }
-

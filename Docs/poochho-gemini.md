@@ -3,17 +3,44 @@
 The app can put a small "Poochho" box on a step: she types a question about the
 screen in front of her and gets two or three sentences back in her language.
 
-Nothing about it runs until you switch it on. Until then the box is not shown at
-all, no key is anywhere in the repo, and the app is exactly what it is today.
+## What runs today
+
+The box asks `app/api/ask`, a route handler that ships with the app and runs on
+the server next to the pages. That route reads `GEMINI_API_KEY` from the
+deployment's environment (on Vercel: Project -> Settings -> Environment
+Variables), calls Gemini, and returns two or three sentences. The default model
+is `gemini-3.5-flash-lite`; set `GEMINI_MODEL` to use another one without
+touching the code.
+
+The key is server-side only. It is not a `NEXT_PUBLIC_` variable, so it is not
+in the browser bundle and never reaches the phone.
+
+When it cannot answer, the route says why in plain terms, and the box shows one
+short line:
+
+| What happened | Status | `error` |
+| --- | --- | --- |
+| No key in the environment | 503 | `not-configured` |
+| Empty question | 400 | `empty-question` |
+| Same address asking too often, or Gemini rate limiting | 429 | `rate-limited`, `busy` |
+| Gemini did not answer in 20 seconds | 504 | `timeout` |
+| Key or model name refused | 502 | `key-refused` |
+| Gemini answered with nothing usable | 502 | `no-answer` |
+
+The Supabase edge function described below is the earlier draft of the same idea.
+It is not deployed and the app no longer calls it. It stays here because the
+thinking about the key and the prompt is the same.
 
 ## What is in the repo
 
 - `supabase/functions/poochho/index.ts`: the function. It takes the question plus
   the current step, asks Gemini, and returns the answer. The key is read from the
   function's own environment, so it never reaches the phone.
-- The app asks only when `NEXT_PUBLIC_POOCHHO=on` and Supabase is configured.
+- `app/api/ask/route.ts`: the route the app actually asks, on Vercel.
+- The Supabase draft asks only when `NEXT_PUBLIC_POOCHHO=on` and Supabase is
+  configured. The app no longer sets that.
 
-## Switching it on, in order
+## Switching the Supabase draft on, in order
 
 1. Get a Gemini API key from https://aistudio.google.com/apikey. Keep it out of
    this repo, out of `.env.local`, and out of any chat.

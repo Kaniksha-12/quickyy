@@ -88,16 +88,23 @@ call the database API directly with the publishable key. So the database allows 
 signed-in person to touch only rows they own, and allows anyone at all to read only
 the rows marked published. The details table has no public policy at all.
 
-## The Gemini function
+## The ask box and Gemini
 
-The ask box sends one question plus the step in front of her to a Supabase edge
-function. That function holds the Gemini key in its own environment, calls Gemini,
-and returns two or three short sentences in her language. The key is never in the
-app, never in the repo, and never sent to the phone. The function deploys with
-JWT checking on, so only a signed-in person can spend it.
+The ask box sends one question plus the step in front of her to `app/api/ask`, a
+route handler that runs on the server beside the pages. That route holds the
+Gemini key in the deployment's environment, calls Gemini, and returns two or three
+short sentences in the language the guide is being read in. The key is never in
+the app, never in the repo, and never sent to the phone: it is not a
+`NEXT_PUBLIC_` variable, so it cannot end up in the browser bundle.
 
-The box stays hidden until the function is deployed and the app is told it is live.
-Until then the app is exactly the local app.
+Nothing is asked until the person has read what leaves the phone and tapped
+"Got it". What leaves is the question, the guide's name, the step number, the step
+title, the step's line and the chosen language; the screenshot stays put.
+
+When the route cannot answer it says so: no key set, the key refused, Gemini rate
+limiting, and a slow answer each get their own short line in the box, so it never
+sits there blank. The route also counts questions per address as a best-effort
+brake on a burst, and the question itself is capped at 500 characters.
 
 ## What is not built
 

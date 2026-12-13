@@ -171,6 +171,33 @@ address) never syncs: it stays in this browser, which is what the app promises.
 Only the publishable key belongs in the browser. A service role key must never
 be put in `.env.local` or anywhere in this repo.
 
+## The app's own language
+
+The words around the guides (headings, buttons, the shared-guide messages) live
+in `lib/ui-copy.ts`, in English and Hinglish. English is the default. The switch
+in the header of every page sets the other one, and the choice is remembered in
+this browser by `lib/ui-language.ts`. Guide text is separate: it comes from
+`data/steps.json`, one line per language, and the language buttons under the
+phone switch that.
+
+A page or component reads the choice with `useUiLang()` and asks for a line with
+`uiText(language, "key")`. Adding a line means adding the key to both
+dictionaries in `lib/ui-copy.ts`; a key missing from one of them falls back to
+English rather than showing a blank.
+
+## The look
+
+Paper, ink and one accent, with hard borders and offset shadows instead of blur
+and glass. The colours are theme tokens in `app/globals.css` (`paper`,
+`paper-2`, `ink`, `accent`, `accent-deep`, `butter`), so a page asks for
+`bg-paper` or `text-ink` and never for a raw hex.
+
+The one 3D moment is the hero phone: it leans towards the pointer and settles
+flat when the pointer leaves (`HeroPhone` in `app/page.tsx`). Everything that
+moves sits inside `prefers-reduced-motion: no-preference`, so a device that asks
+for less motion gets a still page with no transitions.
+
+
 ## What comes next
 
 - A shareable link so the guide opens on the parent's phone without a file
@@ -179,3 +206,4 @@ be put in `.env.local` or anywhere in this repo.
 ## Stack
 
 Next.js (App Router), TypeScript, Tailwind CSS.
+

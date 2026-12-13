@@ -20,10 +20,10 @@ const REQUIRED = ["hi", "en"];
 
 /** The three details every guide offers, plus room for four of her own. */
 const FIXED_DETAILS = [
-  { key: "name", label: "Name", placeholder: "Poora naam" },
+  { key: "name", label: "Name", placeholder: "Full name" },
   { key: "dob", label: "Date of birth", placeholder: "11 Apr 2008" },
-  { key: "address", label: "Address", placeholder: "Ghar ka pata" },
-  { key: "helperName", label: "Helper name", placeholder: "Jise madad ke liye message jayega" },
+  { key: "address", label: "Address", placeholder: "Home address" },
+  { key: "helperName", label: "Helper name", placeholder: "Who gets the help message" },
   { key: "helperNumber", label: "Helper number", placeholder: "10 digit mobile number" },
 ];
 const EXTRA_SLOTS = 4;
@@ -365,15 +365,15 @@ export default function GuideEditor({ languages }: { languages: Language[] }) {
       <div className="flex items-center justify-between">
         <Link
           href="/guide"
-          className="flex items-center gap-2 text-sm text-cream/60 transition-colors hover:text-cream"
+          className="flex items-center gap-2 text-sm text-ink/70 transition-colors hover:text-ink"
         >
           <span aria-hidden>←</span> Back to the guides
         </Link>
-        <span className="text-sm text-cream/35">{editingId ? "Editing a guide" : "New guide"}</span>
+        <span className="text-sm text-ink/65">{editingId ? "Editing a guide" : "New guide"}</span>
       </div>
 
       <label className="flex flex-col gap-2">
-        <span className="text-sm font-semibold uppercase tracking-[0.16em] text-clay">Guide name</span>
+        <span className="text-sm font-semibold uppercase tracking-[0.16em] text-accent-deep">Guide name</span>
         <input
           data-create-name
           value={name}
@@ -382,18 +382,18 @@ export default function GuideEditor({ languages }: { languages: Language[] }) {
             clearProblems();
           }}
           placeholder="Bijli bill bharna"
-          className="min-h-[64px] rounded-2xl border border-white/15 bg-white/5 px-5 text-xl text-cream outline-none placeholder:text-cream/25 focus:border-clay"
+          className="min-h-[64px] rounded-2xl border-2 border-ink/20 bg-paper-2 px-5 text-xl text-ink outline-none placeholder:text-ink/60 focus:border-accent"
         />
       </label>
 
       <section
         data-details-block
-        className="rounded-3xl border border-white/10 bg-white/5 p-4 sm:p-6"
+        className="rounded-3xl border-2 border-ink/15 bg-paper-2 p-4 sm:p-6"
       >
-        <p className="text-sm font-semibold uppercase tracking-[0.16em] text-clay">
+        <p className="text-sm font-semibold uppercase tracking-[0.16em] text-accent-deep">
           Details she can paste
         </p>
-        <p className="mt-2 text-sm text-cream/45">
+        <p className="mt-2 text-sm text-ink/65">
           Fill these once. A type step can ask for one of them by name. They stay on this device,
           and only leave it inside a guide file you export.
         </p>
@@ -409,8 +409,8 @@ export default function GuideEditor({ languages }: { languages: Language[] }) {
                   onChange={(event) => setDetailLabel(detail.key, event.target.value)}
                   placeholder="Name this detail"
                   aria-label={`Detail ${index + 1} name`}
-                  className={`min-h-[52px] rounded-xl border border-white/15 px-4 text-base text-cream outline-none placeholder:text-cream/25 focus:border-clay sm:w-44 ${
-                    fixed ? "bg-white/5 text-cream/70" : "bg-ink-2/60"
+                  className={`min-h-[52px] rounded-xl border-2 border-ink/20 px-4 text-base text-ink outline-none placeholder:text-ink/60 focus:border-accent sm:w-44 ${
+                    fixed ? "bg-paper-2 text-ink/75" : "bg-ink/5"
                   }`}
                 />
                 <input
@@ -419,7 +419,7 @@ export default function GuideEditor({ languages }: { languages: Language[] }) {
                   onChange={(event) => setDetailValue(detail.key, event.target.value)}
                   placeholder={fixed ? FIXED_DETAILS[index].placeholder : "Value"}
                   aria-label={`Detail ${index + 1} value`}
-                  className="min-h-[52px] flex-1 rounded-xl border border-white/15 bg-ink-2/60 px-4 text-base text-cream outline-none placeholder:text-cream/25 focus:border-clay"
+                  className="min-h-[52px] flex-1 rounded-xl border-2 border-ink/20 bg-ink/5 px-4 text-base text-ink outline-none placeholder:text-ink/60 focus:border-accent"
                 />
               </div>
             );
@@ -428,7 +428,7 @@ export default function GuideEditor({ languages }: { languages: Language[] }) {
       </section>
 
       <div className="flex flex-wrap items-center gap-4">
-        <label className="inline-flex min-h-[64px] cursor-pointer items-center rounded-2xl bg-clay px-6 text-lg font-semibold text-[#2a1810] transition-colors hover:bg-clay-deep">
+        <label className="inline-flex min-h-[64px] cursor-pointer items-center rounded-2xl bg-accent px-6 text-lg font-semibold text-paper transition-colors hover:bg-accent-deep">
           Add screenshots
           <input
             data-create-files
@@ -439,13 +439,13 @@ export default function GuideEditor({ languages }: { languages: Language[] }) {
             onChange={(event) => addFiles(event.target.files)}
           />
         </label>
-        <span data-create-count className="text-base text-cream/45">
+        <span data-create-count className="text-base text-ink/65">
           {steps.length} step{steps.length === 1 ? "" : "s"}
         </span>
       </div>
 
       {steps.length === 0 ? (
-        <p className="rounded-3xl border border-dashed border-white/15 px-6 py-10 text-center text-lg text-cream/45">
+        <p className="rounded-3xl border border-dashed border-ink/20 px-6 py-10 text-center text-lg text-ink/65">
           Take a screenshot of each screen she will see, then add them here in order.
         </p>
       ) : null}
@@ -457,10 +457,10 @@ export default function GuideEditor({ languages }: { languages: Language[] }) {
           <section
             key={step.key}
             data-step-card
-            className="rounded-3xl border border-white/10 bg-white/5 p-4 sm:p-6"
+            className="rounded-3xl border-2 border-ink/15 bg-paper-2 p-4 sm:p-6"
           >
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <p data-step-number className="text-lg font-semibold text-cream">
+              <p data-step-number className="text-lg font-semibold text-ink">
                 Step {index + 1}
               </p>
               <div className="flex items-center gap-2">
@@ -470,7 +470,7 @@ export default function GuideEditor({ languages }: { languages: Language[] }) {
                   onClick={() => moveStep(index, -1)}
                   disabled={index === 0}
                   aria-label={`Move step ${index + 1} up`}
-                  className="min-h-[56px] min-w-[56px] rounded-xl bg-white/8 text-xl text-cream ring-1 ring-white/15 disabled:opacity-30"
+                  className="min-h-[56px] min-w-[56px] rounded-xl bg-paper-2 text-xl text-ink border-2 border-ink/70 disabled:opacity-30"
                 >
                   Up
                 </button>
@@ -480,7 +480,7 @@ export default function GuideEditor({ languages }: { languages: Language[] }) {
                   onClick={() => moveStep(index, 1)}
                   disabled={index === steps.length - 1}
                   aria-label={`Move step ${index + 1} down`}
-                  className="min-h-[56px] min-w-[56px] rounded-xl bg-white/8 text-xl text-cream ring-1 ring-white/15 disabled:opacity-30"
+                  className="min-h-[56px] min-w-[56px] rounded-xl bg-paper-2 text-xl text-ink border-2 border-ink/70 disabled:opacity-30"
                 >
                   Down
                 </button>
@@ -489,7 +489,7 @@ export default function GuideEditor({ languages }: { languages: Language[] }) {
                   data-step-remove
                   onClick={() => removeStep(step.key)}
                   aria-label={`Remove step ${index + 1}`}
-                  className="min-h-[56px] rounded-xl bg-white/8 px-4 text-base font-semibold text-cream ring-1 ring-white/15"
+                  className="min-h-[56px] rounded-xl bg-paper-2 px-4 text-base font-semibold text-ink border-2 border-ink/70"
                 >
                   Remove
                 </button>
@@ -526,7 +526,7 @@ export default function GuideEditor({ languages }: { languages: Language[] }) {
                       data-x={round(step.target.x)}
                       data-y={round(step.target.y)}
                       aria-hidden
-                      className="pointer-events-none absolute aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-clay bg-clay/20"
+                      className="pointer-events-none absolute aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-accent bg-accent/15"
                       style={{
                         left: `${step.target.x}%`,
                         top: `${step.target.y}%`,
@@ -537,9 +537,9 @@ export default function GuideEditor({ languages }: { languages: Language[] }) {
                     <div
                       data-step-unset
                       aria-hidden
-                      className="pointer-events-none absolute inset-0 flex items-center justify-center rounded-xl border-2 border-dashed border-clay/70 bg-black/45"
+                      className="pointer-events-none absolute inset-0 flex items-center justify-center rounded-xl border-2 border-dashed border-accent/60 bg-black/45"
                     >
-                      <span className="rounded-full bg-clay px-3 py-1 text-sm font-semibold text-[#2a1810]">
+                      <span className="rounded-full bg-accent px-3 py-1 text-sm font-semibold text-paper">
                         Tap the spot
                       </span>
                     </div>
@@ -547,7 +547,7 @@ export default function GuideEditor({ languages }: { languages: Language[] }) {
                 </div>
 
                 <label className="mt-3 flex flex-col gap-1">
-                  <span className="text-sm text-cream/55">Ring size</span>
+                  <span className="text-sm text-ink/70">Ring size</span>
                   <input
                     data-step-radius
                     type="range"
@@ -562,25 +562,25 @@ export default function GuideEditor({ languages }: { languages: Language[] }) {
               </div>
 
               <div className="flex flex-1 flex-col gap-3">
-                <p data-step-hint className="text-sm text-cream/45">
+                <p data-step-hint className="text-sm text-ink/65">
                   {step.target
                     ? "Tap or drag on the screenshot to move the marker."
                     : "No spot marked yet. Tap the screenshot where she should tap, or this step cannot be saved."}
                 </p>
 
                 <label className="flex flex-col gap-1">
-                  <span className="text-sm text-cream/55">Step name (shown small above the line)</span>
+                  <span className="text-sm text-ink/70">Step name (shown small above the line)</span>
                   <input
                     data-step-label
                     value={step.label}
                     onChange={(event) => setLabel(step.key, event.target.value)}
                     placeholder={`Step ${index + 1}`}
-                    className="min-h-[56px] rounded-xl border border-white/15 bg-ink-2/60 px-4 text-base text-cream outline-none placeholder:text-cream/25 focus:border-clay"
+                    className="min-h-[56px] rounded-xl border-2 border-ink/20 bg-ink/5 px-4 text-base text-ink outline-none placeholder:text-ink/60 focus:border-accent"
                   />
                 </label>
 
                 <div className="flex flex-col gap-2">
-                  <span className="text-sm text-cream/55">What does this step ask for?</span>
+                  <span className="text-sm text-ink/70">What does this step ask for?</span>
                   <div
                     className="flex flex-wrap gap-2"
                     role="group"
@@ -591,10 +591,10 @@ export default function GuideEditor({ languages }: { languages: Language[] }) {
                       data-step-type="tap"
                       aria-pressed={step.type === "tap"}
                       onClick={() => setStepType(step.key, "tap")}
-                      className={`min-h-[52px] rounded-xl px-4 text-base font-semibold ring-1 transition-colors ${
+                      className={`min-h-[52px] rounded-xl px-4 text-base font-semibold border-2 border-ink/30 transition-colors ${
                         step.type === "tap"
-                          ? "bg-clay text-[#2a1810] ring-clay"
-                          : "bg-white/8 text-cream ring-white/15"
+                          ? "border-ink bg-accent text-paper"
+                          : "bg-paper-2 text-ink"
                       }`}
                     >
                       Tap a spot
@@ -604,10 +604,10 @@ export default function GuideEditor({ languages }: { languages: Language[] }) {
                       data-step-type="type"
                       aria-pressed={step.type === "type"}
                       onClick={() => setStepType(step.key, "type")}
-                      className={`min-h-[52px] rounded-xl px-4 text-base font-semibold ring-1 transition-colors ${
+                      className={`min-h-[52px] rounded-xl px-4 text-base font-semibold border-2 border-ink/30 transition-colors ${
                         step.type === "type"
-                          ? "bg-clay text-[#2a1810] ring-clay"
-                          : "bg-white/8 text-cream ring-white/15"
+                          ? "border-ink bg-accent text-paper"
+                          : "bg-paper-2 text-ink"
                       }`}
                     >
                       Type a value
@@ -621,7 +621,7 @@ export default function GuideEditor({ languages }: { languages: Language[] }) {
                         value={step.detail}
                         onChange={(event) => setStepDetail(step.key, event.target.value)}
                         aria-label={`Value for step ${index + 1}`}
-                        className="min-h-[52px] rounded-xl border border-white/15 bg-ink-2/60 px-3 text-base text-cream outline-none focus:border-clay"
+                        className="min-h-[52px] rounded-xl border-2 border-ink/20 bg-ink/5 px-3 text-base text-ink outline-none focus:border-accent"
                       >
                         <option value="">Write the value here</option>
                         {details
@@ -639,7 +639,7 @@ export default function GuideEditor({ languages }: { languages: Language[] }) {
                           value={step.value}
                           onChange={(event) => setStepValue(step.key, event.target.value)}
                           placeholder="The value she should paste"
-                          className="rounded-xl border border-white/15 bg-ink-2/60 px-4 py-3 text-lg text-cream outline-none placeholder:text-cream/20 focus:border-clay"
+                          className="rounded-xl border-2 border-ink/20 bg-ink/5 px-4 py-3 text-lg text-ink outline-none placeholder:text-ink/60 focus:border-accent"
                         />
                       ) : null}
                     </div>
@@ -649,7 +649,7 @@ export default function GuideEditor({ languages }: { languages: Language[] }) {
                 {languages.map((language) => (
                   <div key={language.code} className="flex flex-col gap-3">
                     <label className="flex flex-col gap-1">
-                      <span className="text-sm text-cream/60">
+                      <span className="text-sm text-ink/70">
                         <span lang={language.code}>{language.label}</span>
                         {language.needsSpokenText ? " - shown on screen" : ""}
                         {REQUIRED.includes(language.code) ? " *" : ""}
@@ -660,13 +660,13 @@ export default function GuideEditor({ languages }: { languages: Language[] }) {
                         rows={2}
                         value={step.instruction[language.code] ?? ""}
                         onChange={(event) => setInstruction(step.key, language.code, event.target.value)}
-                        className="rounded-xl border border-white/15 bg-ink-2/60 px-4 py-3 text-lg text-cream outline-none placeholder:text-cream/20 focus:border-clay"
+                        className="rounded-xl border-2 border-ink/20 bg-ink/5 px-4 py-3 text-lg text-ink outline-none placeholder:text-ink/60 focus:border-accent"
                       />
                     </label>
 
                     {language.needsSpokenText ? (
                       <label className="flex flex-col gap-1">
-                        <span className="text-sm text-cream/60">
+                        <span className="text-sm text-ink/70">
                           {language.label} - spoken out loud (optional, the line above is used if empty)
                         </span>
                         <textarea
@@ -675,7 +675,7 @@ export default function GuideEditor({ languages }: { languages: Language[] }) {
                           rows={2}
                           value={step.spoken[language.code] ?? ""}
                           onChange={(event) => setSpoken(step.key, language.code, event.target.value)}
-                          className="rounded-xl border border-white/10 bg-ink-2/40 px-4 py-3 text-lg text-cream outline-none placeholder:text-cream/20 focus:border-clay"
+                          className="rounded-xl border-2 border-ink/15 bg-ink/5 px-4 py-3 text-lg text-ink outline-none placeholder:text-ink/60 focus:border-accent"
                         />
                       </label>
                     ) : null}
@@ -690,7 +690,7 @@ export default function GuideEditor({ languages }: { languages: Language[] }) {
       {problems.length > 0 ? (
         <ul
           data-create-problems
-          className="rounded-2xl border border-clay/40 bg-clay/10 px-5 py-4 text-base text-cream"
+          className="rounded-2xl border border-accent/40 bg-accent/8 px-5 py-4 text-base text-ink"
         >
           {problems.map((problem) => (
             <li key={problem}>{problem}</li>
@@ -704,13 +704,13 @@ export default function GuideEditor({ languages }: { languages: Language[] }) {
           data-create-save
           onClick={save}
           disabled={saving}
-          className="min-h-[64px] rounded-2xl bg-clay px-8 text-lg font-semibold text-[#2a1810] transition-colors hover:bg-clay-deep disabled:opacity-50"
+          className="min-h-[64px] rounded-2xl bg-accent px-8 text-lg font-semibold text-paper transition-colors hover:bg-accent-deep disabled:opacity-50"
         >
           {saving ? "Saving..." : editingId ? "Save changes" : "Save and play"}
         </button>
         <Link
           href="/guide"
-          className="inline-flex min-h-[64px] items-center rounded-2xl px-6 text-lg font-semibold text-cream/60 ring-1 ring-white/15 transition-colors hover:text-cream"
+          className="inline-flex min-h-[64px] items-center rounded-2xl px-6 text-lg font-semibold text-ink/70 border-2 border-ink/70 transition-colors hover:text-ink"
         >
           Cancel
         </Link>
@@ -718,3 +718,4 @@ export default function GuideEditor({ languages }: { languages: Language[] }) {
     </div>
   );
 }
+

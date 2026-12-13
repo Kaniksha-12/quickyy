@@ -10,6 +10,7 @@ import { useStepSpeech } from "@/hooks/useStepSpeech";
 import { useVoiceCommands } from "@/hooks/useVoiceCommands";
 import { VOICE_COMMANDS, voiceHelp, voiceLabels, type VoiceCommand } from "@/lib/voice-commands";
 import { detailValue, hintFor, speechFor, textFor, type Guide, type Language } from "@/lib/guides";
+import { uiText } from "@/lib/ui-copy";
 
 export default function GuideSession({
   guide,
@@ -240,6 +241,12 @@ export default function GuideSession({
             />
           </div>
         </div>
+
+        {guide.source === "sample" ? (
+          <p data-guide-sample className="mt-3 text-sm font-medium text-ink/60">
+            {uiText(language.code === "hi" ? "hi" : "en", "sample.line")}
+          </p>
+        ) : null}
 
         <div className="hard-card-sm mt-6 rounded-3xl px-6 py-6">
           <p

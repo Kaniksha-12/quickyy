@@ -62,11 +62,11 @@ function ScreenHeader({
         type="button"
         onClick={onBack}
         aria-label="Go back"
-        className="flex h-11 w-11 items-center justify-center rounded-full bg-white/70 text-xl text-espresso ring-1 ring-espresso/10 active:bg-sand"
+        className="flex h-11 w-11 items-center justify-center rounded-full bg-white/70 text-xl text-ink/85 ring-1 ring-ink/15 active:bg-paper-2"
       >
         <span aria-hidden>←</span>
       </button>
-      <span className="text-sm font-semibold tracking-wide text-mocha">
+      <span className="text-sm font-semibold tracking-wide text-ink/70">
         {label}
       </span>
       <span className="h-11 w-11" aria-hidden />
@@ -80,32 +80,32 @@ function AmountScreen({ onContinue }: { onContinue: () => void }) {
       <ScreenHeader label="Send money" onBack={onContinue} />
 
       <div className="mt-7 flex flex-col items-center text-center">
-        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-sand text-xl font-semibold text-espresso">
+        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-paper-2 text-xl font-semibold text-ink/85">
           {PAYEE.initials}
         </div>
-        <p className="mt-3 text-xl font-semibold text-espresso">{PAYEE.name}</p>
-        <p className="text-sm text-mocha">{PAYEE.handle}</p>
+        <p className="mt-3 text-xl font-semibold text-ink/85">{PAYEE.name}</p>
+        <p className="text-sm text-ink/70">{PAYEE.handle}</p>
       </div>
 
-      <div className="mt-7 rounded-3xl border border-espresso/10 bg-white/75 px-5 py-6 text-center">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-mocha">
+      <div className="mt-7 rounded-3xl border border-ink/15 bg-paper/90 px-5 py-6 text-center">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-ink/70">
           Amount
         </p>
-        <p className="mt-2 flex items-baseline justify-center gap-1 text-espresso">
-          <span className="text-2xl text-mocha">₹</span>
+        <p className="mt-2 flex items-baseline justify-center gap-1 text-ink/85">
+          <span className="text-2xl text-ink/70">₹</span>
           <span className="text-5xl font-semibold tracking-tight">{AMOUNT}</span>
         </p>
-        <p className="mt-2 text-sm text-mocha">For medicines</p>
+        <p className="mt-2 text-sm text-ink/70">For medicines</p>
       </div>
 
       <div className="mt-auto space-y-3 pt-6">
-        <p className="rounded-2xl bg-sand/70 px-4 py-3 text-sm text-espresso/70">
+        <p className="rounded-2xl bg-paper-2/70 px-4 py-3 text-sm text-ink/70">
           Paying from HDFC Bank ...4412
         </p>
         <button
           type="button"
           onClick={onContinue}
-          className="h-16 w-full rounded-2xl bg-espresso text-lg font-semibold text-cream active:bg-espresso/90"
+          className="h-16 w-full rounded-2xl bg-paper text-lg font-semibold text-ink active:bg-ink/85"
         >
           Continue
         </button>
@@ -134,8 +134,8 @@ function PinScreen({
       <ScreenHeader label="UPI PIN" onBack={onBack} />
 
       <div className="mt-8 text-center">
-        <p className="text-lg font-semibold text-espresso">Enter UPI PIN</p>
-        <p className="mt-1 text-sm text-mocha">
+        <p className="text-lg font-semibold text-ink/85">Enter UPI PIN</p>
+        <p className="mt-1 text-sm text-ink/70">
           Paying ₹{AMOUNT} to {PAYEE.name}
         </p>
       </div>
@@ -145,7 +145,7 @@ function PinScreen({
           <span
             key={index}
             className={`h-3.5 w-3.5 rounded-full transition-colors ${
-              index < pin.length ? "bg-espresso" : "bg-espresso/15"
+              index < pin.length ? "bg-paper" : "bg-ink/15"
             }`}
           />
         ))}
@@ -157,7 +157,7 @@ function PinScreen({
             key={key}
             type="button"
             onClick={() => onDigit(key)}
-            className="h-14 rounded-2xl bg-white/75 text-2xl font-semibold text-espresso ring-1 ring-espresso/10 active:bg-sand"
+            className="h-14 rounded-2xl bg-paper/90 text-2xl font-semibold text-ink/85 ring-1 ring-ink/15 active:bg-paper-2"
           >
             {key}
           </button>
@@ -166,7 +166,7 @@ function PinScreen({
         <button
           type="button"
           onClick={() => onDigit("0")}
-          className="h-14 rounded-2xl bg-white/75 text-2xl font-semibold text-espresso ring-1 ring-espresso/10 active:bg-sand"
+          className="h-14 rounded-2xl bg-paper/90 text-2xl font-semibold text-ink/85 ring-1 ring-ink/15 active:bg-paper-2"
         >
           0
         </button>
@@ -174,7 +174,7 @@ function PinScreen({
           type="button"
           onClick={onBackspace}
           aria-label="Delete last digit"
-          className="flex h-14 items-center justify-center rounded-2xl text-mocha active:bg-sand"
+          className="flex h-14 items-center justify-center rounded-2xl text-ink/70 active:bg-paper-2"
         >
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden>
             <path
@@ -198,7 +198,7 @@ function PinScreen({
           type="button"
           onClick={onPay}
           disabled={pin.length < 6}
-          className="h-16 w-full rounded-2xl bg-espresso text-lg font-semibold text-cream transition-opacity disabled:opacity-30"
+          className="h-16 w-full rounded-2xl bg-paper text-lg font-semibold text-ink transition-opacity disabled:opacity-30"
         >
           Pay ₹{AMOUNT}
         </button>
@@ -224,19 +224,19 @@ function SuccessScreen({ onDone }: { onDone: () => void }) {
             />
           </svg>
         </div>
-        <p className="mt-6 text-3xl font-semibold tracking-tight text-espresso">
+        <p className="mt-6 text-3xl font-semibold tracking-tight text-ink/85">
           ₹{AMOUNT} sent
         </p>
-        <p className="mt-1 text-base text-mocha">to {PAYEE.name}</p>
+        <p className="mt-1 text-base text-ink/70">to {PAYEE.name}</p>
 
-        <div className="mt-7 w-full space-y-2 rounded-2xl border border-espresso/10 bg-white/60 px-4 py-3.5 text-left text-xs text-mocha">
+        <div className="mt-7 w-full space-y-2 rounded-2xl border border-ink/15 bg-white/60 px-4 py-3.5 text-left text-xs text-ink/70">
           <div className="flex justify-between">
             <span>Reference</span>
-            <span className="font-mono text-espresso/80">4471 8820 9931</span>
+            <span className="font-mono text-ink/80">4471 8820 9931</span>
           </div>
           <div className="flex justify-between">
             <span>Time</span>
-            <span className="text-espresso/80">Today, 9:41 AM</span>
+            <span className="text-ink/80">Today, 9:41 AM</span>
           </div>
         </div>
       </div>
@@ -244,10 +244,11 @@ function SuccessScreen({ onDone }: { onDone: () => void }) {
       <button
         type="button"
         onClick={onDone}
-        className="mt-6 h-16 w-full rounded-2xl bg-espresso text-lg font-semibold text-cream active:bg-espresso/90"
+        className="mt-6 h-16 w-full rounded-2xl bg-paper text-lg font-semibold text-ink active:bg-ink/85"
       >
         Done
       </button>
     </>
   );
 }
+

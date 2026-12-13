@@ -1,10 +1,33 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { askAboutStep } from "@/lib/ask";
+import { askAboutStep, AskError } from "@/lib/ask";
 import { uiText, type UiLang } from "@/lib/ui-copy";
 
 const SEEN_KEY = "quickyy:ask:disclosure-seen";
+
+/** One plain line per failure, so the box never sits there empty. */
+function messageKey(error: unknown): string {
+  const code = error instanceof AskError ? error.code : "";
+
+  switch (code) {
+    case "not-configured":
+      return "ask.err.notConfigured";
+    case "rate-limited":
+    case "busy":
+      return "ask.err.busy";
+    case "timeout":
+      return "ask.err.slow";
+    case "offline":
+      return "ask.err.offline";
+    case "unreachable":
+    case "key-refused":
+    case "gemini-failed":
+      return "ask.err.notWorking";
+    default:
+      return "ask.failed";
+  }
+}
 
 /**
  * The ask box: one question about this step, answered in her language.
@@ -68,7 +91,7 @@ export default function AskBox({
         await askAboutStep({ question: text, language, guideTitle, stepNumber, stepTitle, stepInstruction }),
       );
     } catch (error) {
-      setNote(error instanceof Error ? error.message : t("ask.failed"));
+      setNote(t(messageKey(error)));
     } finally {
       setBusy(false);
     }

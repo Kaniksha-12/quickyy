@@ -119,6 +119,11 @@ const EN: Dictionary = {
   "ask.note": "The question goes to Google. The screenshot does not.",
   "ask.empty": "Write your question first.",
   "ask.failed": "No answer came back.",
+  "ask.err.notConfigured": "Ask is not switched on in this version.",
+  "ask.err.busy": "Too many questions just now. Try again in a minute.",
+  "ask.err.slow": "The answer took too long. Try again.",
+  "ask.err.offline": "No internet. Try again in a moment.",
+  "ask.err.notWorking": "Ask is not working right now. Try again later.",
 };
 
 const HI: Dictionary = {
@@ -221,6 +226,11 @@ const HI: Dictionary = {
   "ask.note": "Sawaal Google ko jaata hai. Screenshot nahi.",
   "ask.empty": "Pehle apna sawaal likhiye.",
   "ask.failed": "Jawab nahi aaya.",
+  "ask.err.notConfigured": "Poochho is version mein on nahi hai.",
+  "ask.err.busy": "Abhi bahut sawaal aa gaye. Ek minute baad phir poochhiye.",
+  "ask.err.slow": "Jawab aane mein bahut der lagi. Phir se poochhiye.",
+  "ask.err.offline": "Internet nahi hai. Thodi der baad phir poochhiye.",
+  "ask.err.notWorking": "Poochho abhi kaam nahi kar raha. Thodi der baad phir poochhiye.",
 };
 
 export const UI_COPY: Record<UiLang, Dictionary> = { en: EN, hi: HI };

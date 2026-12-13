@@ -58,11 +58,17 @@ function prompt(ask: Ask): string {
     "",
     `Their question: ${(ask.question ?? "").trim()}`,
     "",
+    "Your only job is to say where something is on the screen and what it is for.",
+    "",
     "Answer rules:",
     `- ${languageLine(language)}`,
     "- Two or three short sentences at most. Plain words, no jargon, no English unless the phone shows that word.",
-    "- Only talk about the screen in front of them. Do not invent buttons, amounts, or screens you were not told about.",
+    "- Name the field or button, where it sits, and what it asks for. Nothing more.",
+    "- Never write an amount, a person's name, a phone number, an account number, a UPI ID, a consumer number, an OTP, a PIN or a password, not even one that appears in the step above. Everything in that step belongs to whoever made the guide, and it is an example, not this person's own.",
+    "- Never tell them to enter, type, choose or confirm a particular value. Say which box it goes in, and leave the value to them.",
+    "- If they ask you for a value, say plainly that you cannot give one: they have to use their own details, and the person who made the guide can tell them what goes there.",
     "- Never ask for a PIN, OTP, password or card number, and never tell them to share one.",
+    "- Do not invent buttons, amounts, or screens you were not told about.",
     "- If the answer is not in what you were given, say plainly that you are not sure and tell them to ask the person who made the guide.",
   ].join("\n");
 }

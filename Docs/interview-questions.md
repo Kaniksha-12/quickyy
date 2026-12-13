@@ -80,7 +80,8 @@ one, which makes a real merge possible later.
 ## 12. What does not work yet?
 
 No recorded voice, so the device voice speaks. No merge for two devices. No accounts
-screen beyond the email link. The ask box has never run against Gemini because there
-is no key yet, and the sync has not been tested against a live database because the
-tables have not been created yet. The checks I run are browser scripts outside the
+screen beyond the email link. The ask box does run against Gemini, through a server
+route, but it answers one question at a time with no memory of the last one, and the
+sync has not been tested against a live database because the tables have not been
+created yet. The checks I run are browser scripts outside the
 repo, not a test suite inside it.

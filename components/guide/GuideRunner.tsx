@@ -170,6 +170,9 @@ export default function GuideRunner({
               {option.source === "local" ? (
                 <span className="ml-2 text-xs uppercase tracking-[0.12em] text-accent-deep/85">mine</span>
               ) : null}
+              {option.source === "sample" ? (
+                <span className="ml-2 text-xs uppercase tracking-[0.12em] text-ink/50">sample</span>
+              ) : null}
             </button>
           );
         })}

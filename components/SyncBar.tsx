@@ -66,10 +66,10 @@ export default function SyncBar() {
       <div
         data-sync-bar
         data-sync-state="off"
-        className="mx-auto mb-6 flex w-full max-w-3xl flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl bg-white/5 px-4 py-3 text-sm text-cream/60 ring-1 ring-white/10"
+        className="mx-auto mb-6 flex w-full max-w-3xl flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl border-2 border-ink/20 bg-paper-2 px-4 py-3 text-sm text-ink/75"
       >
-        <span className="font-semibold text-cream/75">Sync band hai.</span>
-        <span>Har guide sirf is device par rehta hai.</span>
+        <span className="font-bold text-ink/85">Sync is off.</span>
+        <span>Every guide stays on this device.</span>
       </div>
     );
   }
@@ -77,7 +77,7 @@ export default function SyncBar() {
   async function sendLink() {
     const address = email.trim();
     if (!address) {
-      setNote("Pehle email likhiye.");
+      setNote("Type your email first.");
       return;
     }
 
@@ -85,7 +85,7 @@ export default function SyncBar() {
     try {
       setNote(await signInWithEmail(address));
     } catch (error) {
-      setNote(error instanceof Error ? error.message : "Link nahi gaya.");
+      setNote(error instanceof Error ? error.message : "The link did not go.");
     } finally {
       setBusy(false);
     }
@@ -95,7 +95,7 @@ export default function SyncBar() {
     setBusy(true);
     try {
       await signOutNow();
-      setNote("Sign out ho gaya. Guides is device par hain.");
+      setNote("Signed out. Guides are on this device.");
     } finally {
       setBusy(false);
     }
@@ -105,13 +105,13 @@ export default function SyncBar() {
     <div
       data-sync-bar
       data-sync-state={signedIn ? "signed-in" : "signed-out"}
-      className="mx-auto mb-6 flex w-full max-w-3xl flex-col gap-2 rounded-2xl bg-white/5 px-4 py-3 text-sm text-cream/60 ring-1 ring-white/10"
+      className="mx-auto mb-6 flex w-full max-w-3xl flex-col gap-2 rounded-2xl border-2 border-ink/20 bg-paper-2 px-4 py-3 text-sm text-ink/75"
     >
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
         {signedIn ? (
           <>
-            <span className="font-semibold text-cream/80">Sync chalu.</span>
-            <span data-sync-email className="text-cream/50">
+            <span className="font-bold text-ink/85">Sync is on.</span>
+            <span data-sync-email className="text-ink/65">
               {signedIn}
             </span>
             <div className="ml-auto flex items-center gap-2">
@@ -119,15 +119,15 @@ export default function SyncBar() {
                 type="button"
                 onClick={() => void run()}
                 disabled={busy}
-                className="min-h-[40px] rounded-full bg-white/10 px-4 text-sm font-semibold text-cream ring-1 ring-white/15 transition-colors hover:bg-white/20 disabled:opacity-50"
+                className="btn btn-quiet min-h-[40px] px-4 text-sm disabled:opacity-60"
               >
-                {busy ? "Sync ho raha hai" : "Abhi sync karo"}
+                {busy ? "Syncing" : "Sync now"}
               </button>
               <button
                 type="button"
                 onClick={() => void leave()}
                 disabled={busy}
-                className="min-h-[40px] rounded-full px-3 text-sm text-cream/50 transition-colors hover:text-cream disabled:opacity-50"
+                className="link-underline min-h-[40px] px-3 text-sm font-medium text-ink/70 disabled:opacity-60"
               >
                 Sign out
               </button>
@@ -135,24 +135,24 @@ export default function SyncBar() {
           </>
         ) : (
           <>
-            <span className="font-semibold text-cream/80">Sync band hai.</span>
-            <span>Guides is device par hain. Email daaliye to doosre device par bhi milenge.</span>
+            <span className="font-bold text-ink/85">Sync is off.</span>
+            <span>Guides are on this device. Add your email to get them on another device too.</span>
             <div className="ml-auto flex flex-wrap items-center gap-2">
               <input
                 type="email"
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
-                placeholder="aapka email"
+                placeholder="your email"
                 aria-label="Email for the sign-in link"
-                className="min-h-[40px] w-56 rounded-full bg-black/25 px-4 text-sm text-cream placeholder:text-cream/30 ring-1 ring-white/15 focus:outline-none focus:ring-white/35"
+                className="min-h-[40px] w-56 rounded-full border-2 border-ink/25 bg-paper px-4 text-sm text-ink placeholder:text-ink/45 focus:outline-none focus-visible:border-accent"
               />
               <button
                 type="button"
                 onClick={() => void sendLink()}
                 disabled={busy}
-                className="min-h-[40px] rounded-full bg-clay px-4 text-sm font-semibold text-[#2a1810] transition-colors hover:bg-clay-deep disabled:opacity-50"
+                className="btn btn-primary min-h-[40px] px-4 text-sm disabled:opacity-60"
               >
-                {busy ? "Bhej raha hoon" : "Link bhejo"}
+                {busy ? "Sending" : "Send link"}
               </button>
             </div>
           </>
@@ -160,7 +160,7 @@ export default function SyncBar() {
       </div>
 
       {note ? (
-        <p data-sync-note className="text-cream/45">
+        <p data-sync-note className="text-ink/65">
           {note}
         </p>
       ) : null}

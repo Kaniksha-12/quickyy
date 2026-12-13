@@ -50,7 +50,7 @@ export default function ShareControl({ id }: { id: string }) {
 
     try {
       const guide = await getStoredGuide(id);
-      if (!guide) throw new Error("Yeh guide is device par nahi mila.");
+      if (!guide) throw new Error("That guide was not found on this device.");
 
       const steps: Preview["steps"] = [];
 
@@ -76,7 +76,7 @@ export default function ShareControl({ id }: { id: string }) {
       });
       setConfirming(true);
     } catch (error) {
-      setNote(error instanceof Error ? error.message : "Share nahi hua.");
+      setNote(error instanceof Error ? error.message : "Sharing did not go through.");
     } finally {
       setBusy(false);
     }
@@ -103,12 +103,12 @@ export default function ShareControl({ id }: { id: string }) {
 
       try {
         await navigator.clipboard.writeText(link);
-        setNote("Link taiyaar hai aur copy ho gaya. Jise bhejna hai, use bhej dijiye.");
+        setNote("The link is ready and copied. Send it to whoever needs it.");
       } catch {
-        setNote("Link taiyaar hai. Neeche se copy kar lijiye.");
+        setNote("The link is ready. Copy it below.");
       }
     } catch (error) {
-      setNote(error instanceof Error ? error.message : "Share nahi hua.");
+      setNote(error instanceof Error ? error.message : "Sharing did not go through.");
     } finally {
       setBusy(false);
     }
@@ -122,9 +122,9 @@ export default function ShareControl({ id }: { id: string }) {
       await unpublishGuide(id);
       setPublished(false);
       setUrl(null);
-      setNote("Link band ho gaya. Ab yeh kisi ke bhi phone par nahi khulega.");
+      setNote("The link is closed. It will not open on anyone's phone now.");
     } catch (error) {
-      setNote(error instanceof Error ? error.message : "Link band nahi hua.");
+      setNote(error instanceof Error ? error.message : "The link was not closed.");
     } finally {
       setBusy(false);
     }
@@ -140,31 +140,31 @@ export default function ShareControl({ id }: { id: string }) {
         disabled={busy}
         className={
           fromDevice && !published
-            ? "inline-flex min-h-[44px] items-center rounded-lg bg-clay/15 px-4 text-sm font-semibold text-clay ring-1 ring-clay/60 disabled:opacity-50"
-            : "inline-flex min-h-[44px] items-center rounded-lg bg-white/8 px-4 text-sm font-semibold text-cream ring-1 ring-white/15 disabled:opacity-50"
+            ? "btn min-h-[44px] px-4 text-sm text-accent-deep ring-2 ring-accent/60 disabled:opacity-60"
+            : "btn btn-quiet min-h-[44px] px-4 text-sm disabled:opacity-60"
         }
       >
-        {busy ? "Ruk jaiye" : published ? "Unpublish" : "Share"}
+        {busy ? "One moment" : published ? "Unpublish" : "Share"}
       </button>
 
       {fromDevice && !published ? (
-        <span data-share-warning-line={id} className="w-full text-xs text-clay/80">
-          Is guide ki screenshots aapne li hain. Share se pehle dekh lijiye ki unme koi personal cheez na ho.
+        <span data-share-warning-line={id} className="w-full text-xs leading-relaxed text-accent-deep">
+          These are the screenshots you took. Before sharing, check that they do not show anything personal.
         </span>
       ) : null}
 
       {published && url ? (
         <div
           data-share-panel={id}
-          className="flex w-full flex-wrap items-center gap-2 rounded-lg bg-black/25 px-3 py-2 text-sm text-cream/70 ring-1 ring-white/10"
+          className="flex w-full flex-wrap items-center gap-2 rounded-lg border-2 border-ink/20 bg-paper-2 px-3 py-2 text-sm text-ink/75"
         >
-          <span className="text-cream/45">Link:</span>
+          <span className="text-ink/60">Link:</span>
           <a
             href={url}
             data-share-link={id}
             target="_blank"
             rel="noreferrer"
-            className="break-all font-semibold text-clay underline decoration-clay/40 underline-offset-4"
+            className="break-all font-semibold text-accent-deep underline decoration-accent/50 underline-offset-4"
           >
             {url}
           </a>
@@ -172,7 +172,7 @@ export default function ShareControl({ id }: { id: string }) {
       ) : null}
 
       {note ? (
-        <p data-share-note={id} className="w-full text-xs text-cream/50">
+        <p data-share-note={id} className="w-full text-xs text-ink/70">
           {note}
         </p>
       ) : null}
@@ -182,18 +182,18 @@ export default function ShareControl({ id }: { id: string }) {
           data-share-confirm={id}
           role="dialog"
           aria-modal="true"
-          aria-label="Share karne se pehle"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
+          aria-label="Before you share"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-ink/70 p-4"
         >
-          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-white/15 bg-ink-2 p-5 text-cream shadow-2xl">
-            <p className="text-xs uppercase tracking-[0.16em] text-cream/40">Share karne se pehle</p>
-            <h2 className="mt-2 text-xl font-semibold" lang="hi">
+          <div className="hard-card max-h-[90vh] w-full max-w-2xl overflow-y-auto p-5 text-ink">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-ink/60">Before you share</p>
+            <h2 className="mt-2 text-xl font-bold">
               {preview.title}
             </h2>
-            <p data-share-confirm-line className="mt-2 text-sm text-cream/70">
-              Yeh link jise bhejenge, wahi khol payega. Neeche wali screenshots aur lines us link par kisi ko bhi
-              dikhengi. Naam, number, balance ya koi bhi personal cheez dikh rahi ho to Cancel dabaiye aur pehle
-              guide theek kijiye.
+            <p data-share-confirm-line className="mt-2 text-sm leading-relaxed text-ink/75">
+              Only the person you send this link to can open it. The screenshots and lines below will be
+              visible to anyone with that link. If a name, number, balance or anything personal is showing,
+              tap Cancel and fix the guide first.
             </p>
 
             <ul className="mt-4 flex flex-col gap-3">
@@ -201,7 +201,7 @@ export default function ShareControl({ id }: { id: string }) {
                 <li
                   key={step.key}
                   data-share-confirm-step={step.key}
-                  className="flex items-start gap-3 rounded-2xl bg-white/5 p-3"
+                  className="flex items-start gap-3 rounded-2xl border-2 border-ink/15 bg-paper-2 p-3"
                 >
                   {step.image ? (
                     // eslint-disable-next-line @next/next/no-img-element
@@ -209,14 +209,16 @@ export default function ShareControl({ id }: { id: string }) {
                       data-share-confirm-image={step.key}
                       src={step.image}
                       alt=""
-                      className="h-36 w-24 shrink-0 rounded-lg bg-white object-cover object-top ring-1 ring-white/10"
+                      className="h-36 w-24 shrink-0 rounded-lg bg-paper object-cover object-top ring-1 ring-ink/15"
                     />
                   ) : (
-                    <span className="h-36 w-24 shrink-0 rounded-lg bg-white/10" aria-hidden />
+                    <span className="h-36 w-24 shrink-0 rounded-lg bg-ink/10" aria-hidden />
                   )}
                   <div className="flex flex-col gap-1">
-                    <span className="text-xs uppercase tracking-[0.14em] text-cream/40">Step {index + 1}</span>
-                    <span lang="hi" className="text-sm text-cream/80">
+                    <span className="text-xs font-semibold uppercase tracking-[0.14em] text-ink/60">
+                      Step {index + 1}
+                    </span>
+                    <span className="text-sm text-ink/85">
                       {step.line}
                     </span>
                   </div>
@@ -230,7 +232,7 @@ export default function ShareControl({ id }: { id: string }) {
                 data-share-cancel
                 onClick={closeConfirm}
                 disabled={busy}
-                className="min-h-[48px] rounded-full bg-white/8 px-5 text-sm font-semibold text-cream ring-1 ring-white/15 disabled:opacity-50"
+                className="btn btn-quiet min-h-[48px] px-5 text-sm disabled:opacity-60"
               >
                 Cancel
               </button>
@@ -239,11 +241,11 @@ export default function ShareControl({ id }: { id: string }) {
                 data-share-accept
                 onClick={() => void share()}
                 disabled={busy}
-                className="min-h-[48px] rounded-full bg-clay px-5 text-sm font-semibold text-[#2a1810] disabled:opacity-50"
+                className="btn btn-primary min-h-[48px] px-5 text-sm disabled:opacity-60"
               >
-                {busy ? "Share ho raha hai" : "Haan, share karo"}
+                {busy ? "Sharing" : "Yes, share it"}
               </button>
-              <span className="text-xs text-cream/40">Link band karna ek press ka kaam hai.</span>
+              <span className="text-xs text-ink/65">Closing the link takes one press.</span>
             </div>
           </div>
         </div>

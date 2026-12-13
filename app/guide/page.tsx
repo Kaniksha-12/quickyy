@@ -1,6 +1,7 @@
 import Link from "next/link";
 import GuideRunner from "@/components/guide/GuideRunner";
 import SyncBar from "@/components/SyncBar";
+import LanguageSwitch from "@/components/LanguageSwitch";
 import { getDefaultGuide, getDefaultLanguage, getGuides } from "@/lib/guides";
 
 export const metadata = {
@@ -10,20 +11,15 @@ export const metadata = {
 
 export default function GuidePage() {
   return (
-    <main className="relative min-h-screen overflow-hidden px-4 pb-16 pt-8 sm:px-8 sm:pt-12">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute left-1/2 top-1/4 h-[460px] w-[460px] -translate-x-1/2 rounded-full bg-clay/10 blur-[120px]"
-      />
-
-      <div className="relative z-10 mx-auto flex max-w-5xl items-center justify-between">
-        <Link
-          href="/demo"
-          className="flex items-center gap-2 text-sm text-cream/60 transition-colors hover:text-cream"
-        >
+    <main className="paper-grain relative min-h-screen overflow-hidden px-4 pb-16 pt-8 sm:px-8 sm:pt-12">
+      <div className="relative z-10 mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3">
+        <Link href="/demo" className="link-underline flex items-center gap-2 text-sm font-medium text-ink/75">
           <span aria-hidden>←</span> Plain demo
         </Link>
-        <span className="text-sm text-cream/35">Guided steps, spoken out loud</span>
+        <div className="flex items-center gap-3">
+          <span className="hidden text-sm text-ink/65 sm:inline">Guided steps, spoken out loud</span>
+          <LanguageSwitch />
+        </div>
       </div>
 
       <div className="relative z-10 mt-8 sm:mt-10">

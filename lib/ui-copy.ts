@@ -71,6 +71,7 @@ const EN: Dictionary = {
   "guides.body":
     "Nine guides are ready, each with its screenshots. Open any of them.",
   "guides.steps": "{n} steps",
+  "sample.line": "Sample guide: the screen in the picture is an example, not your phone.",
 
   "why.title": "Why it matters",
   "why.body":
@@ -178,6 +179,7 @@ const HI: Dictionary = {
   "guides.title": "Abhi kaun kaun se kaam",
   "guides.body": "Nau guide taiyaar hain, har ek screenshot ke saath. Koi bhi kholo aur dekho.",
   "guides.steps": "{n} kadam",
+  "sample.line": "Yeh sample guide hai: photo wali screen sirf example hai, aapka phone nahi.",
 
   "why.title": "Kyun zaroori hai",
   "why.body":

@@ -34,11 +34,11 @@ const OFF: SyncOutcome = {
   pulled: 0,
   pushed: 0,
   skipped: [],
-  message: "Sync band hai. Guides sirf is device par hain.",
+  message: "Sync is off. Guides stay on this device only.",
 };
 
 function messageOf(error: unknown): string {
-  return error instanceof Error ? error.message : "Kuch galat ho gaya.";
+  return error instanceof Error ? error.message : "Something went wrong.";
 }
 
 function readLastSynced(): Record<string, string> {
@@ -110,8 +110,8 @@ async function stepRow(guideId: string, step: GuideStep, position: number): Prom
 
   if (image.startsWith(SCREEN_PREFIX)) {
     const blob = await getScreen(image.slice(SCREEN_PREFIX.length));
-    if (!blob) throw new Error("Is guide ka ek screenshot is device par nahi mila.");
-    if (blob.size > MAX_SCREEN_BYTES) throw new Error("Ek screenshot sync ke liye bahut bada hai.");
+    if (!blob) throw new Error("A screenshot for this guide is not on this device.");
+    if (blob.size > MAX_SCREEN_BYTES) throw new Error("One screenshot is too large to sync.");
     image = await readAsDataUrl(blob);
   }
 
@@ -277,7 +277,7 @@ export async function syncNow(): Promise<SyncOutcome> {
       pulled: 0,
       pushed: 0,
       skipped: [],
-      message: "Sync band hai. Sign in kijiye to guides doosre device par bhi milenge.",
+      message: "Sync is off. Sign in to get your guides on another device.",
     };
   }
 
@@ -292,7 +292,7 @@ export async function syncNow(): Promise<SyncOutcome> {
       pulled: 0,
       pushed: 0,
       skipped: [],
-      message: "Cloud se kuch nahi aaya. Guides is device par safe hain.",
+      message: "Nothing came from the cloud. Guides are safe on this device.",
     };
   }
 
@@ -313,8 +313,8 @@ export async function syncNow(): Promise<SyncOutcome> {
 
   const message =
     pulled === 0 && pushed === 0
-      ? "Sab sync hai."
-      : `${pulled > 0 ? `${pulled} guide cloud se aaye. ` : ""}${pushed > 0 ? `${pushed} guide cloud par gaye.` : ""}`.trim();
+      ? "Everything is synced."
+      : `${pulled > 0 ? `${pulled} guides came from the cloud. ` : ""}${pushed > 0 ? `${pushed} guides went to the cloud.` : ""}`.trim();
 
   return { status: "done", pulled, pushed, skipped, message };
 }
@@ -360,7 +360,7 @@ export async function deleteRemote(id: string): Promise<void> {
 /** Magic link only: no passwords anywhere in this app. */
 export async function signInWithEmail(email: string): Promise<string> {
   const client = supabase();
-  if (!client) throw new Error("Is build mein cloud sync set nahi hai.");
+  if (!client) throw new Error("Cloud sync is not set up in this build.");
 
   const { error } = await client.auth.signInWithOtp({
     email,
@@ -368,7 +368,7 @@ export async function signInWithEmail(email: string): Promise<string> {
   });
   if (error) throw new Error(error.message);
 
-  return "Link bhej diya. Mail kholiye, link par tap kijiye, phir sync chalu ho jayega.";
+  return "The link is sent. Open your mail, tap the link, and sync turns on.";
 }
 
 export async function signOutNow(): Promise<void> {
@@ -376,3 +376,4 @@ export async function signOutNow(): Promise<void> {
   if (!client) return;
   await client.auth.signOut();
 }
+

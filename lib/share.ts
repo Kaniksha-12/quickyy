@@ -12,14 +12,14 @@ export function shareLink(id: string): string {
 export async function publishGuide(id: string): Promise<string> {
   const client = supabase();
   if (!SYNC_CONFIGURED || !client) {
-    throw new Error("Share karne ke liye cloud sync set hona chahiye.");
+    throw new Error("Sharing needs cloud sync to be set up.");
   }
 
   const { data } = await client.auth.getSession();
-  if (!data.session) throw new Error("Share karne ke liye pehle sign in kijiye.");
+  if (!data.session) throw new Error("Sign in first to share a guide.");
 
   const guide = await getStoredGuide(id);
-  if (!guide) throw new Error("Yeh guide is device par nahi mila.");
+  if (!guide) throw new Error("That guide was not found on this device.");
 
   // The cloud copy has to be current before anyone opens the link.
   await pushGuide(guide);
@@ -33,10 +33,10 @@ export async function publishGuide(id: string): Promise<string> {
 /** Closes the link for everyone, straight away. */
 export async function unpublishGuide(id: string): Promise<void> {
   const client = supabase();
-  if (!SYNC_CONFIGURED || !client) throw new Error("Cloud sync set nahi hai.");
+  if (!SYNC_CONFIGURED || !client) throw new Error("Cloud sync is not set up.");
 
   const { data } = await client.auth.getSession();
-  if (!data.session) throw new Error("Link band karne ke liye pehle sign in kijiye.");
+  if (!data.session) throw new Error("Sign in first to close the link.");
 
   const { error } = await client.from("guides").update({ published: false }).eq("id", id);
   if (error) throw new Error(error.message);
@@ -98,3 +98,4 @@ export async function fetchPublishedGuide(id: string): Promise<PublicGuideResult
 
   return { kind: "ready", guide };
 }
+

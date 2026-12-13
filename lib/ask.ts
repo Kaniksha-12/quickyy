@@ -18,10 +18,10 @@ export type AskInput = {
  */
 export async function askAboutStep(input: AskInput): Promise<string> {
   const client = supabase();
-  if (!ASK_ON || !SYNC_CONFIGURED || !client) throw new Error("Poochho abhi chalu nahi hai.");
+  if (!ASK_ON || !SYNC_CONFIGURED || !client) throw new Error("Ask is not on yet.");
 
   const { data } = await client.auth.getSession();
-  if (!data.session) throw new Error("Poochho se poochhne ke liye sign in kijiye.");
+  if (!data.session) throw new Error("Sign in to use Ask.");
 
   const url = `${(process.env.NEXT_PUBLIC_SUPABASE_URL ?? "").replace(/\/$/, "")}/functions/v1/poochho`;
 
@@ -36,7 +36,7 @@ export async function askAboutStep(input: AskInput): Promise<string> {
       body: JSON.stringify(input),
     });
   } catch {
-    throw new Error("Internet nahi mila. Thodi der baad poochhiye.");
+    throw new Error("No internet. Try again in a moment.");
   }
 
   const body = (await response.json().catch(() => ({}))) as { answer?: string; error?: string };
@@ -44,13 +44,14 @@ export async function askAboutStep(input: AskInput): Promise<string> {
   if (!response.ok) {
     throw new Error(
       body.error === "not-configured"
-        ? "Poochho abhi taiyaar nahi hai."
-        : "Jawab nahi aaya. Dobara koshish kijiye.",
+        ? "Ask is not ready yet."
+        : "No answer came back. Try again.",
     );
   }
 
   const answer = (body.answer ?? "").trim();
-  if (!answer) throw new Error("Jawab khali aaya. Dobara koshish kijiye.");
+  if (!answer) throw new Error("The answer came back empty. Try again.");
 
   return answer;
 }
+

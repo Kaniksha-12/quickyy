@@ -65,8 +65,7 @@ const EN: Dictionary = {
   "what.6.body":
     "Quickyy shows, explains and speaks. You tap the button. You also press Send on the WhatsApp message.",
   "what.testingLabel": "Still being tested:",
-  "what.testing":
-    "asking a question in your own words through Gemini (that needs a small backend and a key, so it is not in yet), and sending a guide straight from one phone to another.",
+  "what.testing": "sending a guide straight from one phone to another.",
 
   "guides.title": "Guides you can open now",
   "guides.body":
@@ -174,8 +173,7 @@ const HI: Dictionary = {
   "what.6.body":
     "Quickyy dikhata hai, samjhata hai, bolta hai. Button aap dabate ho. WhatsApp ka message bhi aap Send karte ho.",
   "what.testingLabel": "Abhi test mein:",
-  "what.testing":
-    "Gemini se apne shabdon mein sawaal poochna (uske liye chhota backend aur ek key chahiye, tab tak nahi joda), aur guide ko ek phone se doosre phone par seedha bhejna.",
+  "what.testing": "guide ko ek phone se doosre phone par seedha bhejna.",
 
   "guides.title": "Abhi kaun kaun se kaam",
   "guides.body": "Nau guide taiyaar hain, har ek screenshot ke saath. Koi bhi kholo aur dekho.",

@@ -61,7 +61,7 @@ export default function HelpRequest({
           type="button"
           data-stuck-button
           onClick={() => setAsking(true)}
-          className="min-h-[64px] w-full rounded-2xl bg-white/8 text-lg font-semibold text-cream ring-1 ring-white/20 transition-colors hover:bg-white/15"
+          className="min-h-[64px] w-full rounded-2xl bg-paper-2 text-lg font-semibold text-ink border-2 border-ink/70 transition-colors hover:bg-ink/8"
         >
           {labels.button}
         </button>
@@ -70,9 +70,9 @@ export default function HelpRequest({
       {asking ? (
         <div
           data-stuck-ask
-          className="rounded-2xl border border-clay/50 bg-clay/10 px-4 py-4"
+          className="rounded-2xl border border-accent/45 bg-accent/8 px-4 py-4"
         >
-          <p className="text-lg leading-relaxed text-cream">
+          <p className="text-lg leading-relaxed text-ink">
             {labels.ask(helperName || (languageCode === "en" ? "the helper" : "helper"))}
           </p>
           <div className="mt-4 flex flex-col gap-3 sm:flex-row">
@@ -80,7 +80,7 @@ export default function HelpRequest({
               type="button"
               data-stuck-confirm
               onClick={send}
-              className="min-h-[64px] flex-1 rounded-2xl bg-clay text-lg font-semibold text-[#2a1810] transition-colors hover:bg-clay-deep"
+              className="min-h-[64px] flex-1 rounded-2xl bg-accent text-lg font-semibold text-paper transition-colors hover:bg-accent-deep"
             >
               {labels.confirm}
             </button>
@@ -88,7 +88,7 @@ export default function HelpRequest({
               type="button"
               data-stuck-cancel
               onClick={() => setAsking(false)}
-              className="min-h-[64px] flex-1 rounded-2xl bg-white/8 text-lg font-semibold text-cream ring-1 ring-white/20 transition-colors hover:bg-white/15"
+              className="min-h-[64px] flex-1 rounded-2xl bg-paper-2 text-lg font-semibold text-ink border-2 border-ink/70 transition-colors hover:bg-ink/8"
             >
               {labels.cancel}
             </button>
@@ -100,25 +100,25 @@ export default function HelpRequest({
         <div
           data-stuck-ready
           data-wa-url={status.url}
-          className="rounded-2xl border border-white/15 bg-white/5 px-4 py-4"
+          className="rounded-2xl border-2 border-ink/20 bg-paper-2 px-4 py-4"
         >
-          <p className="text-lg leading-relaxed text-cream">{labels.ready}</p>
-          <p className="mt-2 text-sm text-cream/50">{labels.deviceOnly}</p>
+          <p className="text-lg leading-relaxed text-ink">{labels.ready}</p>
+          <p className="mt-2 text-sm text-ink/65">{labels.deviceOnly}</p>
         </div>
       ) : null}
 
       {status?.kind === "no-number" ? (
         <div
           data-stuck-no-number
-          className="rounded-2xl border border-white/15 bg-white/5 px-4 py-4"
+          className="rounded-2xl border-2 border-ink/20 bg-paper-2 px-4 py-4"
         >
-          <p className="text-lg leading-relaxed text-cream">{labels.noNumber}</p>
-          <p className="mt-2 text-sm text-cream/50">{labels.deviceOnly}</p>
+          <p className="text-lg leading-relaxed text-ink">{labels.noNumber}</p>
+          <p className="mt-2 text-sm text-ink/65">{labels.deviceOnly}</p>
           {guide.source === "local" ? (
             <Link
               href={`/create?edit=${guide.id}`}
               data-stuck-add-number
-              className="mt-3 inline-flex min-h-[56px] items-center rounded-xl bg-clay px-5 text-base font-semibold text-[#2a1810]"
+              className="mt-3 inline-flex min-h-[56px] items-center rounded-xl bg-accent px-5 text-base font-semibold text-paper"
             >
               {labels.addNumber}
             </Link>
@@ -128,3 +128,4 @@ export default function HelpRequest({
     </div>
   );
 }
+

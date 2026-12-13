@@ -121,11 +121,11 @@ export default function GuideRunner({
         <a
           href="/create"
           data-open-create
-          className="inline-flex min-h-[52px] items-center rounded-full bg-clay px-6 text-base font-semibold text-[#2a1810] transition-colors hover:bg-clay-deep"
+          className="inline-flex min-h-[52px] items-center rounded-full bg-accent px-6 text-base font-semibold text-paper transition-colors hover:bg-accent-deep"
         >
           Make a new guide
         </a>
-        <label className="inline-flex min-h-[52px] cursor-pointer items-center rounded-full bg-white/8 px-6 text-base font-semibold text-cream ring-1 ring-white/15 transition-colors hover:bg-white/15">
+        <label className="inline-flex min-h-[52px] cursor-pointer items-center rounded-full bg-paper-2 px-6 text-base font-semibold text-ink border-2 border-ink/70 transition-colors hover:bg-ink/8">
           Import a guide
           <input
             data-import-guide
@@ -140,7 +140,7 @@ export default function GuideRunner({
           />
         </label>
         {status ? (
-          <span data-picker-status className="text-sm text-cream/50">
+          <span data-picker-status className="text-sm text-ink/65">
             {status}
           </span>
         ) : null}
@@ -162,13 +162,13 @@ export default function GuideRunner({
               aria-pressed={active}
               className={`min-h-[52px] rounded-full px-5 text-base font-semibold transition-colors ${
                 active
-                  ? "bg-white/15 text-cream ring-1 ring-clay"
-                  : "bg-white/5 text-cream/60 ring-1 ring-white/10 hover:bg-white/10"
+                  ? "border-2 border-ink bg-butter text-ink"
+                  : "bg-paper-2 text-ink/70 border-2 border-ink/25 hover:bg-paper-2"
               }`}
             >
               {textFor(option.title, language.code)}
               {option.source === "local" ? (
-                <span className="ml-2 text-xs uppercase tracking-[0.12em] text-clay/80">mine</span>
+                <span className="ml-2 text-xs uppercase tracking-[0.12em] text-accent-deep/85">mine</span>
               ) : null}
             </button>
           );
@@ -176,22 +176,22 @@ export default function GuideRunner({
       </div>
 
       {localGuides.length > 0 ? (
-        <div className="w-full max-w-5xl rounded-2xl border border-white/10 bg-white/5 p-4">
-          <p className="text-xs uppercase tracking-[0.16em] text-cream/40">Your own guides</p>
+        <div className="w-full max-w-5xl rounded-2xl border-2 border-ink/20 bg-paper-2 p-4">
+          <p className="text-xs uppercase tracking-[0.16em] text-ink/65">Your own guides</p>
           <ul className="mt-3 flex flex-col gap-2">
             {localGuides.map((option) => (
               <li
                 key={option.id}
                 data-local-guide={option.id}
-                className="flex flex-wrap items-center gap-2 rounded-xl bg-ink-2/40 px-3 py-2"
+                className="flex flex-wrap items-center gap-2 rounded-xl bg-ink/5 px-3 py-2"
               >
-                <span lang={language.code} className="flex-1 text-base text-cream">
+                <span lang={language.code} className="flex-1 text-base text-ink">
                   {textFor(option.title, language.code)}
                 </span>
                 <a
                   href={`/create?edit=${option.id}`}
                   data-edit-guide={option.id}
-                  className="inline-flex min-h-[44px] items-center rounded-lg bg-white/8 px-4 text-sm font-semibold text-cream ring-1 ring-white/15"
+                  className="inline-flex min-h-[44px] items-center rounded-lg bg-paper-2 px-4 text-sm font-semibold text-ink border-2 border-ink/70"
                 >
                   Edit
                 </a>
@@ -199,7 +199,7 @@ export default function GuideRunner({
                   type="button"
                   data-export-guide={option.id}
                   onClick={() => void sendGuide(option.id)}
-                  className="inline-flex min-h-[44px] items-center rounded-lg bg-white/8 px-4 text-sm font-semibold text-cream ring-1 ring-white/15"
+                  className="inline-flex min-h-[44px] items-center rounded-lg bg-paper-2 px-4 text-sm font-semibold text-ink border-2 border-ink/70"
                 >
                   Export
                 </button>
@@ -207,7 +207,7 @@ export default function GuideRunner({
                   type="button"
                   data-delete-guide={option.id}
                   onClick={() => removeLocal(option.id)}
-                  className="inline-flex min-h-[44px] items-center rounded-lg bg-white/8 px-4 text-sm font-semibold text-cream ring-1 ring-white/15"
+                  className="inline-flex min-h-[44px] items-center rounded-lg bg-paper-2 px-4 text-sm font-semibold text-ink border-2 border-ink/70"
                 >
                   Delete
                 </button>
@@ -228,3 +228,4 @@ export default function GuideRunner({
     </div>
   );
 }
+

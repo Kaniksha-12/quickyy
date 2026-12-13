@@ -213,8 +213,8 @@ export default function GuideSession({
                 aria-pressed={active}
                 className={`min-h-[58px] rounded-2xl px-2 text-lg font-semibold transition-colors ${
                   active
-                    ? "bg-clay text-[#2a1810]"
-                    : "bg-white/8 text-cream/75 ring-1 ring-white/15 hover:bg-white/15"
+                    ? "bg-accent text-paper"
+                    : "bg-paper-2 text-ink/80 border-2 border-ink/70 hover:bg-ink/8"
                 }`}
               >
                 {option.label}
@@ -224,11 +224,11 @@ export default function GuideSession({
         </div>
 
         <div className="mt-6">
-          <p data-guide-progress className="text-2xl font-semibold text-cream">
+          <p data-guide-progress className="text-2xl font-semibold text-ink">
             {stepLabel}
           </p>
           <div
-            className="mt-3 h-2.5 w-full overflow-hidden rounded-full bg-white/10"
+            className="mt-3 h-2.5 w-full overflow-hidden rounded-full bg-paper-2"
             role="progressbar"
             aria-valuemin={0}
             aria-valuemax={total}
@@ -236,32 +236,32 @@ export default function GuideSession({
             aria-label="Guide progress"
           >
             <div
-              className="h-full rounded-full bg-clay transition-[width] duration-300 motion-reduce:transition-none"
+              className="h-full rounded-full bg-accent transition-[width] duration-300 motion-reduce:transition-none"
               style={{ width: `${progress}%` }}
             />
           </div>
         </div>
 
-        <div className="mt-6 rounded-3xl border border-white/10 bg-white/5 px-6 py-6">
+        <div className="hard-card-sm mt-6 rounded-3xl px-6 py-6">
           <p
             lang={language.code}
-            className="text-sm font-semibold uppercase tracking-[0.16em] text-clay"
+            className="text-sm font-semibold uppercase tracking-[0.16em] text-accent-deep"
           >
             {textFor(finished ? guide.finish.title : step.title, language.code)}
           </p>
           <p
             aria-live="polite"
             lang={language.code}
-            className="mt-3 text-[26px] leading-[1.35] font-medium text-cream sm:text-[28px]"
+            className="mt-3 text-[26px] leading-[1.35] font-medium text-ink sm:text-[28px]"
           >
             {shownText}
           </p>
           {!finished && step.type === "type" ? (
-            <div className="mt-5 rounded-2xl border border-clay/50 bg-clay/10 px-4 py-4">
+            <div className="mt-5 rounded-2xl border border-accent/45 bg-accent/8 px-4 py-4">
               <p
                 ref={valueRef}
                 data-type-value
-                className="break-words text-[34px] leading-[1.25] font-bold text-cream select-all"
+                className="break-words text-[34px] leading-[1.25] font-bold text-ink select-all"
               >
                 {typedValue}
               </p>
@@ -269,14 +269,14 @@ export default function GuideSession({
                 type="button"
                 data-copy-button
                 onClick={copyValue}
-                className="mt-4 min-h-[64px] w-full rounded-2xl bg-clay text-lg font-semibold text-[#2a1810] transition-colors hover:bg-clay-deep"
+                className="mt-4 min-h-[64px] w-full rounded-2xl bg-accent text-lg font-semibold text-paper transition-colors hover:bg-accent-deep"
               >
                 Copy
               </button>
               <p
                 data-copy-status
                 aria-live="polite"
-                className="mt-3 text-base leading-relaxed text-cream/70"
+                className="mt-3 text-base leading-relaxed text-ink/75"
               >
                 {copyStatus ?? hintFor(language, "paste")}
               </p>
@@ -284,7 +284,7 @@ export default function GuideSession({
           ) : null}
 
           {voice.note ? (
-            <p aria-live="polite" lang={language.code} className="mt-4 text-base text-clay/90">
+            <p aria-live="polite" lang={language.code} className="mt-4 text-base text-accent-deep/90">
               {voice.note}
             </p>
           ) : null}
@@ -295,14 +295,14 @@ export default function GuideSession({
             type="button"
             onClick={back}
             disabled={stepIndex === 0 && !finished}
-            className="min-h-[64px] rounded-2xl bg-white/8 text-lg font-semibold text-cream ring-1 ring-white/15 transition-colors hover:bg-white/15 disabled:opacity-35"
+            className="min-h-[64px] rounded-2xl bg-paper-2 text-lg font-semibold text-ink border-2 border-ink/70 transition-colors hover:bg-ink/8 disabled:opacity-35"
           >
             Back
           </button>
           <button
             type="button"
             onClick={next}
-            className="min-h-[64px] rounded-2xl bg-clay text-lg font-semibold text-[#2a1810] transition-colors hover:bg-clay-deep"
+            className="min-h-[64px] rounded-2xl bg-accent text-lg font-semibold text-paper transition-colors hover:bg-accent-deep"
           >
             {finished ? "Start again" : stepIndex === total - 1 ? "Finish" : "Next"}
           </button>
@@ -310,7 +310,7 @@ export default function GuideSession({
             type="button"
             onClick={repeat}
             aria-label="Repeat this step out loud"
-            className="min-h-[64px] rounded-2xl bg-white/8 text-lg font-semibold text-cream ring-1 ring-white/15 transition-colors hover:bg-white/15"
+            className="min-h-[64px] rounded-2xl bg-paper-2 text-lg font-semibold text-ink border-2 border-ink/70 transition-colors hover:bg-ink/8"
           >
             <span aria-hidden className="mr-2">
               ↻
@@ -322,11 +322,8 @@ export default function GuideSession({
             onClick={toggleMute}
             aria-pressed={muted}
             aria-label={muted ? "Turn the voice back on" : "Mute the voice"}
-            className="min-h-[64px] rounded-2xl bg-white/8 text-lg font-semibold text-cream ring-1 ring-white/15 transition-colors hover:bg-white/15"
+            className="min-h-[64px] rounded-2xl bg-paper-2 text-lg font-semibold text-ink border-2 border-ink/70 transition-colors hover:bg-ink/8"
           >
-            <span aria-hidden className="mr-2">
-              {muted ? "🔇" : "🔊"}
-            </span>
             {muted ? "Unmute" : "Mute"}
           </button>
         </div>
@@ -340,8 +337,8 @@ export default function GuideSession({
               onClick={() => (mic.listening ? mic.stop() : mic.start())}
               className={`min-h-[64px] w-full rounded-2xl text-lg font-semibold transition-colors ${
                 mic.listening
-                  ? "bg-clay text-[#2a1810] hover:bg-clay-deep"
-                  : "bg-white/8 text-cream ring-1 ring-white/15 hover:bg-white/15"
+                  ? "bg-accent text-paper hover:bg-accent-deep"
+                  : "bg-paper-2 text-ink border-2 border-ink/70 hover:bg-ink/8"
               }`}
             >
               <span aria-hidden className="mr-2">
@@ -350,13 +347,13 @@ export default function GuideSession({
               {mic.listening ? labels.turnOff : labels.turnOn}
             </button>
           ) : (
-            <p data-voice-unsupported className="text-base leading-relaxed text-cream/50">
+            <p data-voice-unsupported className="text-base leading-relaxed text-ink/65">
               {labels.unsupported}
             </p>
           )}
 
           {mic.state === "blocked" ? (
-            <p data-voice-blocked className="mt-3 text-base leading-relaxed text-cream/80">
+            <p data-voice-blocked className="mt-3 text-base leading-relaxed text-ink/80">
               {labels.blocked}
             </p>
           ) : null}
@@ -365,30 +362,30 @@ export default function GuideSession({
         {mic.listening ? (
           <div
             data-voice-panel
-            className="mt-4 rounded-2xl border border-clay/50 bg-clay/10 px-4 py-4"
+            className="mt-4 rounded-2xl border border-accent/45 bg-accent/8 px-4 py-4"
           >
-            <p data-voice-state className="text-lg font-semibold text-cream">
+            <p data-voice-state className="text-lg font-semibold text-ink">
               {labels.listening}
             </p>
-            <p className="mt-2 text-sm uppercase tracking-[0.14em] text-cream/50">
+            <p className="mt-2 text-sm uppercase tracking-[0.14em] text-ink/65">
               {labels.commands}
             </p>
             <ul className="mt-2 flex flex-col gap-1">
               {VOICE_COMMANDS.map((spec) => (
-                <li key={spec.command} data-voice-command={spec.command} className="text-base text-cream/85">
+                <li key={spec.command} data-voice-command={spec.command} className="text-base text-ink/85">
                   {spec.words.join(" / ")}
                 </li>
               ))}
             </ul>
 
             {mic.heard ? (
-              <p data-voice-heard className="mt-3 text-base text-cream/70">
+              <p data-voice-heard className="mt-3 text-base text-ink/75">
                 {labels.heard}: &quot;{mic.heard}&quot;
               </p>
             ) : null}
 
             {mic.missed ? (
-              <p data-voice-unknown className="mt-2 text-base leading-relaxed text-cream/85">
+              <p data-voice-unknown className="mt-2 text-base leading-relaxed text-ink/85">
                 {labels.unknown}
               </p>
             ) : null}
@@ -397,7 +394,7 @@ export default function GuideSession({
               type="button"
               data-voice-stop
               onClick={mic.stop}
-              className="mt-4 min-h-[64px] w-full rounded-2xl bg-clay text-lg font-semibold text-[#2a1810] transition-colors hover:bg-clay-deep"
+              className="mt-4 min-h-[64px] w-full rounded-2xl bg-accent text-lg font-semibold text-paper transition-colors hover:bg-accent-deep"
             >
               {labels.turnOff}
             </button>
@@ -422,10 +419,11 @@ export default function GuideSession({
           />
         ) : null}
 
-        <p className="mt-4 text-sm text-cream/35">
+        <p className="mt-4 text-sm text-ink/65">
           {speaking ? "Speaking now." : "Tap Repeat any time you want to hear the step again."}
         </p>
       </section>
     </div>
   );
 }
+

@@ -5,6 +5,8 @@ import Link from "next/link";
 import GuideSession from "@/components/guide/GuideSession";
 import { availableLanguages, getDefaultLanguage, textFor, type Guide } from "@/lib/guides";
 import { fetchPublishedGuide } from "@/lib/share";
+import { uiText } from "@/lib/ui-copy";
+import { useUiLang } from "@/lib/ui-language";
 
 type State =
   | { kind: "loading" }
@@ -20,6 +22,8 @@ type State =
 export default function PublicGuide({ id }: { id: string }) {
   const [state, setState] = useState<State>({ kind: "loading" });
   const [languageCode, setLanguageCode] = useState(getDefaultLanguage());
+  const [uiLanguage] = useUiLang();
+  const t = (key: string) => uiText(uiLanguage, key);
 
   useEffect(() => {
     let alive = true;
@@ -42,8 +46,8 @@ export default function PublicGuide({ id }: { id: string }) {
 
   if (state.kind === "loading") {
     return (
-      <p data-public-state="loading" className="text-center text-base text-cream/50">
-        Guide khul raha hai...
+      <p data-public-state="loading" className="text-center text-base text-ink/70">
+        {t("public.loading")}
       </p>
     );
   }
@@ -52,14 +56,12 @@ export default function PublicGuide({ id }: { id: string }) {
     return (
       <div
         data-public-state={state.kind}
-        className="mx-auto max-w-xl rounded-2xl border border-white/10 bg-white/5 p-6 text-center"
+        className="hard-card-sm mx-auto max-w-xl p-6 text-center"
       >
-        <p className="text-lg font-semibold text-cream">Yeh link abhi nahi khul paya.</p>
-        <p className="mt-2 text-sm text-cream/60">
-          Internet check kijiye, ya jisne link bheja hai use dobara bhejne ke liye kahiye.
-        </p>
-        <Link href="/" className="mt-4 inline-flex text-sm text-clay underline underline-offset-4">
-          quickyy kya hai
+        <p className="text-lg font-bold text-ink">{t("public.failedTitle")}</p>
+        <p className="mt-2 text-sm leading-relaxed text-ink/70">{t("public.failedBody")}</p>
+        <Link href="/" className="link-underline mt-4 inline-flex text-sm font-semibold text-accent-deep">
+          {t("public.whatIs")}
         </Link>
       </div>
     );
@@ -69,15 +71,12 @@ export default function PublicGuide({ id }: { id: string }) {
     return (
       <div
         data-public-state="missing"
-        className="mx-auto max-w-xl rounded-2xl border border-white/10 bg-white/5 p-6 text-center"
+        className="hard-card-sm mx-auto max-w-xl p-6 text-center"
       >
-        <p className="text-lg font-semibold text-cream">Is link par koi guide nahi hai.</p>
-        <p className="mt-2 text-sm text-cream/60">
-          Ho sakta hai link purana ho, ya guide banane wale ne ise band kar diya ho. Jisne bheja tha, use dobara
-          poochh lijiye.
-        </p>
-        <Link href="/" className="mt-4 inline-flex text-sm text-clay underline underline-offset-4">
-          quickyy kya hai
+        <p className="text-lg font-bold text-ink">{t("public.missingTitle")}</p>
+        <p className="mt-2 text-sm leading-relaxed text-ink/70">{t("public.missingBody")}</p>
+        <Link href="/" className="link-underline mt-4 inline-flex text-sm font-semibold text-accent-deep">
+          {t("public.whatIs")}
         </Link>
       </div>
     );
@@ -90,8 +89,8 @@ export default function PublicGuide({ id }: { id: string }) {
   return (
     <div data-public-guide={guide.id} className="flex w-full flex-col items-center gap-6">
       <div className="text-center">
-        <p className="text-xs uppercase tracking-[0.16em] text-cream/40">Shared guide</p>
-        <h1 lang={language.code} className="mt-2 text-2xl font-semibold text-cream sm:text-3xl">
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-ink/60">{t("public.shared")}</p>
+        <h1 lang={language.code} className="mt-2 text-2xl font-bold text-ink sm:text-3xl">
           {textFor(guide.title, language.code)}
         </h1>
       </div>

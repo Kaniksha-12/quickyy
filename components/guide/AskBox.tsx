@@ -2,13 +2,15 @@
 
 import { useEffect, useState } from "react";
 import { askAboutStep } from "@/lib/ask";
+import { uiText, type UiLang } from "@/lib/ui-copy";
 
 const SEEN_KEY = "quickyy:ask:disclosure-seen";
 
 /**
  * The ask box: one question about this step, answered in her language.
  * Before the first question it says plainly what leaves the phone, and it is
- * the same list the function actually sends.
+ * the same list the function actually sends. The box speaks the language the
+ * guide is being read in.
  */
 export default function AskBox({
   language,
@@ -28,6 +30,9 @@ export default function AskBox({
   const [note, setNote] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [seen, setSeen] = useState<boolean | null>(null);
+
+  const boxLanguage: UiLang = language === "hi" ? "hi" : "en";
+  const t = (key: string) => uiText(boxLanguage, key);
 
   useEffect(() => {
     try {
@@ -50,7 +55,7 @@ export default function AskBox({
   async function send() {
     const text = question.trim();
     if (!text) {
-      setNote("Pehle apna sawaal likhiye.");
+      setNote(t("ask.empty"));
       return;
     }
 
@@ -63,7 +68,7 @@ export default function AskBox({
         await askAboutStep({ question: text, language, guideTitle, stepNumber, stepTitle, stepInstruction }),
       );
     } catch (error) {
-      setNote(error instanceof Error ? error.message : "Jawab nahi aaya.");
+      setNote(error instanceof Error ? error.message : t("ask.failed"));
     } finally {
       setBusy(false);
     }
@@ -72,24 +77,20 @@ export default function AskBox({
   return (
     <div
       data-ask-box
-      className="mt-3 flex flex-col gap-2 rounded-2xl border border-white/10 bg-white/5 p-3"
+      className="mt-3 flex flex-col gap-2 rounded-2xl border-2 border-ink/20 bg-paper-2 p-3"
     >
-      <span className="text-sm font-semibold text-cream/70">Poochho</span>
+      <span className="text-sm font-bold text-ink/80">{t("ask.title")}</span>
 
       {seen === false ? (
-        <div data-ask-disclosure className="flex flex-col gap-2 rounded-xl bg-black/25 p-3">
-          <p className="text-sm text-cream/80">
-            Poochho aapka sawaal Google ko bhejta hai. Saath mein yeh bhi jaata hai: guide ka naam, kadam ka
-            number, kadam ka title, is kadam ki line, aur aapne kaunsi bhasha chuni hai. Screenshot nahi jaata.
-            Jawab aapke phone par wapas aata hai.
-          </p>
+        <div data-ask-disclosure className="flex flex-col gap-2 rounded-xl border-2 border-ink/20 bg-paper p-3">
+          <p className="text-sm leading-relaxed text-ink/85">{t("ask.disclosure")}</p>
           <button
             type="button"
             data-ask-accept
             onClick={accept}
-            className="min-h-[44px] w-fit rounded-full bg-clay px-4 text-sm font-semibold text-[#2a1810]"
+            className="btn btn-primary min-h-[44px] w-fit px-4 text-sm"
           >
-            Samajh gaya
+            {t("ask.accept")}
           </button>
         </div>
       ) : null}
@@ -102,8 +103,8 @@ export default function AskBox({
               value={question}
               onChange={(event) => setQuestion(event.target.value)}
               rows={2}
-              placeholder="Is screen ke baare mein kuch bhi poochhiye"
-              className="w-full rounded-xl bg-black/25 px-3 py-2 text-base text-cream placeholder:text-cream/30 ring-1 ring-white/15 focus:outline-none focus:ring-white/35"
+              placeholder={t("ask.placeholder")}
+              className="w-full rounded-xl border-2 border-ink/25 bg-paper px-3 py-2 text-base text-ink placeholder:text-ink/45 focus:outline-none focus-visible:border-accent"
             />
           </label>
 
@@ -113,23 +114,27 @@ export default function AskBox({
               data-ask-send
               onClick={() => void send()}
               disabled={busy}
-              className="min-h-[44px] rounded-full bg-clay px-4 text-sm font-semibold text-[#2a1810] transition-colors hover:bg-clay-deep disabled:opacity-50"
+              className="btn btn-primary min-h-[44px] px-4 text-sm disabled:opacity-60"
             >
-              {busy ? "Poochh raha hoon" : "Poochho"}
+              {busy ? t("ask.sending") : t("ask.send")}
             </button>
-            <span className="text-xs text-cream/35">Sawaal Google ko jaata hai. Screenshot nahi.</span>
+            <span className="text-xs text-ink/65">{t("ask.note")}</span>
           </div>
         </>
       ) : null}
 
       {answer ? (
-        <p data-ask-answer lang={language} className="rounded-xl bg-black/25 px-3 py-2 text-base text-cream">
+        <p
+          data-ask-answer
+          lang={language}
+          className="rounded-xl border-2 border-ink/20 bg-paper px-3 py-2 text-base text-ink"
+        >
           {answer}
         </p>
       ) : null}
 
       {note ? (
-        <p data-ask-note className="text-sm text-cream/50">
+        <p data-ask-note className="text-sm text-ink/70">
           {note}
         </p>
       ) : null}

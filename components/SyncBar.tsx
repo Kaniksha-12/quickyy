@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { SYNC_CONFIGURED, supabase } from "@/lib/supabase/client";
 import { SYNCED_EVENT, signInWithEmail, signOutNow, syncNow } from "@/lib/sync";
 
@@ -115,6 +116,12 @@ export default function SyncBar() {
               {signedIn}
             </span>
             <div className="ml-auto flex items-center gap-2">
+              <Link
+                href="/account"
+                className="link-underline min-h-[40px] px-3 text-sm font-medium text-ink/70"
+              >
+                Account
+              </Link>
               <button
                 type="button"
                 onClick={() => void run()}
@@ -167,3 +174,4 @@ export default function SyncBar() {
     </div>
   );
 }
+

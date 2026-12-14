@@ -125,6 +125,20 @@ const EN: Dictionary = {
     "That link is old, or it was opened on a different phone. Send a fresh one.",
   "signin.back": "Home",
 
+  "account.title": "Your account",
+  "account.signedInAs": "Signed in as",
+  "account.why":
+    "Your guides follow this email to your other devices. Signing out leaves every guide on this phone and stops the sync.",
+  "account.signOut": "Sign out",
+  "account.signingOut": "Signing out",
+  "account.back": "Back",
+  "account.guides": "Back to the guides",
+  "account.signedOut": "You are signed out on this phone.",
+  "account.signIn": "Sign in",
+  "account.checking": "Checking this phone...",
+  "account.off": "Sign-in is not switched on in this version, so there is no account to show.",
+  "account.failed": "Signing out did not work. Try again in a moment.",
+
   "ask.title": "Ask",
   "ask.placeholder": "Ask anything about this screen",
   "ask.disclosure":
@@ -249,6 +263,20 @@ const HI: Dictionary = {
     "Yeh link purana hai, ya kisi doosre phone par khula tha. Naya link bhejiye.",
   "signin.back": "Home",
 
+  "account.title": "Aapka account",
+  "account.signedInAs": "Is email se sign in hai",
+  "account.why":
+    "Aapke guide isi email ke saath doosre phone par bhi jaate hain. Sign out karne par guide isi phone par rehte hain aur sync band ho jaata hai.",
+  "account.signOut": "Sign out",
+  "account.signingOut": "Sign out kar raha hoon",
+  "account.back": "Wapas",
+  "account.guides": "Guides par wapas",
+  "account.signedOut": "Is phone par aap sign out hain.",
+  "account.signIn": "Sign in kijiye",
+  "account.checking": "Yeh phone check kar raha hoon...",
+  "account.off": "Is version mein sign-in on nahi hai, isliye dikhane ke liye koi account nahi hai.",
+  "account.failed": "Sign out nahi hua. Thodi der baad phir koshish kijiye.",
+
   "ask.title": "Poochho",
   "ask.placeholder": "Is screen ke baare mein kuch bhi poochhiye",
   "ask.disclosure":
@@ -283,3 +311,4 @@ export function uiText(
     name in values ? String(values[name]) : whole,
   );
 }
+

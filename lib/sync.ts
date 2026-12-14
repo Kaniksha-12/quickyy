@@ -358,8 +358,8 @@ export async function deleteRemote(id: string): Promise<void> {
 }
 
 /**
- * Magic link only: no passwords anywhere in this app. The link comes back
- * through /auth/callback, which finishes the sign-in and then opens `next`.
+ * Magic link only: no passwords anywhere in this app. The link comes back to
+ * the sign-in page, which finishes the sign-in and then opens `next`.
  */
 export async function signInWithEmail(email: string, next = "/create"): Promise<string> {
   const client = supabase();
@@ -370,7 +370,7 @@ export async function signInWithEmail(email: string, next = "/create"): Promise<
   const { error } = await client.auth.signInWithOtp({
     email,
     options: {
-      emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(wanted)}`,
+      emailRedirectTo: `${window.location.origin}/signin?next=${encodeURIComponent(wanted)}`,
     },
   });
   if (error) throw new Error(error.message);

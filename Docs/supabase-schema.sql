@@ -145,3 +145,47 @@ drop policy if exists "details: owner deletes" on public.guide_details;
 create policy "details: owner deletes" on public.guide_details
   for delete to authenticated
   using (exists (select 1 from public.guides g where g.id = guide_id and g.owner = auth.uid()));
+
+
+-- 4. Screenshots over 2 MB live in a storage bucket, not inside the step row.
+--    Every object sits under its owner's id, so each policy is one line.
+insert into storage.buckets (id, name, public, file_size_limit)
+values ('quickyy-screens', 'quickyy-screens', false, 10485760)
+on conflict (id) do nothing;
+
+drop policy if exists "screens: owner reads" on storage.objects;
+create policy "screens: owner reads" on storage.objects
+  for select to authenticated
+  using (bucket_id = 'quickyy-screens' and split_part(name, '/', 1) = auth.uid()::text);
+
+drop policy if exists "screens: owner writes" on storage.objects;
+create policy "screens: owner writes" on storage.objects
+  for insert to authenticated
+  with check (bucket_id = 'quickyy-screens' and split_part(name, '/', 1) = auth.uid()::text);
+
+drop policy if exists "screens: owner updates" on storage.objects;
+create policy "screens: owner updates" on storage.objects
+  for update to authenticated
+  using (bucket_id = 'quickyy-screens' and split_part(name, '/', 1) = auth.uid()::text)
+  with check (bucket_id = 'quickyy-screens' and split_part(name, '/', 1) = auth.uid()::text);
+
+drop policy if exists "screens: owner deletes" on storage.objects;
+create policy "screens: owner deletes" on storage.objects
+  for delete to authenticated
+  using (bucket_id = 'quickyy-screens' and split_part(name, '/', 1) = auth.uid()::text);
+
+-- A shared guide shows its screenshots to whoever opens it, exactly while it is
+-- published: the second folder in the path is the guide id. Unpublish a guide
+-- and its pictures close with it.
+drop policy if exists "screens: readers of a published guide" on storage.objects;
+create policy "screens: readers of a published guide" on storage.objects
+  for select to authenticated
+  using (
+    bucket_id = 'quickyy-screens'
+    and exists (
+      select 1
+      from public.guides g
+      where g.published
+        and g.id = split_part(storage.objects.name, '/', 2)
+    )
+  );

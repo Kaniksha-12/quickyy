@@ -403,8 +403,9 @@ export async function deleteRemote(id: string): Promise<void> {
 }
 
 /**
- * Magic link only: no passwords anywhere in this app. The link comes back to
- * the sign-in page, which finishes the sign-in and then opens `next`.
+ * The email link, kept for anyone who would rather not type a password.
+ * The link comes back to the sign-in page, which finishes the sign-in and
+ * then opens `next`. Passwords go through lib/auth-flows.ts.
  */
 export async function signInWithEmail(email: string, next = "/create"): Promise<string> {
   const client = supabase();

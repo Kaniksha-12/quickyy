@@ -3,15 +3,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { SYNC_CONFIGURED, supabase } from "@/lib/supabase/client";
-import { SYNCED_EVENT, signInWithEmail, signOutNow, syncNow } from "@/lib/sync";
+import { SYNCED_EVENT, signOutNow, syncNow } from "@/lib/sync";
 
 /**
- * One plain line about the cloud, and the magic-link sign-in under it.
- * Nothing here is needed to use the app: with no session every guide stays
- * on this device exactly as before.
+ * One plain line about the cloud. Signing in happens on its own screen, so
+ * this bar only reports what the cloud is doing and offers the way there.
  */
 export default function SyncBar() {
-  const [email, setEmail] = useState("");
   const [signedIn, setSignedIn] = useState<string | null>(null);
   const [note, setNote] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -75,23 +73,6 @@ export default function SyncBar() {
     );
   }
 
-  async function sendLink() {
-    const address = email.trim();
-    if (!address) {
-      setNote("Type your email first.");
-      return;
-    }
-
-    setBusy(true);
-    try {
-      setNote(await signInWithEmail(address));
-    } catch (error) {
-      setNote(error instanceof Error ? error.message : "The link did not go.");
-    } finally {
-      setBusy(false);
-    }
-  }
-
   async function leave() {
     setBusy(true);
     try {
@@ -143,25 +124,13 @@ export default function SyncBar() {
         ) : (
           <>
             <span className="font-bold text-ink/85">Sync is off.</span>
-            <span>Guides are on this device. Add your email to get them on another device too.</span>
-            <div className="ml-auto flex flex-wrap items-center gap-2">
-              <input
-                type="email"
-                value={email}
-                onChange={(event) => setEmail(event.target.value)}
-                placeholder="your email"
-                aria-label="Email for the sign-in link"
-                className="min-h-[40px] w-56 rounded-full border-2 border-ink/25 bg-paper px-4 text-sm text-ink placeholder:text-ink/45 focus:outline-none focus-visible:border-accent"
-              />
-              <button
-                type="button"
-                onClick={() => void sendLink()}
-                disabled={busy}
-                className="btn btn-primary min-h-[40px] px-4 text-sm disabled:opacity-60"
-              >
-                {busy ? "Sending" : "Send link"}
-              </button>
-            </div>
+            <span>Guides are on this device. Log in to get them on another device too.</span>
+            <Link
+              href="/signin"
+              className="btn btn-primary ml-auto min-h-[40px] px-4 text-sm"
+            >
+              Log in
+            </Link>
           </>
         )}
       </div>

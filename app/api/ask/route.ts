@@ -5,6 +5,9 @@
 // here. It is not a NEXT_PUBLIC_ variable, so it never reaches the browser, and
 // nothing in this file echoes it back or logs it.
 
+import { cookies } from "next/headers";
+import { ACCESS_COOKIE, userForToken } from "@/lib/auth";
+
 const DEFAULT_MODEL = "gemini-3.5-flash-lite";
 const MAX_QUESTION = 500;
 const MAX_OUTPUT_TOKENS = 700;
@@ -90,6 +93,13 @@ function overLimit(ip: string): boolean {
 }
 
 export async function POST(request: Request): Promise<Response> {
+  // Asking costs money and answers questions about a guide, so it needs a real
+  // session. The cookie is checked with Supabase before anything else runs,
+  // which means a request with no session never reaches Gemini.
+  const token = (await cookies()).get(ACCESS_COOKIE)?.value ?? "";
+  const user = token ? await userForToken(token) : null;
+  if (!user) return json({ error: "sign-in-required" }, 401);
+
   const key = (process.env.GEMINI_API_KEY ?? "").trim();
   if (!key) return json({ error: "not-configured" }, 503);
 

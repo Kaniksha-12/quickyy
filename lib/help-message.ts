@@ -1,21 +1,18 @@
 /**
- * The message a stuck person sends the helper who set the guide up. It is
- * handed to WhatsApp through a wa.me link, so there is no backend and no
- * account: the phone opens WhatsApp with the text ready and she presses send.
+ * The words around the "Main atak gayi" button.
+ *
+ * The button used to open WhatsApp with a message for whoever made the guide.
+ * Now it mails the person their own step, so there is nothing to press after
+ * it and nothing to remember: the mail is waiting in the inbox they already
+ * have. The labels here are what the screen says before and after that mail.
  */
-
-export type HelpMessageInput = {
-  guideTitle: string;
-  stepNumber: number;
-  stepTitle: string;
-  personName?: string;
-  helperName?: string;
-  language: string;
-};
 
 /**
  * The number WhatsApp needs: country code first, digits only. An Indian mobile
  * number is ten digits starting 6 to 9, and is turned into 91XXXXXXXXXX.
+ *
+ * The stuck button no longer opens WhatsApp, but the editor still uses this to
+ * tell a helper number it cannot use from one it can.
  */
 export function toWhatsAppNumber(input: string | undefined): string | null {
   if (!input) return null;
@@ -39,68 +36,48 @@ export function toWhatsAppNumber(input: string | undefined): string | null {
   return null;
 }
 
-export function helpMessageFor({
-  guideTitle,
-  stepNumber,
-  stepTitle,
-  personName,
-  helperName,
-  language,
-}: HelpMessageInput): string {
-  const helper = helperName?.trim();
-  const person = personName?.trim();
-  const guide = guideTitle.trim();
-  const step = `step ${stepNumber} (${stepTitle.trim()})`;
-
-  if (language === "en") {
-    const hello = helper ? `Hello ${helper},` : "Hello,";
-    const who = person ? ` this is ${person}.` : "";
-    return `${hello}${who} I am stuck on ${step} of the Quickyy guide "${guide}". Please tell me what to do next. Thank you.`;
-  }
-
-  const hello = helper ? `Namaste ${helper}!` : "Namaste!";
-  const who = person ? ` Main ${person} hoon.` : "";
-  return `${hello}${who} Quickyy guide "${guide}" mein main ${step} par atak gayi hoon. Please bata dijiye aage kya karna hai. Dhanyavaad.`;
-}
-
-export function whatsappLink(number: string, text: string): string {
-  return `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
-}
-
 export type HelpLabels = {
   button: string;
-  ask: (helper: string) => string;
+  ask: (email: string) => string;
   confirm: string;
   cancel: string;
-  ready: string;
-  noNumber: string;
+  sent: (email: string) => string;
+  failed: string;
+  noEmail: string;
   deviceOnly: string;
-  addNumber: string;
 };
 
 const LABELS: Record<string, HelpLabels> = {
   hi: {
     button: "Main atak gayi",
-    ask: (helper) => `Madad maangni hai? ${helper} ko WhatsApp par message khulega, aap Send dabaiye.`,
-    confirm: "Haan, WhatsApp kholo",
+    ask: (email) =>
+      `Madad chahiye? Is kadam ka mail aur guide ka link aapke apne email ${email} par chala jayega.`,
+    confirm: "Haan, mail bhejo",
     cancel: "Nahi, rehne do",
-    ready: "WhatsApp khul gaya hai. Message taiyaar hai, bhejne ke liye Send dabaiye.",
-    noNumber: "Is guide mein helper ka number saved nahi hai, isliye message nahi ban sakta. Editor mein helper ka number add kar dijiye.",
-    deviceOnly: "Helper ka number sirf isi device par rehta hai.",
-    addNumber: "Number add karo",
+    sent: (email) => `Mail bhej diya. ${email} kholiye: usme guide ka link aur yahi kadam likha hai.`,
+    failed: "Mail nahi gaya. Thodi der baad phir koshish kijiye.",
+    noEmail: "Is account par koi email nahi hai, isliye bhejne ki jagah nahi hai.",
+    deviceOnly: "Yeh mail sirf aapke apne address par jaata hai.",
   },
   en: {
     button: "I am stuck",
-    ask: (helper) => `Ask for help? WhatsApp will open with a message for ${helper}, and you press Send.`,
-    confirm: "Yes, open WhatsApp",
+    ask: (email) =>
+      `Ask for help? This step and the guide link go to your own email, ${email}.`,
+    confirm: "Yes, email it to me",
     cancel: "No, not now",
-    ready: "WhatsApp is open. The message is ready: tap Send in WhatsApp to send it.",
-    noNumber: "This guide has no helper number saved, so there is no message to open. Add the helper number in the editor.",
-    deviceOnly: "The helper number stays on this device only.",
-    addNumber: "Add the number",
+    sent: (email) => `Sent. Open ${email}: the guide link and this step are in it.`,
+    failed: "The mail did not go. Try again in a moment.",
+    noEmail: "This account has no email address, so there is nowhere to send it.",
+    deviceOnly: "It goes to your own address only.",
   },
 };
 
 export function helpLabels(language: string): HelpLabels {
   return LABELS[language] ?? LABELS.en;
+}
+
+/** What the screen shows when the route answers with one of its error codes. */
+export function helpErrorLine(code: string, labels: HelpLabels): string {
+  if (code === "no-email") return labels.noEmail;
+  return labels.failed;
 }

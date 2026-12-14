@@ -403,9 +403,8 @@ export async function deleteRemote(id: string): Promise<void> {
 }
 
 /**
- * The email link, kept for anyone who would rather not type a password.
- * The link comes back to the sign-in page, which finishes the sign-in and
- * then opens `next`. Passwords go through lib/auth-flows.ts.
+ * Magic link only: no passwords anywhere in this app. The link comes back to
+ * the sign-in page, which finishes the sign-in and then opens `next`.
  */
 export async function signInWithEmail(email: string, next = "/create"): Promise<string> {
   const client = supabase();
@@ -416,7 +415,9 @@ export async function signInWithEmail(email: string, next = "/create"): Promise<
   const { error } = await client.auth.signInWithOtp({
     email,
     options: {
-      emailRedirectTo: `${window.location.origin}/signin?next=${encodeURIComponent(wanted)}`,
+      // A page of its own, so the link never lands on the form that asks for
+      // the email again. It finishes the sign-in and then opens `next`.
+      emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(wanted)}`,
     },
   });
   if (error) throw new Error(error.message);

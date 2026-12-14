@@ -9,7 +9,7 @@ import {
   saveStoredGuide,
   type StoredGuide,
 } from "@/lib/local-guides";
-import { SYNC_CONFIGURED, supabase } from "@/lib/supabase/client";
+import { mirrorSession, SYNC_CONFIGURED, supabase } from "@/lib/supabase/client";
 
 /** When each guide last agreed with the cloud, kept next to the guides. */
 const LAST_SYNC_KEY = "quickyy:sync:last-synced";
@@ -357,23 +357,34 @@ export async function deleteRemote(id: string): Promise<void> {
   }
 }
 
-/** Magic link only: no passwords anywhere in this app. */
-export async function signInWithEmail(email: string): Promise<string> {
+/**
+ * Magic link only: no passwords anywhere in this app. The link comes back
+ * through /auth/callback, which finishes the sign-in and then opens `next`.
+ */
+export async function signInWithEmail(email: string, next = "/create"): Promise<string> {
   const client = supabase();
   if (!client) throw new Error("Cloud sync is not set up in this build.");
 
+  const wanted = next.startsWith("/") && !next.startsWith("//") ? next : "/create";
+
   const { error } = await client.auth.signInWithOtp({
     email,
-    options: { emailRedirectTo: `${window.location.origin}/create` },
+    options: {
+      emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(wanted)}`,
+    },
   });
   if (error) throw new Error(error.message);
 
   return "The link is sent. Open your mail, tap the link, and sync turns on.";
 }
 
+/** Signs out, clears the cookies the server reads, and shows the way back in. */
 export async function signOutNow(): Promise<void> {
   const client = supabase();
   if (!client) return;
-  await client.auth.signOut();
-}
 
+  await client.auth.signOut();
+  mirrorSession(null);
+
+  if (typeof window !== "undefined") window.location.assign("/signin");
+}

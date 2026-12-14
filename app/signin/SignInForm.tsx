@@ -60,7 +60,8 @@ export default function SignInForm() {
     setNote(null);
 
     try {
-      setNote(await signInWithEmail(address, nextPath()));
+      await signInWithEmail(address, nextPath());
+      setNote(t("signin.sent"));
     } catch (error) {
       setNote(error instanceof Error ? error.message : t("signin.failed"));
     } finally {

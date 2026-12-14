@@ -109,6 +109,22 @@ const EN: Dictionary = {
   "public.whatIs": "What is quickyy",
   "public.shared": "Shared guide",
 
+  "signin.title": "Sign in to quickyy",
+  "signin.why":
+    "Every guide is private, so quickyy asks for your email before it shows one. The link comes to your inbox, and there is no password to remember.",
+  "signin.email": "Your email",
+  "signin.send": "Send me the link",
+  "signin.sending": "Sending",
+  "signin.sent":
+    "The link is sent. Open your mail on this phone and tap it. Quickyy opens by itself.",
+  "signin.badEmail": "Type your email first.",
+  "signin.failed": "The link did not go. Try again in a moment.",
+  "signin.noCloud": "Sign-in is not switched on in this version.",
+  "signin.checking": "Checking this phone...",
+  "signin.linkFailed":
+    "That link is old, or it was opened on a different phone. Send a fresh one.",
+  "signin.back": "Home",
+
   "ask.title": "Ask",
   "ask.placeholder": "Ask anything about this screen",
   "ask.disclosure":
@@ -119,6 +135,7 @@ const EN: Dictionary = {
   "ask.note": "The question goes to Google. The screenshot does not.",
   "ask.empty": "Write your question first.",
   "ask.failed": "No answer came back.",
+  "ask.err.signIn": "Sign in again to ask. Your sign-in has ended.",
   "ask.err.notConfigured": "Ask is not switched on in this version.",
   "ask.err.busy": "Too many questions just now. Try again in a minute.",
   "ask.err.slow": "The answer took too long. Try again.",
@@ -216,6 +233,22 @@ const HI: Dictionary = {
   "public.whatIs": "quickyy kya hai",
   "public.shared": "Shared guide",
 
+  "signin.title": "quickyy mein sign in kijiye",
+  "signin.why":
+    "Har guide private hai, isliye quickyy pehle aapka email maangta hai. Link aapke mail mein aata hai, koi password yaad rakhne ki zaroorat nahi.",
+  "signin.email": "Aapka email",
+  "signin.send": "Link bhejiye",
+  "signin.sending": "Bhej raha hoon",
+  "signin.sent":
+    "Link chala gaya. Isi phone par apna mail kholiye aur link par tap kijiye. quickyy khud khul jayega.",
+  "signin.badEmail": "Pehle apna email likhiye.",
+  "signin.failed": "Link nahi gaya. Thodi der baad phir koshish kijiye.",
+  "signin.noCloud": "Is version mein sign-in on nahi hai.",
+  "signin.checking": "Yeh phone check kar raha hoon...",
+  "signin.linkFailed":
+    "Yeh link purana hai, ya kisi doosre phone par khula tha. Naya link bhejiye.",
+  "signin.back": "Home",
+
   "ask.title": "Poochho",
   "ask.placeholder": "Is screen ke baare mein kuch bhi poochhiye",
   "ask.disclosure":
@@ -226,6 +259,7 @@ const HI: Dictionary = {
   "ask.note": "Sawaal Google ko jaata hai. Screenshot nahi.",
   "ask.empty": "Pehle apna sawaal likhiye.",
   "ask.failed": "Jawab nahi aaya.",
+  "ask.err.signIn": "Poochhne ke liye phir sign in kijiye. Aapka sign-in khatam ho gaya.",
   "ask.err.notConfigured": "Poochho is version mein on nahi hai.",
   "ask.err.busy": "Abhi bahut sawaal aa gaye. Ek minute baad phir poochhiye.",
   "ask.err.slow": "Jawab aane mein bahut der lagi. Phir se poochhiye.",

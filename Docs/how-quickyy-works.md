@@ -54,6 +54,34 @@ screenshots are stored as blobs in IndexedDB, and the runner turns them into obj
 URLs while it plays. A guide she makes on the phone works on that phone straight
 away, without waiting for a server.
 
+## Signing up, the code, and coming back
+
+There are three screens, in this order.
+
+1. `/signup` asks for an email and a password and calls `signUp`. Supabase makes
+   the account and mails a 6-digit code.
+2. `/verify` takes that code and calls `verifyOtp` with type `signup`. A right
+   code comes back as a session, and the person lands on the guide they were
+   opening.
+3. `/signin` is every visit after that: email and password, `signInWithPassword`.
+   An account that never had its code typed gets a fresh code and the `/verify`
+   screen instead of a dead end.
+
+The email link is still there, one tap below the password box, for anyone who
+signed in that way before. Both ways end in the same session, and the gate in
+`middleware.ts` cannot tell them apart.
+
+One thing lives in the Supabase dashboard, not in this repo: the **Confirm
+signup** mail template has to show `{{ .Token }}`. The stock template only has
+`{{ .ConfirmationURL }}`, which is a link, so a project left on the stock
+template sends a mail with no code in it and screen 2 has nothing to take.
+Project Settings, Authentication, Email Templates, Confirm signup. The Magic
+Link template is the one the email link uses and stays as it is.
+
+If a project has "Confirm email" switched off, `signUp` returns a session
+straight away. `signUpWithPassword` notices that and sends the person in rather
+than parking them on a code screen for a mail that was never sent.
+
 ## Sync, and who wins
 
 Signing in with an email link turns sync on. Local stays the source of truth. On
@@ -110,5 +138,6 @@ brake on a burst, and the question itself is capped at 500 characters.
 
 No recorded voice, so the device voice does the talking. No merge for conflicting
 edits. No storage bucket, so screenshots travel inside the database row as data URLs
-and a screenshot over 2 MB is not synced. No accounts screen beyond the email link.
+and a screenshot over 2 MB is not synced. No reset-password screen yet: a forgotten password means asking for a link on the
+sign-in screen and setting one from there, which is not built.
 The browser checks I run live outside the repo today.

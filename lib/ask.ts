@@ -16,6 +16,7 @@ export type AskInput = {
 /** Every way the route can say it could not answer. */
 export type AskErrorCode =
   | "offline"
+  | "sign-in-required"
   | "not-configured"
   | "rate-limited"
   | "busy"
@@ -29,6 +30,7 @@ export type AskErrorCode =
 
 const KNOWN: AskErrorCode[] = [
   "offline",
+  "sign-in-required",
   "not-configured",
   "rate-limited",
   "busy",

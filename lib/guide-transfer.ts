@@ -1,3 +1,4 @@
+import { nowIso } from "@/lib/dates";
 import {
   SCREEN_PREFIX,
   getScreen,
@@ -52,7 +53,7 @@ export async function exportGuideFile(id: string): Promise<{ filename: string; j
   const payload: GuideFile = {
     format: FORMAT,
     version: 1,
-    exportedAt: new Date().toISOString(),
+    exportedAt: nowIso(),
     guide,
     screens,
   };
@@ -114,7 +115,7 @@ export async function importGuideFile(text: string): Promise<string> {
 
   if (steps.length === 0) throw new Error("That file has no screenshots in it.");
 
-  const now = new Date().toISOString();
+  const now = nowIso();
   const id = newId("guide");
 
   await saveStoredGuide({
@@ -128,3 +129,4 @@ export async function importGuideFile(text: string): Promise<string> {
 
   return id;
 }
+

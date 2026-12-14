@@ -1,5 +1,14 @@
+import { timeOf } from "@/lib/dates";
 import type { GuideStep } from "@/lib/guides";
 import { dataUrlToBlob, readAsDataUrl } from "@/lib/guide-transfer";
+import {
+  MAX_INLINE_SCREEN_BYTES,
+  downloadScreen,
+  isStoredScreen,
+  pathOf,
+  storagePathFor,
+  uploadScreen,
+} from "@/lib/screens";
 import {
   SCREEN_PREFIX,
   getScreen,
@@ -13,9 +22,6 @@ import { mirrorSession, SYNC_CONFIGURED, supabase } from "@/lib/supabase/client"
 
 /** When each guide last agreed with the cloud, kept next to the guides. */
 const LAST_SYNC_KEY = "quickyy:sync:last-synced";
-
-/** A screenshot over this is not pushed; that guide simply stays local. */
-const MAX_SCREEN_BYTES = 2_000_000;
 
 /** Told to the guide list after a pull, so it can show what arrived. */
 export const SYNCED_EVENT = "quickyy:synced";
@@ -70,11 +76,6 @@ function forgetSynced(id: string): void {
   writeLastSynced(map);
 }
 
-function time(value: string | null | undefined): number {
-  const ms = value ? Date.parse(value) : NaN;
-  return Number.isFinite(ms) ? ms : 0;
-}
-
 export type StepRow = {
   guide_id: string;
   id: string;
@@ -104,15 +105,27 @@ function filled(map: Record<string, string> | null | undefined): Record<string, 
   return kept.length > 0 ? Object.fromEntries(kept) : undefined;
 }
 
-/** The cloud row for one local step, screenshots carried inside the row. */
-async function stepRow(guideId: string, step: GuideStep, position: number): Promise<StepRow> {
+/**
+ * The cloud row for one local step. A small screenshot travels inside the row
+ * as a data URL; anything bigger goes to the bucket, because a row that size is
+ * slow to write and Postgres has no business holding a photograph.
+ */
+async function stepRow(
+  guideId: string,
+  owner: string,
+  step: GuideStep,
+  position: number,
+): Promise<StepRow> {
   let image = step.image;
 
   if (image.startsWith(SCREEN_PREFIX)) {
     const blob = await getScreen(image.slice(SCREEN_PREFIX.length));
     if (!blob) throw new Error("A screenshot for this guide is not on this device.");
-    if (blob.size > MAX_SCREEN_BYTES) throw new Error("One screenshot is too large to sync.");
-    image = await readAsDataUrl(blob);
+
+    image =
+      blob.size > MAX_INLINE_SCREEN_BYTES
+        ? await uploadScreen(storagePathFor(owner, guideId, step.id), blob)
+        : await readAsDataUrl(blob);
   }
 
   return {
@@ -136,9 +149,15 @@ export async function pushGuide(guide: StoredGuide): Promise<void> {
   const client = supabase();
   if (!client) return;
 
+  // The owner's id is the first folder of every screenshot in the bucket, so
+  // the storage policies can be one line each.
+  const { data: session } = await client.auth.getSession();
+  const owner = session.session?.user.id ?? "";
+  if (!owner) throw new Error("Sign in first to sync a guide.");
+
   const rows: StepRow[] = [];
   for (const [position, step] of guide.steps.entries()) {
-    rows.push(await stepRow(guide.id, step, position));
+    rows.push(await stepRow(guide.id, owner, step, position));
   }
 
   const { error: guideError } = await client.from("guides").upsert({
@@ -194,11 +213,24 @@ export function stepsFromRows(rows: StepRow[]): GuideStep[] {
     });
 }
 
-/** Puts a screenshot carried in the cloud row into this device's store. */
-async function localImage(guideId: string, row: StepRow): Promise<string> {
+/**
+ * Puts a screenshot carried in the cloud row, or kept in the bucket, into this
+ * device's store. Null means it could not be fetched, and the caller leaves
+ * that guide alone until the next sync.
+ */
+async function localImage(guideId: string, row: StepRow): Promise<string | null> {
+  const screenId = `${guideId}-${row.id}`;
+
+  if (isStoredScreen(row.image)) {
+    const blob = await downloadScreen(pathOf(row.image));
+    if (!blob) return null;
+
+    await putScreen(screenId, blob);
+    return `${SCREEN_PREFIX}${screenId}`;
+  }
+
   if (!row.image.startsWith("data:")) return row.image;
 
-  const screenId = `${guideId}-${row.id}`;
   await putScreen(screenId, await dataUrlToBlob(row.image));
   return `${SCREEN_PREFIX}${screenId}`;
 }
@@ -233,17 +265,30 @@ export async function pullGuides(): Promise<number> {
 
   for (const row of rows) {
     const local = await getStoredGuide(row.id);
-    const last = time(lastSynced[row.id]);
-    const localChanged = !local || time(local.updatedAt) > last;
-    const cloudChanged = time(row.updated_at) > last;
+    const last = timeOf(lastSynced[row.id]);
+    const localChanged = !local || timeOf(local.updatedAt) > last;
+    const cloudChanged = timeOf(row.updated_at) > last;
 
     if (local && !(cloudChanged && !localChanged)) continue;
 
     const mine: StepRow[] = [];
+    let picturesMissing = false;
+
     for (const step of allSteps) {
       if (step.guide_id !== row.id) continue;
-      mine.push({ ...step, image: await localImage(row.id, step) });
+
+      const image = await localImage(row.id, step);
+      if (!image) {
+        picturesMissing = true;
+        break;
+      }
+
+      mine.push({ ...step, image });
     }
+
+    // A screenshot that would not come down is not worth half a guide here.
+    // The local copy stays as it is and the next sync tries again.
+    if (picturesMissing) continue;
 
     await saveStoredGuide({
       id: row.id,
@@ -301,7 +346,7 @@ export async function syncNow(): Promise<SyncOutcome> {
   const lastSynced = readLastSynced();
 
   for (const guide of await listStoredGuides()) {
-    if (time(guide.updatedAt) <= time(lastSynced[guide.id])) continue;
+    if (timeOf(guide.updatedAt) <= timeOf(lastSynced[guide.id])) continue;
 
     try {
       await pushGuide(guide);
@@ -388,3 +433,4 @@ export async function signOutNow(): Promise<void> {
 
   if (typeof window !== "undefined") window.location.assign("/signin");
 }
+

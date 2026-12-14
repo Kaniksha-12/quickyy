@@ -1,5 +1,6 @@
-import type { Guide } from "@/lib/guides";
+import type { Guide, GuideStep } from "@/lib/guides";
 import { DEFAULT_FINISH, getStoredGuide } from "@/lib/local-guides";
+import { isStoredScreen, screenUrl } from "@/lib/screens";
 import { SYNC_CONFIGURED, supabase } from "@/lib/supabase/client";
 import { pushGuide, stepsFromRows, type StepRow } from "@/lib/sync";
 
@@ -96,6 +97,32 @@ export async function fetchPublishedGuide(id: string): Promise<PublicGuideResult
     details: [],
   };
 
-  return { kind: "ready", guide };
+  return { kind: "ready", guide: await withScreenUrls(guide) };
 }
+
+/** One pixel, for a picture that would not come down. The step still plays. */
+const NO_PICTURE =
+  "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+
+/**
+ * A screenshot over 2 MB lives in the bucket, not in its row, so a shared guide
+ * has to fetch it before the runner can draw it. A picture this reader is not
+ * allowed to see, or cannot reach, leaves the step on screen without it.
+ */
+async function withScreenUrls(guide: Guide): Promise<Guide> {
+  const steps: GuideStep[] = [];
+
+  for (const step of guide.steps) {
+    if (!isStoredScreen(step.image)) {
+      steps.push(step);
+      continue;
+    }
+
+    const url = await screenUrl(step.image);
+    steps.push({ ...step, image: url ?? NO_PICTURE });
+  }
+
+  return { ...guide, steps };
+}
+
 

@@ -1,140 +1,110 @@
-# quickyy
+# 📱 quickyy
 
-![quickyy: a guide, one step at a time](Docs/demo.gif)
+**Step-by-step phone guidance for older adults, in the language they think in.**
 
-Step-by-step phone guidance for older adults, in their own language.
+**Live:** https://quickyy-omega.vercel.app
 
-A younger family member sets the steps up once. The older person then follows them on a phone screen: one step highlighted at a time, each one spoken out loud in the language they think in.
+![A guide, one step at a time](Docs/demo.gif)
 
-## What is in this build
+---
 
-Day 1 is the shell of the product.
+## 🚩 The problem
 
-- A phone frame component that renders a realistic handset on a dark page
-- Three mock UPI screens inside it: enter amount, enter UPI PIN, payment success
-- Navigation between the three screens
-- A landing page that links into the demo
+**Every family has one person who ends up explaining the same button again.**
 
-Day 2 is the guide engine. It does not care what the phone task is.
+- My mother can use her phone. What stops her is an app that moved the bill button two screens deeper, with nobody sitting next to her to point at it.
+- So she calls me, and I talk her through four taps. A few weeks later we do the same four taps again.
+- Adults over 65 finished 55.3% of web tasks in a Nielsen Norman Group study, against 74.5% for adults aged 21 to 55 (2013). Pew Research found that 77% of adults over 65 say they would need someone to help them learn a new device (2014).
+- A twenty minute tutorial is the wrong answer to "where is the button". One screen, one ring, one line is the right answer.
 
-- `data/steps.json` holds everything: the language list, the default language,
-  and the guides. A guide has an id, a title, the languages it is written in,
-  and an ordered list of steps. Each step points at a screenshot in `public/`,
-  marks the spot to look at as a percentage of that screenshot (`x`, `y` and an
-  optional `radius`), and carries the short title and the spoken instruction
-- Adding a language is a data change: add an entry to `languages` (code, button
-  label, speech tag, and the line shown when the device has no such voice) and
-  the text for it to each step
-- Hinglish is written the way the family speaks: the line on screen is Roman,
-  and each step also carries `spoken` in Devanagari, because a Hindi voice
-  reading Roman letters says them with English sounds. The screen shows one
-  string and the voice reads the other. A language whose voice reads the same
-  script it is written in needs no `spoken` entry
-- `components/guide/GuideSession.tsx` walks the guide: next, back, "Step 2 of 4",
-  a finish state, mute, repeat, and a language button for every language in the
-  data, one tap away
-- `components/guide/HighlightOverlay.tsx` rings the marked spot and dims the
-  rest of the screenshot. The ring is a percentage of the image, so it lands on
-  the same place at any phone size. The pulse turns itself off under
-  `prefers-reduced-motion`
-- `hooks/useStepSpeech.ts` speaks each step with the browser's `speechSynthesis`
-  using a voice for the chosen language only. No voice for that language means
-  no speech and a plain line saying so, never a different language. A step can
-  also carry `audio` per language, and a recorded file then replaces the device
-  voice
-- Nine sample guides ship: sending money with UPI, paying an electricity bill,
-  a mobile recharge, booking a gas cylinder, a train ticket, downloading Aadhaar
-  from the document wallet, a FASTag recharge, a doctor appointment, and a form
-  filled with a name and an address. Each one
-  has its own mock screens in `public/guides/`, drawn from a small screen
-  template: a clear label, the real-looking number or amount, and one primary
-  button. No bank or company branding anywhere. The first two are written in all
-  six languages; the six newer ones carry Hinglish and English
+## 💡 What quickyy does
 
-Day 6 is the escape hatch: "Main atak gayi", the button for the moment the
-guide is not enough.
+**One step fills the screen, and the phone says it out loud.**
 
-- Every step carries a large "Main atak gayi" button. It asks once, in plain
-  Hinglish, whether to message the helper who set the guide up, and it never
-  does anything without that yes
-- On confirm it opens a `wa.me` link for the helper's number with a short
-  message ready: the guide's name, the step number and title, the person's name
-  and a plain request for help. There is no backend and no account: WhatsApp
-  opens with the text in the box and she presses Send. The app says the message
-  is ready, never that it was sent
-- The helper's name and number are saved once in the guide's details, on this
-  device only. Without a number the button says so plainly and points at the
-  editor, with a note that the number never leaves the phone
-- `lib/help-message.ts` holds the message, the Indian mobile number check and
-  the wa.me link; `components/guide/HelpRequest.tsx` owns the asking, the
-  opening and the honest wording
+- A guide is a list of steps. A step is a screenshot with a ring around the spot to tap, one short line of text, and a voice that reads that line.
+- The person taps the button themselves. Nothing is tapped for them and no money moves on its own.
+- The screenshots in the sample guides are drawn for this app. No bank or company logo is anywhere in the repo.
+- Someone in the family sets a guide up once. After that it plays as many times as needed, in the language the person reads.
 
-Day 5 is hands-free control: someone stuck on a step can say what they need.
+## 🌟 What is in the app today
 
-- A microphone button on the guide screen turns on voice commands. It is off by
-  default, and while it listens the panel says so and offers a big Stop
-- The words it acts on are `phir se bolo` / `say that again` / `repeat`,
-  `aage` / `next`, `peeche` / `back`, `ruko` / `stop` and `madad` / `help`.
-  Matching is tolerant, so "phir se", "again" or "aagay" still land on the
-  right command, and a phrase that is not a command never moves the step: the
-  panel just says it did not understand and shows what it heard
-- It uses the browser's own speech recognition in hi-IN, or en-IN when the
-  guide is being read in English. A browser without recognition shows a plain
-  line saying so, and every button keeps working
-- `lib/voice-commands.ts` holds the words, the tolerant matcher and the lines;
-  `hooks/useVoiceCommands.ts` owns the microphone, restarts the engine when it
-  stops itself, and never leaves it running without the panel on screen
+- **Nine guides in six languages.** Sending money with UPI, paying an electricity bill, a mobile recharge, booking a gas cylinder, a train ticket, downloading Aadhaar, a FASTag recharge, a doctor appointment, and filling a form. 42 steps in all, every one written in Hinglish, English, Marathi, Punjabi, Gujarati and Bengali.
+- **Spoken steps.** Each step is read with the browser's own voice, in that language only. When the device has no such voice the app says so and leaves the line on screen, instead of reading it in some other language.
+- **Hinglish keeps two lines.** The screen shows Roman letters because that is what she reads. The voice gets Devanagari, because a Hindi voice reading Roman words says them with English sounds.
+- **Voice control.** Say "aage", "peeche", "phir se bolo", "ruko" or "madad". Matching is loose, so "aagay" still counts as next. A sentence that is not a command never moves the step, and the panel shows what it heard.
+- **"Main atak gayi".** A large button on every step, for the moment the guide is not enough. It asks once, then opens WhatsApp with a message already written for the person who made the guide: the guide's name, the step number and title, and a plain request for help. The app says the message is ready, never that it was sent.
+- **An editor at `/create`.** Add screenshots in order, tap the screenshot to place the ring, drag to move it, slide for the ring size, then write the line in each language. The guide is saved in the browser and plays through the same runner as the samples.
+- **Paste steps.** A step can ask for a value to be copied rather than typed, taken from the details saved on the guide: name, date of birth, address, and up to four labels of her own. Big Copy button, and a plain line when the clipboard is not available.
+- **Sharing.** Publishing a guide gives it a short link at `/g/<id>`. Unpublishing closes it for everyone at the next load.
+- **Sync.** Sign in with an email link and the guides follow you to another device. The phone stays the source of truth.
+- **The Ask box.** A question about the step in front of you, answered in two or three sentences in the language you are reading.
+- **Samples are labelled.** Every sample guide says the screen in the picture is an example, not your phone.
 
-Day 4 is typing, so a guide can fill a form and not only point at buttons.
+## 🎯 Choices that shaped it
 
-- A step is either a tap step, which rings a spot on the screenshot, or a type
-  step, which asks for a value to be pasted into a field. A type step carries
-  `type: "type"` and either `detail` (the key of a saved detail) or `value`
-  (literal text)
-- A guide can carry a `details` block: name, date of birth, address, and up to
-  four of her own labelled values. They live in IndexedDB with the guide and
-  never leave the device, except inside a guide file she chooses to export
-- On a type step the runner shows the value in large type with a big Copy
-  button and the Hinglish line that says to paste it, not type it. If the
-  clipboard API is unavailable it selects the value on screen and says so,
-  instead of claiming it copied
-- A ninth sample guide, "Form mein naam aur address bharna", uses typing: it
-  carries the name and address as details and two type steps that paste them
+**Each one came from a bug or an awkward moment in testing.**
 
-Day 3 is the editor, so a new task never needs a code change.
+- The ring is data, not something painted into the image. Its position is stored as two percentages of the picture, and the runner measures the picture's real box on screen before drawing it. That is why the same guide rings the right spot on a laptop and on a phone.
+- A language only gets a button when every step of that guide has a line in it. A button that leads to an empty step is worse than no button at all.
+- The device comes first. Guides, screenshots and speech all work with no internet, because the screenshots are blobs in IndexedDB and the runner turns them into object URLs while the guide plays.
+- Who can see a guide is decided by the database, not by the app. Anyone can call the Supabase API with the publishable key, so the rule has to live in row level security policies.
+- The details block never leaves the phone. That is why a shared guide can be opened by someone else without leaking the name, date of birth or address of the person it was made for.
 
-- `/create` is one screen: name the guide, add the screenshots in order, tap the
-  screenshot to place the marker (drag to move it, a slider for the ring size),
-  and write the line in each of the six languages. Hindi and English are the two
-  that must be filled in; the rest can wait
-- A saved guide lives in the browser, in IndexedDB: `guides` holds the guide
-  (title, languages, steps, timestamps) and `screens` holds the screenshot blobs,
-  so both survive a reload. Steps keep the exact shape the runner already reads,
-  with the screenshot as a `screen:<id>` reference that becomes a blob URL while
-  the guide is on screen
-- Her guides show up in the same picker as the samples, marked "mine", and play
-  through the same `GuideSession`. Edit and delete only touch her own copy; the
-  two sample guides stay server-side in `data/steps.json`
-- A step missing a language falls back to the English line, and to any language
-  that was filled in, so a half-written guide never shows a blank step. For
-  Hinglish the editor has two boxes, what she reads on screen and what the voice
-  says, and the second one uses the first when left empty
-- Export writes one JSON file with the screenshots inlined, and import reads it
-  back on another device: a guide made on a laptop plays on the phone
+## 🧠 How it is built
 
-Everything is dummy data. No payments, no bank, no backend.
+**Next.js App Router, TypeScript and Tailwind, with Supabase for the cloud parts.**
 
-## Run it
+- There is no UI kit. The phone frame, the ring overlay, the editor and the landing page are all in this repo.
+- `data/steps.json` holds the language list, the default language and the nine sample guides. Adding a language is a data change, not a code change.
+- Guides she makes herself live in IndexedDB, in a `guides` store and a `screens` store, so a reload keeps both the steps and the screenshots.
+- The cloud is three Postgres tables (`guides`, `guide_steps`, `guide_details`) with row level security switched on for all three. `Docs/supabase-schema.sql` creates them.
+- `app/api/ask/route.ts` is the only server code that talks to Gemini. It reads the key from the deployment's environment, caps the question at 500 characters, times out after 20 seconds, and gives each failure its own short line in the box.
+- `middleware.ts` and `lib/auth.ts` own sign-in. The browser keeps its session in local storage, where a server cannot see it, so the two tokens are mirrored into cookies and Supabase is asked whose token it is on every request.
+- Vercel builds and deploys `main`. The live link at the top is that build.
+
+## 🔐 Sign-in, privacy and the Ask box
+
+**Every page that shows or edits a guide needs a real session, checked on the server.**
+
+- `/guide`, `/demo`, `/create` and `/g/<id>` all send a signed-out visitor to the sign-in screen. Typing the URL does not skip it.
+- The cookie is not believed on its own. `lib/auth.ts` asks Supabase's `/auth/v1/user` whose token it is, so a forged cookie gets a 401 like any other stranger.
+- `/api/ask` runs the same check before it does anything else, so a request with no session never reaches Gemini.
+- The Gemini key is not a `NEXT_PUBLIC_` variable, so it is not in the browser bundle and never reaches the phone.
+- The Ask prompt refuses to write an amount, a person's name, a phone number, an account number, a UPI ID, a consumer number, an OTP, a PIN or a password, even one that appears in the step above it. It names the box and leaves the value to the person. Asked for a value, it says plainly that it cannot give one.
+- Ask sends the question, the guide's name, the step number, the step title, the step's line and the language. It does not send the screenshot. Nothing is sent until the person has read that list and tapped "Got it".
+- The details block (name, date of birth, address, helper's number) never syncs, and the shared page never asks for it. A paste step in a shared guide shows its instruction and no value.
+- The landing page stays public on purpose, so someone can read what the app is before making an account.
+
+## 🗺 How a guide moves through the app
+
+**One person makes it, another person follows it.**
+
+1. She opens `/create`, adds the screenshots and puts a ring on the spot to tap. The form guide uses two paste steps, so a form can be filled without typing.
+2. The guide is saved in the browser straight away. With an email sign-in it also goes to Supabase, so it opens on her mother's phone.
+3. Her mother opens `/guide`, picks the guide, and gets one step at a time with the line read out. If she is stuck, the "Main atak gayi" button writes the WhatsApp message.
+4. To send a guide to someone else, she publishes it and shares `/g/<id>`. The person who opens it signs in with their own email first.
+
+## 🛠 Run it locally
 
 ```bash
 npm install
 npm run dev
 ```
 
-- Landing page: http://localhost:3000
-- Phone demo: http://localhost:3000/demo
-- Guided demo: http://localhost:3000/guide (two sample guides, six languages)
-- Make a guide: http://localhost:3000/create
+- Landing page: `http://localhost:3000`
+- Phone demo: `http://localhost:3000/demo`
+- Guided demo: `http://localhost:3000/guide`
+- Make a guide: `http://localhost:3000/create`
+
+For the cloud parts, make a Supabase project, run `Docs/supabase-schema.sql` in its SQL editor, and put these in `.env.local`:
+
+```
+NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=sb_publishable_...
+GEMINI_API_KEY=...
+```
+
+Only the publishable key belongs in the browser. A service role key must never go in `.env.local` or anywhere in this repo. With no keys at all the app still runs, but there is no session to check, so the sign-in gate is off and Ask answers `not-configured`.
 
 Production build:
 
@@ -143,67 +113,26 @@ npm run build
 npm start
 ```
 
-## How a step is wired
+## 🚧 What is not built yet
 
-Each step carries a screenshot and a spot on it, as percentages of the picture
-itself. The runner draws the picture with `object-contain`, works out the
-picture's own box inside the phone screen, and puts the ring at that percentage,
-so the ring lands in the same place at any screen size. The editor uses the same
-maths: a pointer position becomes a percentage of the image's own box, which is
-why a marker placed on a laptop rings the right spot on a phone.
+**The parts that are missing are listed here on purpose.**
 
-## Cloud sync (optional)
+- No recorded voice. The device voice does the talking, and a recorded line per step is the next thing.
+- No merge when two devices edit the same guide. Local wins and the other edit is gone.
+- No storage bucket, so screenshots travel inside the database row and a screenshot over 2 MB does not sync.
+- No account screen beyond the email link: no password, no profile, no "delete my account" button.
+- No automated tests. The checks are manual, in a browser, and they live outside this repo.
+- The Supabase edge function in `supabase/functions/poochho` is an earlier draft. It is not deployed and the app does not call it.
+- Sharing a guide now means the person receiving it has to sign in with an email before it opens.
 
-With no environment variables the app runs exactly as before: every guide lives
-in this browser's IndexedDB and nothing leaves the device. To sync guides
-between devices, make a Supabase project, run `Docs/supabase-schema.sql` in its
-SQL Editor, then put the project URL and the publishable key in `.env.local`:
+## 📁 Where things live
 
 ```
-NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=sb_publishable_...
+app/            pages: landing, demo, guide runner, editor, shared guide, sign-in, /api/ask
+components/     phone frame, ring overlay, editor, ask box, share control, language switch
+hooks/          step speech, voice commands
+lib/            guides, local storage, sync, sharing, auth, UI copy, help message
+data/steps.json the nine sample guides and the six languages
+Docs/           how it works, the schema, the ask box notes, interview notes, demo GIF
+middleware.ts   the server-side sign-in gate
 ```
-
-Sign-in is an email magic link, no passwords. Without signing in, sync is off
-and a plain line says so. The guide's details block (name, date of birth,
-address) never syncs: it stays in this browser, which is what the app promises.
-
-Only the publishable key belongs in the browser. A service role key must never
-be put in `.env.local` or anywhere in this repo.
-
-## The app's own language
-
-The words around the guides (headings, buttons, the shared-guide messages) live
-in `lib/ui-copy.ts`, in English and Hinglish. English is the default. The switch
-in the header of every page sets the other one, and the choice is remembered in
-this browser by `lib/ui-language.ts`. Guide text is separate: it comes from
-`data/steps.json`, one line per language, and the language buttons under the
-phone switch that.
-
-A page or component reads the choice with `useUiLang()` and asks for a line with
-`uiText(language, "key")`. Adding a line means adding the key to both
-dictionaries in `lib/ui-copy.ts`; a key missing from one of them falls back to
-English rather than showing a blank.
-
-## The look
-
-Paper, ink and one accent, with hard borders and offset shadows instead of blur
-and glass. The colours are theme tokens in `app/globals.css` (`paper`,
-`paper-2`, `ink`, `accent`, `accent-deep`, `butter`), so a page asks for
-`bg-paper` or `text-ink` and never for a raw hex.
-
-The one 3D moment is the hero phone: it leans towards the pointer and settles
-flat when the pointer leaves (`HeroPhone` in `app/page.tsx`). Everything that
-moves sits inside `prefers-reduced-motion: no-preference`, so a device that asks
-for less motion gets a still page with no transitions.
-
-
-## What comes next
-
-- A shareable link so the guide opens on the parent's phone without a file
-- Recording her own voice for a step instead of the device voice
-
-## Stack
-
-Next.js (App Router), TypeScript, Tailwind CSS.
-

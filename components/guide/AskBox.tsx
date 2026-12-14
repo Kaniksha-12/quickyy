@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { askAboutStep, AskError } from "@/lib/ask";
+import { mirrorSession, supabase } from "@/lib/supabase/client";
 import { uiText, type UiLang } from "@/lib/ui-copy";
 
 const SEEN_KEY = "quickyy:ask:disclosure-seen";
@@ -11,6 +12,8 @@ function messageKey(error: unknown): string {
   const code = error instanceof AskError ? error.code : "";
 
   switch (code) {
+    case "sign-in-required":
+      return "ask.err.signIn";
     case "not-configured":
       return "ask.err.notConfigured";
     case "rate-limited":
@@ -87,6 +90,14 @@ export default function AskBox({
     setAnswer(null);
 
     try {
+      // The route reads a cookie for this, so refresh the session and the
+      // cookie first: an hour-old tab should still be able to ask.
+      const client = supabase();
+      if (client) {
+        const { data } = await client.auth.getSession();
+        mirrorSession(data.session);
+      }
+
       setAnswer(
         await askAboutStep({ question: text, language, guideTitle, stepNumber, stepTitle, stepInstruction }),
       );

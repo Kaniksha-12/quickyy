@@ -51,7 +51,12 @@ export function supabase(): SupabaseClient | null {
         persistSession: true,
         autoRefreshToken: true,
         detectSessionInUrl: true,
-        flowType: "pkce",
+        // The implicit flow, on purpose. A PKCE link only works in the browser
+        // that asked for it, because it needs a secret kept there, and a mail
+        // is usually opened somewhere else: the Gmail app's own browser, or the
+        // phone rather than the laptop. Implicit puts the session in the link
+        // itself, so tapping it signs in wherever it is tapped.
+        flowType: "implicit",
       },
     });
 

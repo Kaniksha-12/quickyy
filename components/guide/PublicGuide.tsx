@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import Link from "next/link";
+import { useEffect, useState } from "react";import Link from "next/link";
 import GuideSession from "@/components/guide/GuideSession";
 import { availableLanguages, getDefaultLanguage, textFor, type Guide } from "@/lib/guides";
 import { fetchPublishedGuide } from "@/lib/share";
@@ -43,6 +42,19 @@ export default function PublicGuide({ id }: { id: string }) {
       alive = false;
     };
   }, [id]);
+
+  // A screenshot fetched from the bucket is a blob URL for this render only.
+  useEffect(() => {
+    if (state.kind !== "ready") return;
+
+    const urls = state.guide.steps
+      .map((step) => step.image)
+      .filter((image) => image.startsWith("blob:"));
+
+    return () => {
+      for (const url of urls) URL.revokeObjectURL(url);
+    };
+  }, [state]);
 
   if (state.kind === "loading") {
     return (
@@ -105,3 +117,4 @@ export default function PublicGuide({ id }: { id: string }) {
     </div>
   );
 }
+

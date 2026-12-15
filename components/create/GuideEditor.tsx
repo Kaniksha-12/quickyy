@@ -21,7 +21,7 @@ const REQUIRED = ["hi", "en"];
 /** The three details every guide offers, plus room for four of her own. */
 const FIXED_DETAILS = [
   { key: "name", label: "Name", placeholder: "Full name" },
-  { key: "dob", label: "Date of birth", placeholder: "11 Apr 2008" },
+  { key: "dob", label: "Date of birth", placeholder: "2 May 1962" },
   { key: "address", label: "Address", placeholder: "Home address" },
   { key: "helperName", label: "Helper name", placeholder: "Who gets the help message" },
   { key: "helperNumber", label: "Helper number", placeholder: "10 digit mobile number" },

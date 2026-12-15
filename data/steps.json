@@ -1012,143 +1012,171 @@
       ],
       "steps": [
         {
-          "id": "1-search-to",
-          "image": "/guides/train/1-search.png",
+          "id": "open",
+          "image": "/guides/train/1-open.png",
           "target": {
-            "x": 50,
-            "y": 24.06,
-            "radius": 11
+            "x": 15.7,
+            "y": 43.1,
+            "radius": 14
           },
           "title": {
-            "hi": "From aur To dekho",
-            "en": "Check From and To",
-            "mr": "From आणि To बघा",
-            "pa": "From ਅਤੇ To ਦੇਖੋ",
-            "gu": "From અને To જોઈ લો",
-            "bn": "From আর To দেখুন"
+            "hi": "IRCTC kholo",
+            "en": "Open IRCTC",
+            "mr": "IRCTC उघडा",
+            "pa": "IRCTC ਖੋਲ੍ਹੋ",
+            "gu": "IRCTC ખોલો",
+            "bn": "IRCTC খুলুন"
           },
           "instruction": {
-            "hi": "From Pune Jn hai aur To Mumbai CSMT. Dono sahi hain to neeche Search trains dabao.",
-            "en": "From is Pune Jn and To is Mumbai CSMT. If both are right, tap Search trains below.",
-            "mr": "From पुणे जंक्शन आहे आणि To मुंबई CSMT. दोन्ही बरोबर असतील तर खाली Search trains दाबा.",
-            "pa": "From ਪੁਣੇ ਜੰਕਸ਼ਨ ਹੈ ਅਤੇ To ਮੁੰਬਈ CSMT। ਦੋਵੇਂ ਠੀਕ ਹੋਣ ਤਾਂ ਹੇਠਾਂ Search trains ਦਬਾਓ।",
-            "gu": "From પુણે જંક્શન છે અને To મુંબઈ CSMT. બંને બરાબર હોય તો નીચે Search trains દબાવો.",
-            "bn": "From পুণে জংশন আর To মুম্বাই CSMT। দুটোই ঠিক থাকলে নিচে Search trains চাপুন।"
+            "hi": "Phone ki screen par IRCTC Rail Connect wala app dabao.",
+            "en": "Tap the IRCTC Rail Connect app on your phone.",
+            "mr": "फोनच्या स्क्रीनवर IRCTC Rail Connect चं अ‍ॅप दाबा.",
+            "pa": "ਫੋਨ ਦੀ ਸਕਰੀਨ 'ਤੇ IRCTC Rail Connect ਵਾਲੀ ਐਪ ਦਬਾਓ।",
+            "gu": "ફોનની સ્ક્રીન પર IRCTC Rail Connect વાળી એપ દબાવો.",
+            "bn": "ফোনের স্ক্রিনে IRCTC Rail Connect-র অ্যাপটা চাপুন।"
           },
           "spoken": {
-            "hi": "फ़्रॉम पुणे जंक्शन है और टू मुंबई सीएसएमटी। दोनों सही हैं तो नीचे सर्च ट्रेन्स दबाओ।"
+            "hi": "फोन की स्क्रीन पर आई आर सी टी सी वाला ऐप दबाओ।"
           }
         },
         {
-          "id": "2-trains-row0",
-          "image": "/guides/train/2-trains.png",
+          "id": "journey",
+          "image": "/guides/train/2-journey.png",
           "target": {
             "x": 50,
-            "y": 17.49,
-            "radius": 11.7
+            "y": 91.2,
+            "radius": 14
           },
           "title": {
-            "hi": "12127 chuno",
-            "en": "Pick 12127",
-            "mr": "12127 निवडा",
-            "pa": "12127 ਚੁਣੋ",
-            "gu": "12127 પસંદ કરો",
-            "bn": "12127 বেছে নিন"
+            "hi": "Station aur date",
+            "en": "Stations and date",
+            "mr": "स्टेशन आणि तारीख",
+            "pa": "ਸਟੇਸ਼ਨ ਅਤੇ ਤਾਰੀਖ਼",
+            "gu": "સ્ટેશન અને તારીખ",
+            "bn": "স্টেশন আর তারিখ"
           },
           "instruction": {
-            "hi": "Sabse upar 12127 Intercity Express hai, subah 6:15 chhukar 9:40 pahunchegi. Yahi dabao.",
-            "en": "The top train is 12127 Intercity Express, leaving 6:15 and arriving 9:40. Tap that one.",
-            "mr": "सगळ्यात वर 12127 Intercity Express आहे, सहा वाजून पंधरा मिनिटांनी निघते आणि नऊ वाजून चाळीस मिनिटांनी पोहोचते. तीच दाबा.",
-            "pa": "ਸਭ ਤੋਂ ਉੱਪਰ 12127 Intercity Express ਹੈ, ਸਵੇਰੇ ਛੇ ਵੱਜ ਕੇ ਪੰਦਰਾਂ ਮਿੰਟ 'ਤੇ ਚੱਲਦੀ ਹੈ ਅਤੇ ਨੌਂ ਵੱਜ ਕੇ ਚਾਲੀ ਮਿੰਟ 'ਤੇ ਪਹੁੰਚਦੀ ਹੈ। ਉਹੀ ਦਬਾਓ।",
-            "gu": "સૌથી ઉપર 12127 Intercity Express છે, સવારે છ વાગીને પંદર મિનિટે નીકળે છે અને નવ વાગીને ચાલીસ મિનિટે પહોંચે છે. એ જ દબાવો.",
-            "bn": "সবচেয়ে উপরে 12127 Intercity Express, সকাল ছটা পনেরোয় ছাড়বে আর নয়টা চল্লিশে পৌঁছবে। ওটাই চাপুন।"
+            "hi": "From Pune Jn, To Mumbai CSMT, kal ki date. Sahi hai to neeche \"Find trains\" dabao.",
+            "en": "From Pune Jn, to Mumbai CSMT, tomorrow. If that is right, tap Find trains.",
+            "mr": "From Pune Jn, To Mumbai CSMT, उद्याची तारीख. बरोबर असेल तर खाली \"Find trains\" दाबा.",
+            "pa": "From Pune Jn, To Mumbai CSMT, ਕੱਲ੍ਹ ਦੀ ਤਾਰੀਖ਼। ਠੀਕ ਹੈ ਤਾਂ ਹੇਠਾਂ \"Find trains\" ਦਬਾਓ।",
+            "gu": "From Pune Jn, To Mumbai CSMT, કાલની તારીખ. બરાબર હોય તો નીચે \"Find trains\" દબાવો.",
+            "bn": "From Pune Jn, To Mumbai CSMT, কালকের তারিখ। ঠিক থাকলে নিচে \"Find trains\" চাপুন।"
           },
           "spoken": {
-            "hi": "सबसे ऊपर एक दो एक दो सात इंटरसिटी एक्सप्रेस है, सुबह छह बजकर पंद्रह मिनट पर छूटकर नौ बजकर चालीस पर पहुँचेगी। यही दबाओ।"
+            "hi": "फ्रॉम पुणे जंक्शन, टू मुंबई सी एस एम टी, कल की तारीख। सही है तो नीचे फाइंड ट्रेन्स दबाओ।"
           }
         },
         {
-          "id": "3-passenger-fare",
-          "image": "/guides/train/3-passenger.png",
+          "id": "trains",
+          "image": "/guides/train/3-trains.png",
           "target": {
             "x": 50,
-            "y": 32.28,
-            "radius": 11
+            "y": 23.9,
+            "radius": 14
           },
           "title": {
-            "hi": "Naam aur kiraya check karo",
-            "en": "Check the name and the fare",
-            "mr": "नाव आणि भाडं तपासा",
-            "pa": "ਨਾਮ ਅਤੇ ਕਿਰਾਇਆ ਦੇਖੋ",
-            "gu": "નામ અને ભાડું તપાસો",
-            "bn": "নাম আর ভাড়া দেখুন"
+            "hi": "Train chuno",
+            "en": "Pick the train",
+            "mr": "ट्रेन निवडा",
+            "pa": "ਟ੍ਰੇਨ ਚੁਣੋ",
+            "gu": "ટ્રેન પસંદ કરો",
+            "bn": "ট্রেন বাছুন"
           },
           "instruction": {
-            "hi": "Naam Kaniksha Anand hai aur sleeper ka kiraya ₹185. Theek ho to neeche Continue dabao.",
-            "en": "The name is Kaniksha Anand and the sleeper fare is ₹185. If that is right, tap Continue.",
-            "mr": "नाव Kaniksha Anand आहे आणि स्लीपरचं भाडं एकशे पंच्याऐंशी रुपये. बरोबर असेल तर Continue दाबा.",
-            "pa": "ਨਾਮ Kaniksha Anand ਹੈ ਅਤੇ ਸਲੀਪਰ ਦਾ ਕਿਰਾਇਆ ਇੱਕ ਸੌ ਪਚਾਸੀ ਰੁਪਏ। ਠੀਕ ਹੋਵੇ ਤਾਂ Continue ਦਬਾਓ।",
-            "gu": "નામ Kaniksha Anand છે અને સ્લીપરનું ભાડું એકસો પંચ્યાસી રૂપિયા. બરાબર હોય તો Continue દબાવો.",
-            "bn": "নাম Kaniksha Anand আর স্লিপারের ভাড়া একশো পঁচাশি টাকা। ঠিক থাকলে Continue চাপুন।"
+            "hi": "Sabse upar 12127 Intercity Express hai, 6:15 chhukar 9:40 pahunchti hai. Usi par dabao.",
+            "en": "The top train is 12127 Intercity Express, leaving 6:15 and reaching 9:40. Tap it.",
+            "mr": "सगळ्यात वर 12127 Intercity Express आहे, 6:15 ला निघून 9:40 ला पोहोचते. त्यावर दाबा.",
+            "pa": "ਸਭ ਤੋਂ ਉੱਤੇ 12127 Intercity Express ਹੈ, 6:15 'ਤੇ ਚੱਲ ਕੇ 9:40 'ਤੇ ਪਹੁੰਚਦੀ ਹੈ। ਉਸ 'ਤੇ ਦਬਾਓ।",
+            "gu": "સૌથી ઉપર 12127 Intercity Express છે, 6:15 થી ઉપડી 9:40 પહોંચે છે. તેના પર દબાવો.",
+            "bn": "সবার উপরে 12127 Intercity Express, 6:15 ছেড়ে 9:40 পৌঁছয়। ওটায় চাপুন।"
           },
           "spoken": {
-            "hi": "नाम कनिक्षा आनंद है और स्लीपर का किराया एक सौ पचासी रुपये है। ठीक हो तो नीचे कंटिन्यू दबाओ।"
+            "hi": "सबसे ऊपर बारह हज़ार एक सौ सत्ताईस इंटरसिटी एक्सप्रेस है, छह पंद्रह पर चलकर नौ चालीस पर पहुँचती है। उसी पर दबाओ।"
           }
         },
         {
-          "id": "4-pin-keypad",
-          "image": "/guides/train/4-pin.png",
+          "id": "passenger",
+          "image": "/guides/train/4-passenger.png",
           "target": {
             "x": 50,
-            "y": 40.63,
+            "y": 33,
             "radius": 20
           },
           "title": {
-            "hi": "UPI PIN daalo",
-            "en": "Enter the UPI PIN",
-            "mr": "UPI PIN टाका",
-            "pa": "UPI PIN ਪਾਓ",
-            "gu": "UPI PIN નાખો",
-            "bn": "UPI PIN দিন"
+            "hi": "Naam aur kiraya",
+            "en": "Name and fare",
+            "mr": "नाव आणि भाडं",
+            "pa": "ਨਾਮ ਅਤੇ ਕਿਰਾਇਆ",
+            "gu": "નામ અને ભાડું",
+            "bn": "নাম আর ভাড়া"
           },
           "instruction": {
-            "hi": "PIN daalte hi ₹185 kat jayenge. PIN kisi ko mat batana, kisi agent ko bhi nahi.",
-            "en": "The ₹185 leaves the moment you enter the PIN. Never share the PIN, not with any agent either.",
-            "mr": "PIN टाकताच एकशे पंच्याऐंशी रुपये लगेच जातील. PIN कोणालाही सांगू नका, एजंटला तर नाहीच.",
-            "pa": "PIN ਪਾਉਂਦੇ ਹੀ ਇੱਕ ਸੌ ਪਚਾਸੀ ਰੁਪਏ ਤੁਰੰਤ ਕੱਟ ਜਾਣਗੇ। PIN ਕਿਸੇ ਨੂੰ ਨਾ ਦੱਸੋ, ਏਜੰਟ ਨੂੰ ਤਾਂ ਕਦੇ ਨਹੀਂ।",
-            "gu": "PIN નાખતાં જ એકસો પંચ્યાસી રૂપિયા તરત જકાત થશે. PIN કોઈને ન કહો, એજન્ટને તો ક્યારેય નહીં.",
-            "bn": "PIN দেওয়ামাত্র একশো পঁচাশি টাকা কেটে যাবে। PIN কাউকে বলবেন না, এজেন্টকে তো কখনও না।"
+            "hi": "Naam aur kiraya ₹185 dekh lo. Theek hai to neeche \"Pay\" dabao.",
+            "en": "Check the name and the fare of ₹185. If it is right, tap Pay.",
+            "mr": "नाव आणि ₹185 भाडं बघा. बरोबर असेल तर खाली \"Pay\" दाबा.",
+            "pa": "ਨਾਮ ਅਤੇ ₹185 ਕਿਰਾਇਆ ਦੇਖ ਲਓ। ਠੀਕ ਹੈ ਤਾਂ ਹੇਠਾਂ \"Pay\" ਦਬਾਓ।",
+            "gu": "નામ અને ₹185 ભાડું જોઈ લો. બરાબર હોય તો નીચે \"Pay\" દબાવો.",
+            "bn": "নাম আর ₹185 ভাড়া দেখে নিন। ঠিক থাকলে নিচে \"Pay\" চাপুন।"
           },
           "spoken": {
-            "hi": "पिन डालते ही एक सौ पचासी रुपये कट जाएँगे। पिन किसी को मत बताना, किसी एजेंट को भी नहीं।"
+            "hi": "नाम और एक सौ पचासी रुपये का किराया देख लो। ठीक है तो नीचे पे दबाओ।"
           }
         },
         {
-          "id": "5-done-pnr",
-          "image": "/guides/train/5-done.png",
+          "id": "pin",
+          "image": "/guides/train/5-pin.png",
           "target": {
             "x": 50,
-            "y": 35.92,
-            "radius": 11
+            "y": 30.8,
+            "radius": 12
           },
           "title": {
-            "hi": "PNR aur seat dekho",
-            "en": "Check the PNR and seat",
-            "mr": "PNR आणि सीट तपासा",
-            "pa": "PNR ਅਤੇ ਸੀਟ ਦੇਖੋ",
-            "gu": "PNR અને સીટ તપાસો",
-            "bn": "PNR আর সিট দেখুন"
+            "hi": "PIN daalo",
+            "en": "Enter your PIN",
+            "mr": "PIN टाका",
+            "pa": "PIN ਪਾਓ",
+            "gu": "PIN નાખો",
+            "bn": "PIN দিন"
           },
           "instruction": {
-            "hi": "PNR 4521 8890 hai. Seat S4 coach mein 32 number, boarding Pune Jn se subah 6:15. Ye teen cheezein ek baar dekh lo.",
-            "en": "The PNR is 4521 8890. Seat 32 in coach S4, boarding at Pune Jn at 6:15. Look at all three once.",
-            "mr": "PNR 4521 8890 आहे. S4 डब्यात सीट बत्तीस, पुणे जंक्शनवरून सहा वाजून पंधरा मिनिटांनी चढायचं. तिन्ही एकदा बघून घ्या.",
-            "pa": "PNR 4521 8890 ਹੈ। S4 ਡੱਬੇ ਵਿੱਚ ਸੀਟ ਬੱਤੀ, ਪੁਣੇ ਜੰਕਸ਼ਨ ਤੋਂ ਛੇ ਵੱਜ ਕੇ ਪੰਦਰਾਂ ਮਿੰਟ 'ਤੇ ਚੜ੍ਹਨਾ ਹੈ। ਤਿੰਨੇ ਇੱਕ ਵਾਰ ਦੇਖ ਲਓ।",
-            "gu": "PNR 4521 8890 છે. S4 ડબ્બામાં સીટ બત્રીસ, પુણે જંક્શનથી છ વાગીને પંદર મિનિટે ચઢવાનું છે. ત્રણેય એક વાર જોઈ લો.",
-            "bn": "PNR 4521 8890। S4 কামরায় সিট বত্রিশ, পুণে জংশন থেকে ছটা পনেরোয় উঠতে হবে। তিনটাই একবার দেখে নিন।"
+            "hi": "Apna UPI PIN daalo. Kisi agent ko bhi PIN mat batana.",
+            "en": "Enter your UPI PIN. Never tell it to any agent either.",
+            "mr": "तुमचा UPI PIN टाका. कोणत्याही एजंटला PIN सांगू नका.",
+            "pa": "ਆਪਣਾ UPI PIN ਪਾਓ। ਕਿਸੇ ਏਜੰਟ ਨੂੰ ਵੀ PIN ਨਾ ਦੱਸੋ।",
+            "gu": "તમારો UPI PIN નાખો. કોઈ એજન્ટને પણ PIN ન કહો.",
+            "bn": "আপনার UPI PIN দিন। কোনো এজেন্টকেও PIN বলবেন না।"
           },
           "spoken": {
-            "hi": "पीएनआर चार पाँच दो एक, आठ आठ नौ शून्य है। सीट एस चार कोच में बत्तीस नंबर, बोर्डिंग पुणे जंक्शन से सुबह छह बजकर पंद्रह मिनट। ये तीन चीज़ें एक बार देख लो।"
+            "hi": "अपना यूपीआई पिन डालो। किसी एजेंट को भी पिन मत बताना।"
+          }
+        },
+        {
+          "id": "done",
+          "image": "/guides/train/6-done.png",
+          "target": {
+            "x": 50,
+            "y": 41.5,
+            "radius": 14
+          },
+          "title": {
+            "hi": "PNR dekh lo",
+            "en": "Note the PNR",
+            "mr": "PNR बघा",
+            "pa": "PNR ਦੇਖ ਲਓ",
+            "gu": "PNR જોઈ લો",
+            "bn": "PNR দেখে নিন"
+          },
+          "instruction": {
+            "hi": "PNR 4521 8890 hai, seat S4 coach me 32. Boarding Pune Jn se subah 6:15.",
+            "en": "The PNR is 4521 8890, seat 32 in coach S4. Boarding at Pune Jn at 6:15.",
+            "mr": "PNR 4521 8890 आहे, S4 कोचमध्ये सीट 32. बोर्डिंग पुणे जं. वरून सकाळी 6:15.",
+            "pa": "PNR 4521 8890 ਹੈ, S4 ਕੋਚ ਵਿੱਚ ਸੀਟ 32। ਬੋਰਡਿੰਗ ਪੁਣੇ ਜੰ. ਤੋਂ ਸਵੇਰੇ 6:15।",
+            "gu": "PNR 4521 8890 છે, S4 કોચમાં સીટ 32. બોર્ડિંગ પુણે જં. થી સવારે 6:15.",
+            "bn": "PNR 4521 8890, S4 কোচে সিট 32। বোর্ডিং পুণে জং. থেকে সকাল 6:15।"
+          },
+          "spoken": {
+            "hi": "पी एन आर चार पाँच दो एक, आठ आठ नौ शून्य है, एस चार कोच में सीट बत्तीस। बोर्डिंग पुणे जंक्शन से सुबह छह पंद्रह।"
           }
         }
       ],
@@ -1158,11 +1186,15 @@
           "en": "Guide complete"
         },
         "instruction": {
-          "hi": "Ticket book ho gaya. PNR number sambhaal ke rakhna, station par kaam aayega.",
-          "en": "The ticket is booked. Keep the PNR number, you will need it at the station."
+          "hi": "Train ka ticket book ho gaya. Shaabaash.",
+          "en": "The train ticket is booked. Well done.",
+          "mr": "ट्रेनचं तिकीट बुक झालं. छान केलं.",
+          "pa": "ਟ੍ਰੇਨ ਦੀ ਟਿਕਟ ਬੁੱਕ ਹੋ ਗਈ। ਸ਼ਾਬਾਸ਼।",
+          "gu": "ટ્રેનની ટિકિટ બુક થઈ ગઈ. શાબાશ.",
+          "bn": "ট্রেনের টিকিট বুক হয়ে গেছে। বাহবা।"
         },
         "spoken": {
-          "hi": "टिकट बुक हो गया। पीएनआर नंबर संभाल के रखना, स्टेशन पर काम आएगा।"
+          "hi": "ट्रेन का टिकट बुक हो गया। शाबाश।"
         }
       }
     },
@@ -1230,15 +1262,15 @@
             "bn": "নাম দেখে Download চাপুন"
           },
           "instruction": {
-            "hi": "Naam Kaniksha Anand aur date of birth 11 April 2008 hai. Sahi hai to neeche Download dabao.",
-            "en": "The name is Kaniksha Anand and the date of birth is 11 April 2008. If that is right, tap Download.",
-            "mr": "नाव Kaniksha Anand आहे आणि जन्मतारीख अकरा एप्रिल दोन हजार आठ. बरोबर असेल तर Download दाबा.",
-            "pa": "ਨਾਮ Kaniksha Anand ਹੈ ਅਤੇ ਜਨਮ ਤਾਰੀਖ਼ ਗਿਆਰਾਂ ਅਪ੍ਰੈਲ ਦੋ ਹਜ਼ਾਰ ਅੱਠ ਹੈ। ਠੀਕ ਹੋਵੇ ਤਾਂ Download ਦਬਾਓ।",
-            "gu": "નામ Kaniksha Anand છે અને જન્મતારીખ અગિયાર એપ્રિલ બે હજાર આઠ. બરાબર હોય તો Download દબાવો.",
-            "bn": "নাম Kaniksha Anand আর জন্মতারিখ এগারো এপ্রিল দুই হাজার আট। ঠিক থাকলে Download চাপুন।"
+            "hi": "Naam Ramesh Kumar aur date of birth 2 May 1962 hai. Sahi hai to neeche Download dabao.",
+            "en": "The name is Ramesh Kumar and the date of birth is 2 May 1962. If that is right, tap Download.",
+            "mr": "नाव Ramesh Kumar आहे आणि जन्मतारीख 2 May 1962. बरोबर असेल तर Download दाबा.",
+            "pa": "ਨਾਮ Ramesh Kumar ਹੈ ਅਤੇ ਜਨਮ ਤਾਰੀਖ਼ 2 May 1962 ਹੈ। ਠੀਕ ਹੋਵੇ ਤਾਂ Download ਦਬਾਓ।",
+            "gu": "નામ Ramesh Kumar છે અને જન્મતારીખ 2 May 1962. બરાબર હોય તો Download દબાવો.",
+            "bn": "নাম Ramesh Kumar আর জন্মতারিখ 2 May 1962। ঠিক থাকলে Download চাপুন।"
           },
           "spoken": {
-            "hi": "नाम कनिक्षा आनंद और जन्म तिथि ग्यारह अप्रैल दो हज़ार आठ है। सही है तो नीचे डाउनलोड दबाओ।"
+            "hi": "नाम रमेश कुमार और जन्मतारीख दो मई उन्नीस सौ बासठ है। सही है तो नीचे डाउनलोड दबाओ।"
           }
         },
         {
@@ -1286,15 +1318,15 @@
             "bn": "ফাইল কোথায় গেল দেখুন"
           },
           "instruction": {
-            "hi": "Aadhaar aadhaar-kaniksha.pdf naam se Downloads folder mein save hua hai. Yahi file kisi ko bhejni ho to bhejo, warna phone mein hi rakhna.",
-            "en": "The Aadhaar is saved as aadhaar-kaniksha.pdf in the Downloads folder. Send that file only when you really need to, otherwise keep it on the phone.",
-            "mr": "आधार Downloads फोल्डरमध्ये aadhaar-kaniksha.pdf म्हणून साठवला आहे. खरंच गरज असेल तेव्हाच ती फाइल पाठवा, नाहीतर फोनमध्येच ठेवा.",
-            "pa": "ਆਧਾਰ Downloads ਫੋਲਡਰ ਵਿੱਚ aadhaar-kaniksha.pdf ਵਜੋਂ ਸੰਭਾਲਿਆ ਹੈ। ਸੱਚੀ ਲੋੜ ਹੋਵੇ ਤਾਂ ਹੀ ਉਹ ਫਾਈਲ ਭੇਜੋ, ਨਹੀਂ ਤਾਂ ਫੋਨ ਵਿੱਚ ਹੀ ਰੱਖੋ।",
-            "gu": "આધાર Downloads ફોલ્ડરમાં aadhaar-kaniksha.pdf તરીકે સાચવેલો છે. ખરેખર જરૂર પડે ત્યારે જ એ ફાઇલ મોકલો, નહીં તો ફોનમાં જ રાખો.",
-            "bn": "আধার Downloads ফোল্ডারে aadhaar-kaniksha.pdf নামে সেভ হয়েছে। সত্যিই দরকার হলে তবেই ফাইলটা পাঠাবেন, নইলে ফোনেই রেখে দিন।"
+            "hi": "Aadhaar aadhaar-ramesh.pdf naam se Downloads folder mein save hua hai. Yahi file kisi ko bhejni ho to bhejo, warna phone mein hi rakhna.",
+            "en": "The Aadhaar is saved as aadhaar-ramesh.pdf in the Downloads folder. Send that file only when you really need to, otherwise keep it on the phone.",
+            "mr": "आधार Downloads फोल्डरमध्ये aadhaar-ramesh.pdf म्हणून साठवला आहे. खरंच गरज असेल तेव्हाच ती फाइल पाठवा, नाहीतर फोनमध्येच ठेवा.",
+            "pa": "ਆਧਾਰ Downloads ਫੋਲਡਰ ਵਿੱਚ aadhaar-ramesh.pdf ਵਜੋਂ ਸੰਭਾਲਿਆ ਹੈ। ਸੱਚੀ ਲੋੜ ਹੋਵੇ ਤਾਂ ਹੀ ਉਹ ਫਾਈਲ ਭੇਜੋ, ਨਹੀਂ ਤਾਂ ਫੋਨ ਵਿੱਚ ਹੀ ਰੱਖੋ।",
+            "gu": "આધાર Downloads ફોલ્ડરમાં aadhaar-ramesh.pdf તરીકે સાચવેલો છે. ખરેખર જરૂર પડે ત્યારે જ એ ફાઇલ મોકલો, નહીં તો ફોનમાં જ રાખો.",
+            "bn": "আধার Downloads ফোল্ডারে aadhaar-ramesh.pdf নামে সেভ হয়েছে। সত্যিই দরকার হলে তবেই ফাইলটা পাঠাবেন, নইলে ফোনেই রেখে দিন."
           },
           "spoken": {
-            "hi": "आधार आधार-कनिक्षा डॉट पीडीएफ़ नाम से डाउनलोड्स फ़ोल्डर में सेव हुआ है। यही फ़ाइल किसी को भेजनी हो तो भेजो, वरना फ़ोन में ही रखना।"
+            "hi": "आधार आधार-रमेश डॉट पी डी एफ नाम से डाउनलोड्स फोल्डर में सेव हुआ है। यही फाइल किसी को भेजनी हो तो भेजो, वरना फोन में ही रखना।"
           }
         }
       ],
@@ -1578,15 +1610,15 @@
             "bn": "তথ্য দেখে নিন"
           },
           "instruction": {
-            "hi": "Naam Kaniksha Anand aur phone number aapka hai. Fee ₹300 hai. Theek ho to neeche Confirm and pay dabao.",
-            "en": "The name is Kaniksha Anand and the phone number is yours. The fee is ₹300. If that is right, tap Confirm and pay.",
-            "mr": "नाव Kaniksha Anand आहे आणि फोन नंबर तुमचाच आहे. फी तीनशे रुपये. बरोबर असेल तर Confirm and pay दाबा.",
-            "pa": "ਨਾਮ Kaniksha Anand ਹੈ ਅਤੇ ਫੋਨ ਨੰਬਰ ਤੁਹਾਡਾ ਹੀ ਹੈ। ਫੀਸ ਤਿੰਨ ਸੌ ਰੁਪਏ। ਠੀਕ ਹੋਵੇ ਤਾਂ Confirm and pay ਦਬਾਓ।",
-            "gu": "નામ Kaniksha Anand છે અને ફોન નંબર તમારો જ છે. ફી ત્રણસો રૂપિયા. બરાબર હોય તો Confirm and pay દબાવો.",
-            "bn": "নাম Kaniksha Anand আর ফোন নম্বর আপনারই। ফি তিনশো টাকা। ঠিক থাকলে Confirm and pay চাপুন।"
+            "hi": "Naam Ramesh Kumar aur phone number aapka hai. Fee ₹300 hai. Theek ho to neeche Confirm and pay dabao.",
+            "en": "The name is Ramesh Kumar and the phone number is yours. The fee is ₹300. If that is right, tap Confirm and pay.",
+            "mr": "नाव Ramesh Kumar आहे आणि फोन नंबर तुमचाच आहे. फी तीनशे रुपये. बरोबर असेल तर Confirm and pay दाबा.",
+            "pa": "ਨਾਮ Ramesh Kumar ਹੈ ਅਤੇ ਫੋਨ ਨੰਬਰ ਤੁਹਾਡਾ ਹੀ ਹੈ। ਫੀਸ ਤਿੰਨ ਸੌ ਰੁਪਏ। ਠੀਕ ਹੋਵੇ ਤਾਂ Confirm and pay ਦਬਾਓ।",
+            "gu": "નામ Ramesh Kumar છે અને ફોન નંબર તમારો જ છે. ફી ત્રણસો રૂપિયા. બરાબર હોય તો Confirm and pay દબાવો.",
+            "bn": "নাম Ramesh Kumar আর ফোন নম্বর আপনারই। ফি তিনশো টাকা। ঠিক থাকলে Confirm and pay চাপুন।"
           },
           "spoken": {
-            "hi": "नाम कनिक्षा आनंद और फ़ोन नंबर आपका है। फ़ीस तीन सौ रुपये है। ठीक हो तो नीचे कन्फ़र्म एंड पे दबाओ।"
+            "hi": "नाम रमेश कुमार और फोन नंबर आपका है। फीस तीन सौ रुपये। ठीक हो तो नीचे कन्फर्म एंड पे दबाओ।"
           }
         },
         {
@@ -1682,12 +1714,12 @@
         {
           "key": "name",
           "label": "Name",
-          "value": "Kaniksha Anand"
+          "value": "Ramesh Kumar"
         },
         {
           "key": "address",
           "label": "Address",
-          "value": "Flat 12, Shanti Residency, Kothrud, Pune 411038"
+          "value": "Flat 4, Sai Apartments, Kothrud, Pune 411038"
         }
       ],
       "steps": [

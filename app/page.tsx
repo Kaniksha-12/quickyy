@@ -111,7 +111,12 @@ export default function Home() {
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {FEATURE_CARDS.map((feature, index) => (
             <Reveal key={feature.title} delay={(index % 3) * 80}>
-              <FeatureCard title={t(feature.title)} body={t(feature.body)} />
+              <FeatureCard
+                title={t(feature.title)}
+                body={t(feature.body)}
+                image={feature.image}
+                ring={feature.ring}
+              />
             </Reveal>
           ))}
         </div>
@@ -138,6 +143,7 @@ export default function Home() {
                 stepsLabel={t("guides.steps", { n: guide.steps })}
                 scriptLang={language === "hi" ? "hi-Latn" : "en"}
                 image={guide.image}
+                sampleLabel={t("guides.sampleChip")}
               />
             </Reveal>
           ))}

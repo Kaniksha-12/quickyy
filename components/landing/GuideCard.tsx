@@ -12,12 +12,14 @@ export default function GuideCard({
   stepsLabel,
   scriptLang,
   image,
+  sampleLabel,
 }: {
   id: string;
   title: string;
   stepsLabel: string;
   scriptLang: string;
   image: string;
+  sampleLabel: string;
 }) {
   return (
     <Link
@@ -34,6 +36,9 @@ export default function GuideCard({
             className="object-cover object-top"
           />
         ) : null}
+        <span className="absolute right-2 top-2 rounded-full border border-ink/15 bg-paper/90 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-ink/60">
+          {sampleLabel}
+        </span>
       </span>
       <span lang={scriptLang} className="px-1 text-base font-bold leading-snug text-ink">
         {title}

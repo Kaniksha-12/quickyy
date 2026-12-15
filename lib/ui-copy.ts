@@ -47,14 +47,11 @@ const EN: Dictionary = {
 
   "what.title": "What Quickyy does",
   "what.1.title": "A ring on the right button",
-  "what.1.body":
-    "The ring sits on the exact spot to tap on the screenshot, whatever size the phone is.",
+  "what.1.body": "The ring sits on the exact spot to tap, whatever the phone.",
   "what.2.title": "Read out in her language",
-  "what.2.body":
-    "The line stays on screen in plain Roman script and is read aloud by a voice in that language. Marathi, Punjabi, Gujarati and Bengali too.",
+  "what.2.body": "The line stays on screen and a voice reads it out in the language she picked.",
   "what.3.title": "It shows what to type",
-  "what.3.body":
-    "A name, an address, a consumer number: shown in big letters with a Copy button. No typing it out and getting it wrong.",
+  "what.3.body": "A long number or address gets a Copy button, so nobody types it by hand.",
   "what.4.title": "Without touching the screen",
   "what.4.body":
     "Say \"next\", \"back\" or \"say that again\" to move the guide. The mic stays off until you turn it on.",
@@ -67,6 +64,7 @@ const EN: Dictionary = {
   "what.testingLabel": "Still being tested:",
   "what.testing": "sending a guide straight from one phone to another.",
 
+  "guides.sampleChip": "sample",
   "guides.title": "Guides you can open now",
   "guides.body":
     "Nine guides are ready, each with its screenshots. Open any of them.",
@@ -188,14 +186,11 @@ const HI: Dictionary = {
 
   "what.title": "Quickyy kya karta hai",
   "what.1.title": "Sahi button par ring",
-  "what.1.body":
-    "Screenshot par theek wahi jagah ring ghoomti hai jahan dabana hai, phone kisi bhi size ka ho.",
+  "what.1.body": "Screenshot par theek wahi jagah ring ghoomti hai jahan dabana hai.",
   "what.2.title": "Awaaz mein Hinglish",
-  "what.2.body":
-    "Line screen par Roman Hinglish mein rehti hai, aur sunane ke liye Hindi awaaz. Marathi, Punjabi, Gujarati aur Bengali bhi.",
+  "what.2.body": "Line screen par Roman Hinglish mein rehti hai, aur sunane ke liye usi bhasha ki awaaz.",
   "what.3.title": "Type karna bhi sikhata hai",
-  "what.3.body":
-    "Naam, pata, consumer number: bade aksharon mein dikhta hai aur Copy button milta hai. Type karke galti karne ki zaroorat nahi.",
+  "what.3.body": "Lamba number ya pata bade aksharon mein dikhta hai, Copy button ke saath.",
   "what.4.title": "Bina haath lagaye",
   "what.4.body":
     "\"Aage\", \"peeche\", \"phir se bolo\" bolke guide chalta hai. Mic tab tak band rehta hai jab tak aap on na karo.",

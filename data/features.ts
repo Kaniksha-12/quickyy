@@ -39,6 +39,15 @@ export const FEATURE_CARDS: FeatureCardCopy[] = [
   },
 ];
 
+/**
+ * The three promises about safety: the mic stays off, the PIN step stands
+ * alone, and the app never taps anything itself.
+ */
+export const TRUST_CARDS: CardCopy[] = [4, 5, 6].map((n) => ({
+  title: `what.${n}.title`,
+  body: `what.${n}.body`,
+}));
+
 export type StatCardCopy = { figure: string; body: string; source: string };
 
 export const STAT_CARDS: StatCardCopy[] = [

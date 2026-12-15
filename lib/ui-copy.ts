@@ -21,6 +21,7 @@ const EN: Dictionary = {
 
   "nav.how": "How it works",
   "nav.what": "What it does",
+  "nav.safety": "Safety",
   "nav.guides": "Guides",
   "nav.open": "Open a guide",
 
@@ -45,6 +46,8 @@ const EN: Dictionary = {
   "how.3.body":
     "Tap \"I am stuck\". WhatsApp opens with a message ready for the person who made the guide; you press Send.",
 
+  "trust.title": "What it will not do",
+  "trust.body": "Three promises, because this app is for someone else's mother or father.",
   "what.title": "What Quickyy does",
   "what.1.title": "A ring on the right button",
   "what.1.body": "The ring sits on the exact spot to tap, whatever the phone.",
@@ -200,6 +203,8 @@ const HI: Dictionary = {
   "landing.demo.open": "Poora guide kholo",
   "landing.demo.note": "Koi sign up nahi. Kahin kuch bheja nahi jaata.",
 
+  "trust.title": "Yeh kya nahi karega",
+  "trust.body": "Teen vaade, kyunki yeh app kisi ki maa ya papa ke liye hai.",
   "what.title": "Quickyy kya karta hai",
   "what.1.title": "Sahi button par ring",
   "what.1.body": "Screenshot par theek wahi jagah ring ghoomti hai jahan dabana hai.",

@@ -4,12 +4,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import Reveal from "@/components/landing/Reveal";
-import FeatureCard from "@/components/landing/FeatureCard";
 import LiveDemo from "@/components/landing/LiveDemo";
 import GuideCard from "@/components/landing/GuideCard";
 import StatCard from "@/components/landing/StatCard";
 import LanguageSwitch from "@/components/LanguageSwitch";
-import { FEATURE_CARDS, HOW_CARDS, STAT_CARDS } from "@/data/features";
+import FeatureCard from "@/components/landing/FeatureCard";
+import { FEATURE_CARDS, HOW_CARDS, STAT_CARDS, TRUST_CARDS } from "@/data/features";
 import { GUIDE_CARDS } from "@/data/guides";
 import { textFor } from "@/lib/guides";
 import { uiText } from "@/lib/ui-copy";
@@ -38,7 +38,7 @@ export default function Home() {
               {t("nav.how")}
             </a>
             <a className="link-underline text-ink/80" href="#kya">
-              {t("nav.what")}
+              {t("nav.safety")}
             </a>
             <a className="link-underline text-ink/80" href="#guides">
               {t("nav.guides")}
@@ -97,6 +97,28 @@ export default function Home() {
         </Reveal>
       </section>
 
+      {/* Guides */}
+      <section id="guides" className="mx-auto max-w-6xl scroll-mt-24 border-t-2 border-dashed border-ink/25 px-5 py-16 sm:px-8">
+        <Reveal>
+          <h2 className="font-display text-3xl tracking-tight text-ink sm:text-4xl">{t("guides.title")}</h2>
+          <p className="mt-3 max-w-2xl text-lg leading-relaxed text-ink/75">{t("guides.body")}</p>
+        </Reveal>
+        <div className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-3">
+          {GUIDE_CARDS.map((guide, index) => (
+            <Reveal key={guide.id} delay={(index % 3) * 60}>
+              <GuideCard
+                id={guide.id}
+                title={textFor(guide.title, language)}
+                stepsLabel={t("guides.steps", { n: guide.steps })}
+                scriptLang={language === "hi" ? "hi-Latn" : "en"}
+                image={guide.image}
+                sampleLabel={t("guides.sampleChip")}
+              />
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
       {/* How it works */}
       <section id="kaise" className="mx-auto max-w-6xl scroll-mt-24 border-t-2 border-dashed border-ink/25 px-5 py-16 sm:px-8">
         <Reveal>
@@ -117,8 +139,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* What it does */}
-      <section id="kya" className="mx-auto max-w-6xl scroll-mt-24 border-t-2 border-dashed border-ink/25 px-5 py-16 sm:px-8">
+      {/* What it shows */}
+      <section className="mx-auto max-w-6xl border-t-2 border-dashed border-ink/25 px-5 py-16 sm:px-8">
         <Reveal>
           <h2 className="font-display text-3xl tracking-tight text-ink sm:text-4xl">{t("what.title")}</h2>
         </Reveal>
@@ -142,23 +164,22 @@ export default function Home() {
         </Reveal>
       </section>
 
-      {/* Guides */}
-      <section id="guides" className="mx-auto max-w-6xl scroll-mt-24 border-t-2 border-dashed border-ink/25 px-5 py-16 sm:px-8">
+      {/* Trust */}
+      <section id="kya" className="mx-auto max-w-6xl scroll-mt-24 border-t-2 border-dashed border-ink/25 px-5 py-16 sm:px-8">
         <Reveal>
-          <h2 className="font-display text-3xl tracking-tight text-ink sm:text-4xl">{t("guides.title")}</h2>
-          <p className="mt-3 max-w-2xl text-lg leading-relaxed text-ink/75">{t("guides.body")}</p>
+          <h2 className="font-display text-3xl tracking-tight text-ink sm:text-4xl">{t("trust.title")}</h2>
+          <p className="mt-3 max-w-2xl text-lg leading-relaxed text-ink/75">{t("trust.body")}</p>
         </Reveal>
-        <div className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-3">
-          {GUIDE_CARDS.map((guide, index) => (
-            <Reveal key={guide.id} delay={(index % 3) * 60}>
-              <GuideCard
-                id={guide.id}
-                title={textFor(guide.title, language)}
-                stepsLabel={t("guides.steps", { n: guide.steps })}
-                scriptLang={language === "hi" ? "hi-Latn" : "en"}
-                image={guide.image}
-                sampleLabel={t("guides.sampleChip")}
-              />
+        <div className="mt-8 grid gap-4 sm:grid-cols-3">
+          {TRUST_CARDS.map((item, index) => (
+            <Reveal key={item.title} delay={index * 80}>
+              <article className="hard-card-sm h-full p-5">
+                <h3 className="flex items-start gap-2.5 text-lg font-bold text-ink">
+                  <span aria-hidden className="mt-1.5 h-4 w-1.5 shrink-0 rounded-full bg-accent" />
+                  {t(item.title)}
+                </h3>
+                <p className="mt-2 text-base leading-relaxed text-ink/75">{t(item.body)}</p>
+              </article>
             </Reveal>
           ))}
         </div>

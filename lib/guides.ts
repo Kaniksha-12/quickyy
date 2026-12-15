@@ -79,6 +79,12 @@ export type Guide = {
   languages: string[];
   steps: GuideStep[];
   finish: { title: LocalisedText; instruction: LocalisedText; spoken?: LocalisedText };
+  /**
+   * The screen that stands for the whole guide, used as its card picture. The
+   * first screen is usually the phone's home screen, which says nothing about
+   * the task, so a guide can point at a later one instead.
+   */
+  thumb?: string;
   /** Where the guide came from: the sample data, or one she made on her own device. */
   source?: "sample" | "local";
   /** Values typed in once and reused by type steps. Stays on the device. */
@@ -137,6 +143,14 @@ export function availableLanguages(guide: Guide): Language[] {
 
 export function getGuides(): Guide[] {
   return file.guides;
+}
+
+/** The picture that stands for a guide: its chosen screen, else its first one. */
+export function thumbFor(guide: Guide): string {
+  const chosen = guide.thumb?.trim();
+  if (chosen) return chosen;
+
+  return guide.steps[0]?.image ?? "";
 }
 
 export function getGuide(id: string): Guide | undefined {

@@ -58,6 +58,7 @@
         "gu": "UPI થી પૈસા મોકલવા",
         "bn": "UPI দিয়ে টাকা পাঠানো"
       },
+      "thumb": "/guides/upi/3-amount.png",
       "languages": [
         "hi",
         "en",
@@ -296,6 +297,7 @@
         "gu": "વીજળીનું બિલ ભરવું",
         "bn": "বিদ্যুতের বিল দেওয়া"
       },
+      "thumb": "/guides/bill/5-amount.png",
       "languages": [
         "hi",
         "en",
@@ -534,6 +536,7 @@
         "gu": "મોબાઇલ રિચાર્જ કરવો",
         "bn": "মোবাইল রিচার্জ করা"
       },
+      "thumb": "/guides/recharge/5-plan.png",
       "languages": [
         "hi",
         "en",
@@ -796,6 +799,7 @@
         "gu": "ગેસ સિલિન્ડર બુક કરવો",
         "bn": "গ্যাস সিলিন্ডার বুক করা"
       },
+      "thumb": "/guides/gas/4-confirm.png",
       "languages": [
         "hi",
         "en",
@@ -1002,6 +1006,7 @@
         "gu": "ટ્રેનની ટિકિટ બુક કરવી",
         "bn": "ট্রেনের টিকিট বুক করা"
       },
+      "thumb": "/guides/train/3-trains.png",
       "languages": [
         "hi",
         "en",
@@ -1208,6 +1213,7 @@
         "gu": "આધાર ડાઉનલોડ કરવો",
         "bn": "আধার ডাউনলোড করা"
       },
+      "thumb": "/guides/aadhaar/2-aadhaar-primary.png",
       "languages": [
         "hi",
         "en",
@@ -1358,6 +1364,7 @@
         "gu": "FASTag રિચાર્જ કરવો",
         "bn": "FASTag রিচার্জ করা"
       },
+      "thumb": "/guides/fastag/2-amount.png",
       "languages": [
         "hi",
         "en",
@@ -1532,6 +1539,7 @@
         "gu": "ડૉક્ટરની અપોઇન્ટમેન્ટ લેવી",
         "bn": "ডাক্তারের অ্যাপয়েন্টমেন্ট নেওয়া"
       },
+      "thumb": "/guides/doctor/4-details.png",
       "languages": [
         "hi",
         "en",
@@ -1738,6 +1746,7 @@
         "gu": "ફોર્મમાં નામ અને સરનામું ભરવું",
         "bn": "ফর্মে নাম আর ঠিকানা ভরা"
       },
+      "thumb": "/guides/form/3-address.png",
       "languages": [
         "hi",
         "en",

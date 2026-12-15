@@ -129,7 +129,7 @@ export default function Home() {
           <h2 className="font-display text-3xl tracking-tight text-ink sm:text-4xl">{t("guides.title")}</h2>
           <p className="mt-3 max-w-2xl text-lg leading-relaxed text-ink/75">{t("guides.body")}</p>
         </Reveal>
-        <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-3">
           {GUIDE_CARDS.map((guide, index) => (
             <Reveal key={guide.id} delay={(index % 3) * 60}>
               <GuideCard
@@ -137,6 +137,7 @@ export default function Home() {
                 title={textFor(guide.title, language)}
                 stepsLabel={t("guides.steps", { n: guide.steps })}
                 scriptLang={language === "hi" ? "hi-Latn" : "en"}
+                image={guide.image}
               />
             </Reveal>
           ))}

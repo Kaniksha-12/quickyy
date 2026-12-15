@@ -806,143 +806,171 @@
       ],
       "steps": [
         {
-          "id": "1-book-value",
-          "image": "/guides/gas/1-book.png",
+          "id": "open",
+          "image": "/guides/gas/1-open.png",
           "target": {
-            "x": 50,
-            "y": 20.12,
-            "radius": 17.8
+            "x": 15.7,
+            "y": 43.1,
+            "radius": 14
           },
           "title": {
-            "hi": "Consumer number dekho",
-            "en": "Check the consumer number",
-            "mr": "कन्झ्युमर नंबर बघा",
-            "pa": "ਕੰਜ਼ਿਊਮਰ ਨੰਬਰ ਦੇਖੋ",
-            "gu": "કન્ઝ્યુમર નંબર જોઈ લો",
-            "bn": "কনজিউমার নম্বর দেখুন"
+            "hi": "HP Gas kholo",
+            "en": "Open HP Gas",
+            "mr": "HP Gas उघडा",
+            "pa": "HP Gas ਖੋਲ੍ਹੋ",
+            "gu": "HP Gas ખોલો",
+            "bn": "HP Gas খুলুন"
           },
           "instruction": {
-            "hi": "Upar jo consumer number hai, 1234 5678 9012, wo aapke gas connection ka hai. Sahi ho to aage badho.",
-            "en": "The consumer number on top, 1234 5678 9012, is your gas connection. If it is right, carry on.",
-            "mr": "वरचा कन्झ्युमर नंबर, 1234 5678 9012, तुमच्या गॅस जोडणीचा आहे. बरोबर असेल तर पुढे जा.",
-            "pa": "ਉੱਤੇ ਵਾਲਾ ਕੰਜ਼ਿਊਮਰ ਨੰਬਰ, 1234 5678 9012, ਤੁਹਾਡੇ ਗੈਸ ਕਨੈਕਸ਼ਨ ਦਾ ਹੈ। ਠੀਕ ਹੈ ਤਾਂ ਅੱਗੇ ਵਧੋ।",
-            "gu": "ઉપરનો કન્ઝ્યુમર નંબર, 1234 5678 9012, તમારા ગેસ કનેક્શનનો છે. બરાબર હોય તો આગળ વધો.",
-            "bn": "উপরের কনজিউমার নম্বর, 1234 5678 9012, আপনার গ্যাস কানেকশনের। ঠিক থাকলে এগিয়ে যান।"
+            "hi": "Phone ki screen par HP Gas wala app dabao.",
+            "en": "Tap the HP Gas app on your phone.",
+            "mr": "फोनच्या स्क्रीनवर HP Gas चं अ‍ॅप दाबा.",
+            "pa": "ਫੋਨ ਦੀ ਸਕਰੀਨ 'ਤੇ HP Gas ਵਾਲੀ ਐਪ ਦਬਾਓ।",
+            "gu": "ફોનની સ્ક્રીન પર HP Gas વાળી એપ દબાવો.",
+            "bn": "ফোনের স্ক্রিনে HP Gas-র অ্যাপটা চাপুন।"
           },
           "spoken": {
-            "hi": "ऊपर जो कंज़्यूमर नंबर है, एक दो तीन चार, पाँच छह सात आठ, नौ शून्य एक दो, वो आपके गैस कनेक्शन का है। सही हो तो आगे बढ़ो।"
+            "hi": "फोन की स्क्रीन पर एच पी गैस वाला ऐप दबाओ।"
           }
         },
         {
-          "id": "1-book-primary",
-          "image": "/guides/gas/1-book.png",
+          "id": "refill",
+          "image": "/guides/gas/2-home.png",
           "target": {
             "x": 50,
-            "y": 93.13,
-            "radius": 13
+            "y": 31.8,
+            "radius": 14
           },
           "title": {
-            "hi": "Book now dabao",
-            "en": "Tap Book now",
-            "mr": "Book now दाबा",
-            "pa": "Book now ਦਬਾਓ",
-            "gu": "Book now દબાવો",
-            "bn": "Book now চাপুন"
+            "hi": "Book a refill",
+            "en": "Book a refill",
+            "mr": "Book a refill",
+            "pa": "Book a refill",
+            "gu": "Book a refill",
+            "bn": "Book a refill"
           },
           "instruction": {
-            "hi": "Neeche kaala button dabao, Book now. Agle screen par rakam dikhegi.",
-            "en": "Tap the black button, Book now. The amount shows on the next screen.",
-            "mr": "खालचं काळं बटण दाबा, Book now. पुढच्या स्क्रीनवर रक्कम दिसेल.",
-            "pa": "ਹੇਠਾਂ ਵਾਲਾ ਕਾਲਾ ਬਟਨ ਦਬਾਓ, Book now। ਅਗਲੀ ਸਕਰੀਨ 'ਤੇ ਰਕਮ ਦਿਸੇਗੀ।",
-            "gu": "નીચેનું કાળું બટન દબાવો, Book now. આગલી સ્ક્રીન પર રકમ દેખાશે.",
-            "bn": "নিচের কালো বোতামটা চাপুন, Book now। পরের স্ক্রিনে টাকার পরিমাণ দেখাবে।"
+            "hi": "\"Book a refill\" par dabao. Isi se naya cylinder aata hai.",
+            "en": "Tap Book a refill. That is how a new cylinder is ordered.",
+            "mr": "\"Book a refill\" वर दाबा. यातूनच नवीन सिलिंडर येतो.",
+            "pa": "\"Book a refill\" 'ਤੇ ਦਬਾਓ। ਇਸੇ ਤੋਂ ਨਵਾਂ ਸਿਲੰਡਰ ਆਉਂਦਾ ਹੈ।",
+            "gu": "\"Book a refill\" પર દબાવો. આનાથી જ નવો સિલિન્ડર આવે છે.",
+            "bn": "\"Book a refill\" চাপুন। এভাবেই নতুন সিলিন্ডার আসে।"
           },
           "spoken": {
-            "hi": "नीचे काला बटन दबाओ, बुक नाउ। अगले स्क्रीन पर रकम दिखेगी।"
+            "hi": "बुक अ रीफिल पर दबाओ। इसी से नया सिलिंडर आता है।"
           }
         },
         {
-          "id": "2-confirm-amount",
-          "image": "/guides/gas/2-confirm.png",
+          "id": "connection",
+          "image": "/guides/gas/3-connection.png",
           "target": {
             "x": 50,
-            "y": 24.06,
-            "radius": 11
+            "y": 23.9,
+            "radius": 18
           },
           "title": {
-            "hi": "Rakam check karo",
+            "hi": "Number aur address",
+            "en": "Number and address",
+            "mr": "क्रमांक आणि पत्ता",
+            "pa": "ਨੰਬਰ ਅਤੇ ਪਤਾ",
+            "gu": "નંબર અને સરનામું",
+            "bn": "নম্বর আর ঠিকানা"
+          },
+          "instruction": {
+            "hi": "Consumer number aur address dekh lo. Dono sahi hain to neeche Continue dabao.",
+            "en": "Check the consumer number and the address. If both are right, tap Continue.",
+            "mr": "ग्राहक क्रमांक आणि पत्ता बघा. दोन्ही बरोबर असतील तर खाली Continue दाबा.",
+            "pa": "ਖਪਤਕਾਰ ਨੰਬਰ ਅਤੇ ਪਤਾ ਦੇਖ ਲਓ। ਦੋਵੇਂ ਠੀਕ ਹਨ ਤਾਂ ਹੇਠਾਂ Continue ਦਬਾਓ।",
+            "gu": "ગ્રાહક નંબર અને સરનામું જોઈ લો. બંને બરાબર હોય તો નીચે Continue દબાવો.",
+            "bn": "গ্রাহক নম্বর আর ঠিকানা দেখে নিন। দুটোই ঠিক থাকলে নিচে Continue চাপুন।"
+          },
+          "spoken": {
+            "hi": "कंज्यूमर नंबर और पता देख लो। दोनों सही हैं तो नीचे कंटिन्यू दबाओ।"
+          }
+        },
+        {
+          "id": "amount",
+          "image": "/guides/gas/4-confirm.png",
+          "target": {
+            "x": 50,
+            "y": 26.8,
+            "radius": 18
+          },
+          "title": {
+            "hi": "Rakam dekh lo",
             "en": "Check the amount",
-            "mr": "रक्कम तपासा",
-            "pa": "ਰਕਮ ਦੇਖੋ",
-            "gu": "રકમ તપાસો",
+            "mr": "रक्कम बघा",
+            "pa": "ਰਕਮ ਦੇਖ ਲਓ",
+            "gu": "રકમ જોઈ લો",
             "bn": "টাকার পরিমাণ দেখুন"
           },
           "instruction": {
-            "hi": "Ek cylinder ka ₹903 hai. Theek lage to neeche Pay ₹903 dabao, phir PIN maangega.",
-            "en": "One cylinder costs ₹903. If that looks right, tap Pay ₹903 below, then it asks for the PIN.",
-            "mr": "एका सिलिंडरची किंमत नऊशे तीन रुपये आहे. बरोबर वाटलं तर खाली Pay नऊशे तीन दाबा, मग PIN मागेल.",
-            "pa": "ਇੱਕ ਸਿਲੰਡਰ ਦੀ ਕੀਮਤ ਨੌ ਸੌ ਤਿੰਨ ਰੁਪਏ ਹੈ। ਠੀਕ ਲੱਗੇ ਤਾਂ ਹੇਠਾਂ Pay ਨੌ ਸੌ ਤਿੰਨ ਦਬਾਓ, ਫਿਰ PIN ਮੰਗੇਗਾ।",
-            "gu": "એક સિલિન્ડરની કિંમત નવસો ત્રણ રૂપિયા છે. બરાબર લાગે તો નીચે Pay નવસો ત્રણ દબાવો, પછી PIN માગશે.",
-            "bn": "একটা সিলিন্ডারের দাম নয়শো তিন টাকা। ঠিক মনে হলে নিচে Pay নয়শো তিন চাপুন, তারপর PIN চাইবে।"
+            "hi": "Ek cylinder ₹903 ka hai. Theek hai to neeche \"Pay\" dabao.",
+            "en": "One cylinder costs ₹903. If that is right, tap Pay below.",
+            "mr": "एक सिलिंडर ₹903 चा आहे. बरोबर असेल तर खाली \"Pay\" दाबा.",
+            "pa": "ਇੱਕ ਸਿਲੰਡਰ ₹903 ਦਾ ਹੈ। ਠੀਕ ਹੈ ਤਾਂ ਹੇਠਾਂ \"Pay\" ਦਬਾਓ।",
+            "gu": "એક સિલિન્ડર ₹903 નું છે. બરાબર હોય તો નીચે \"Pay\" દબાવો.",
+            "bn": "একটা সিলিন্ডার ₹903-এর। ঠিক থাকলে নিচে \"Pay\" চাপুন।"
           },
           "spoken": {
-            "hi": "एक सिलेंडर का नौ सौ तीन रुपये है। ठीक लगे तो नीचे पे नौ सौ तीन दबाओ, फिर पिन माँगेगा।"
+            "hi": "एक सिलिंडर नौ सौ तीन रुपये का है। ठीक है तो नीचे पे दबाओ।"
           }
         },
         {
-          "id": "3-pin-keypad",
-          "image": "/guides/gas/3-pin.png",
+          "id": "pin",
+          "image": "/guides/gas/5-pin.png",
           "target": {
             "x": 50,
-            "y": 40.63,
-            "radius": 20
+            "y": 30.8,
+            "radius": 12
           },
           "title": {
-            "hi": "UPI PIN daalo",
-            "en": "Enter the UPI PIN",
-            "mr": "UPI PIN टाका",
-            "pa": "UPI PIN ਪਾਓ",
-            "gu": "UPI PIN નાખો",
-            "bn": "UPI PIN দিন"
+            "hi": "PIN daalo",
+            "en": "Enter your PIN",
+            "mr": "PIN टाका",
+            "pa": "PIN ਪਾਓ",
+            "gu": "PIN નાખો",
+            "bn": "PIN দিন"
           },
           "instruction": {
-            "hi": "PIN daalne par ₹903 turant kat jayenge. PIN kisi ko mat batana, delivery wala bhi nahi maangega.",
-            "en": "The ₹903 leaves as soon as you enter the PIN. Never share the PIN, not even with the delivery person.",
-            "mr": "PIN टाकताच नऊशे तीन रुपये लगेच जातील. PIN कोणालाही सांगू नका, डिलिव्हरीवाल्याला तर नाहीच.",
-            "pa": "PIN ਪਾਉਂਦੇ ਹੀ ਨੌ ਸੌ ਤਿੰਨ ਰੁਪਏ ਤੁਰੰਤ ਕੱਟ ਜਾਣਗੇ। PIN ਕਿਸੇ ਨੂੰ ਨਾ ਦੱਸੋ, ਡਿਲੀਵਰੀ ਵਾਲੇ ਨੂੰ ਤਾਂ ਕਦੇ ਨਹੀਂ।",
-            "gu": "PIN નાખતાં જ નવસો ત્રણ રૂપિયા તરત જકાત થશે. PIN કોઈને ન કહો, ડિલિવરીવાળાને તો ક્યારેય નહીં.",
-            "bn": "PIN দিলেই নয়শো তিন টাকা সঙ্গে সঙ্গে কেটে যাবে। PIN কাউকে বলবেন না, ডেলিভারির লোককে তো কখনও না।"
+            "hi": "Apna UPI PIN daalo. Delivery wale ko bhi PIN mat batana.",
+            "en": "Enter your UPI PIN. Never tell it to the delivery person either.",
+            "mr": "तुमचा UPI PIN टाका. डिलिव्हरी करणाऱ्यालाही PIN सांगू नका.",
+            "pa": "ਆਪਣਾ UPI PIN ਪਾਓ। ਡਿਲਿਵਰੀ ਵਾਲੇ ਨੂੰ ਵੀ PIN ਨਾ ਦੱਸੋ।",
+            "gu": "તમારો UPI PIN નાખો. ડિલિવરી કરનારને પણ PIN ન કહો.",
+            "bn": "আপনার UPI PIN দিন। ডেলিভারির লোককেও PIN বলবেন না।"
           },
           "spoken": {
-            "hi": "पिन डालने पर नौ सौ तीन रुपये तुरंत कट जाएँगे। पिन किसी को मत बताना, डिलीवरी वाला भी नहीं माँगेगा।"
+            "hi": "अपना यूपीआई पिन डालो। डिलीवरी वाले को भी पिन मत बताना।"
           }
         },
         {
-          "id": "4-done-delivery",
-          "image": "/guides/gas/4-done.png",
+          "id": "done",
+          "image": "/guides/gas/6-done.png",
           "target": {
             "x": 50,
-            "y": 44.14,
-            "radius": 11
+            "y": 41.5,
+            "radius": 14
           },
           "title": {
-            "hi": "Delivery date yaad rakho",
-            "en": "Note the delivery date",
-            "mr": "डिलिव्हरीची तारीख लक्षात ठेवा",
-            "pa": "ਡਿਲੀਵਰੀ ਦੀ ਤਾਰੀਖ਼ ਯਾਦ ਰੱਖੋ",
-            "gu": "ડિલિવરીની તારીખ યાદ રાખો",
-            "bn": "ডেলিভারির তারিখ মনে রাখুন"
+            "hi": "Booking ho gayi",
+            "en": "Booked",
+            "mr": "बुकिंग झाली",
+            "pa": "ਬੁਕਿੰਗ ਹੋ ਗਈ",
+            "gu": "બુકિંગ થઈ ગયું",
+            "bn": "বুকিং হয়ে গেছে"
           },
           "instruction": {
-            "hi": "Booking number 4482 1093 hai. Neeche delivery date dekho, 14 December tak cylinder aayega. Delivery se pehle phone aayega.",
-            "en": "The booking number is 4482 1093. Look at the delivery date below: the cylinder comes by 14 December. They will call first.",
-            "mr": "बुकिंग नंबर 4482 1093 आहे. खाली डिलिव्हरीची तारीख बघा, चौदा डिसेंबरपर्यंत सिलिंडर येईल. आधी फोन येईल.",
-            "pa": "ਬੁਕਿੰਗ ਨੰਬਰ 4482 1093 ਹੈ। ਹੇਠਾਂ ਡਿਲੀਵਰੀ ਦੀ ਤਾਰੀਖ਼ ਦੇਖੋ, ਚੌਦਾਂ ਦਸੰਬਰ ਤੱਕ ਸਿਲੰਡਰ ਆਵੇਗਾ। ਪਹਿਲਾਂ ਫੋਨ ਆਵੇਗਾ।",
-            "gu": "બુકિંગ નંબર 4482 1093 છે. નીચે ડિલિવરીની તારીખ જોઈ લો, ચૌદ ડિસેમ્બર સુધી સિલિન્ડર આવશે. પહેલા ફોન આવશે.",
-            "bn": "বুকিং নম্বর 4482 1093। নিচে ডেলিভারির তারিখ দেখুন, চোদ্দো ডিসেম্বরের মধ্যে সিলিন্ডার আসবে। আগে ফোন করবে।"
+            "hi": "Booking number 4482 1093 hai. Cylinder 14 December tak aayega, pehle phone karenge.",
+            "en": "The booking number is 4482 1093. The cylinder comes by 14 December, and they call first.",
+            "mr": "बुकिंग क्रमांक 4482 1093 आहे. सिलिंडर 14 डिसेंबरपर्यंत येईल, आधी फोन करतील.",
+            "pa": "ਬੁਕਿੰਗ ਨੰਬਰ 4482 1093 ਹੈ। ਸਿਲੰਡਰ 14 ਦਸੰਬਰ ਤੱਕ ਆਵੇਗਾ, ਪਹਿਲਾਂ ਫੋਨ ਕਰਨਗੇ।",
+            "gu": "બુકિંગ નંબર 4482 1093 છે. સિલિન્ડર 14 ડિસેમ્બર સુધીમાં આવશે, પહેલાં ફોન કરશે.",
+            "bn": "বুকিং নম্বর 4482 1093। সিলিন্ডার ১৪ ডিসেম্বরের মধ্যে আসবে, আগে ফোন করবে।"
           },
           "spoken": {
-            "hi": "बुकिंग नंबर चार चार आठ दो, एक शून्य नौ तीन है। नीचे डिलीवरी डेट देखो, चौदह दिसंबर तक सिलेंडर आएगा। डिलीवरी से पहले फ़ोन आएगा।"
+            "hi": "बुकिंग नंबर चार चार आठ दो, एक शून्य नौ तीन है। सिलिंडर चौदह दिसंबर तक आएगा, पहले फोन करेंगे।"
           }
         }
       ],
@@ -952,11 +980,15 @@
           "en": "Guide complete"
         },
         "instruction": {
-          "hi": "Booking ho gayi. Booking number aur delivery date sambhaal ke rakhna.",
-          "en": "The booking is done. Keep the booking number and the delivery date."
+          "hi": "Gas cylinder book ho gaya. Shaabaash.",
+          "en": "The gas cylinder is booked. Well done.",
+          "mr": "गॅस सिलिंडर बुक झाला. छान केलं.",
+          "pa": "ਗੈਸ ਸਿਲੰਡਰ ਬੁੱਕ ਹੋ ਗਿਆ। ਸ਼ਾਬਾਸ਼।",
+          "gu": "ગેસ સિલિન્ડર બુક થઈ ગયું. શાબાશ.",
+          "bn": "গ্যাস সিলিন্ডার বুক হয়ে গেছে। বাহবা।"
         },
         "spoken": {
-          "hi": "बुकिंग हो गई। बुकिंग नंबर और डिलीवरी की तारीख़ संभाल के रखना।"
+          "hi": "गैस सिलिंडर बुक हो गया। शाबाश।"
         }
       }
     },

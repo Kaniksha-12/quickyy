@@ -544,143 +544,227 @@
       ],
       "steps": [
         {
-          "id": "1-number-value",
-          "image": "/guides/recharge/1-number.png",
+          "id": "open",
+          "image": "/guides/recharge/1-open.png",
           "target": {
-            "x": 50,
-            "y": 20.12,
-            "radius": 17.8
+            "x": 15.7,
+            "y": 43.1,
+            "radius": 14
           },
           "title": {
-            "hi": "Number check karo",
-            "en": "Check the number",
-            "mr": "नंबर तपासा",
-            "pa": "ਨੰਬਰ ਦੇਖੋ",
-            "gu": "નંબર તપાસો",
-            "bn": "নম্বর দেখে নিন"
+            "hi": "Google Pay kholo",
+            "en": "Open Google Pay",
+            "mr": "Google Pay उघडा",
+            "pa": "Google Pay ਖੋਲ੍ਹੋ",
+            "gu": "Google Pay ખોલો",
+            "bn": "Google Pay খুলুন"
           },
           "instruction": {
-            "hi": "Pehle dekho ki upar 98765 43210 aapka number hai. Galat ho to peeche jaakar badal lo.",
-            "en": "First check that 98765 43210 is your number. If it is wrong, go back and change it.",
-            "mr": "आधी बघा की वर 98765 43210 हा तुमचा नंबर आहे. चुकीचा असेल तर मागे जाऊन बदला.",
-            "pa": "ਪਹਿਲਾਂ ਦੇਖੋ ਕਿ ਉੱਤੇ 98765 43210 ਤੁਹਾਡਾ ਨੰਬਰ ਹੈ। ਗ਼ਲਤ ਹੋਵੇ ਤਾਂ ਪਿੱਛੇ ਜਾ ਕੇ ਬਦਲ ਲਓ।",
-            "gu": "પહેલા જોઈ લો કે ઉપર 98765 43210 તમારો નંબર છે. ખોટો હોય તો પાછળ જઈને બદલી લો.",
-            "bn": "আগে দেখুন উপরে 98765 43210 আপনার নম্বর কি না। ভুল হলে পিছনে গিয়ে বদলে নিন।"
+            "hi": "Phone ki screen par Google Pay wala app dabao.",
+            "en": "Tap the Google Pay app on your phone.",
+            "mr": "फोनच्या स्क्रीनवर Google Pay चं अ‍ॅप दाबा.",
+            "pa": "ਫੋਨ ਦੀ ਸਕਰੀਨ 'ਤੇ Google Pay ਵਾਲੀ ਐਪ ਦਬਾਓ।",
+            "gu": "ફોનની સ્ક્રીન પર Google Pay વાળી એપ દબાવો.",
+            "bn": "ফোনের স্ক্রিনে Google Pay-র অ্যাপটা চাপুন।"
           },
           "spoken": {
-            "hi": "पहले देखो कि ऊपर नौ आठ सात छह पाँच चार तीन दो एक शून्य, आपका नंबर है। गलत हो तो पीछे जाकर बदल लो।"
+            "hi": "फोन की स्क्रीन पर गूगल पे वाला ऐप दबाओ।"
           }
         },
         {
-          "id": "1-number-primary",
-          "image": "/guides/recharge/1-number.png",
+          "id": "bills",
+          "image": "/guides/recharge/2-bills.png",
           "target": {
             "x": 50,
-            "y": 93.13,
-            "radius": 13
+            "y": 38.3,
+            "radius": 14
           },
           "title": {
-            "hi": "Plans kholo",
-            "en": "Open the plans",
-            "mr": "प्लॅन उघडा",
-            "pa": "ਪਲਾਨ ਖੋਲ੍ਹੋ",
-            "gu": "પ્લાન ખોલો",
-            "bn": "প্ল্যান খুলুন"
+            "hi": "Bills dabao",
+            "en": "Open Bills",
+            "mr": "Bills दाबा",
+            "pa": "Bills ਦਬਾਓ",
+            "gu": "Bills દબાવો",
+            "bn": "Bills চাপুন"
           },
           "instruction": {
-            "hi": "Number sahi hai to neeche kaala button dabao, See plans. Aage plan ki list khulegi.",
-            "en": "If the number is right, tap the black button, See plans. The list of plans opens next.",
-            "mr": "नंबर बरोबर असेल तर खालचं काळं बटण दाबा, See plans. पुढे प्लॅनची यादी उघडेल.",
-            "pa": "ਨੰਬਰ ਠੀਕ ਹੈ ਤਾਂ ਹੇਠਾਂ ਵਾਲਾ ਕਾਲਾ ਬਟਨ ਦਬਾਓ, See plans। ਅੱਗੇ ਪਲਾਨਾਂ ਦੀ ਸੂਚੀ ਖੁੱਲ੍ਹੇਗੀ।",
-            "gu": "નંબર બરાબર હોય તો નીચેનું કાળું બટન દબાવો, See plans. આગળ પ્લાનની યાદી ખૂલશે.",
-            "bn": "নম্বর ঠিক থাকলে নিচের কালো বোতামটা চাপুন, See plans। এরপর প্ল্যানের তালিকা খুলবে।"
+            "hi": "Home screen par neeche \"Bills\" likha hai, uspar dabao.",
+            "en": "On the home screen, tap Bills.",
+            "mr": "होम स्क्रीनवर खाली \"Bills\" लिहिलंय, त्यावर दाबा.",
+            "pa": "ਹੋਮ ਸਕਰੀਨ 'ਤੇ ਹੇਠਾਂ \"Bills\" ਲਿਖਿਆ ਹੈ, ਉਸ 'ਤੇ ਦਬਾਓ।",
+            "gu": "હોમ સ્ક્રીન પર નીચે \"Bills\" લખ્યું છે, તેના પર દબાવો.",
+            "bn": "হোম স্ক্রিনে নিচে \"Bills\" লেখা আছে, ওটায় চাপুন।"
           },
           "spoken": {
-            "hi": "नंबर सही है तो नीचे काला बटन दबाओ, सी प्लान्स। आगे प्लान की लिस्ट खुलेगी।"
+            "hi": "होम स्क्रीन पर नीचे बिल्स लिखा है, उस पर दबाओ।"
           }
         },
         {
-          "id": "2-plans-row0",
-          "image": "/guides/recharge/2-plans.png",
+          "id": "recharge",
+          "image": "/guides/recharge/3-recharge.png",
           "target": {
             "x": 50,
-            "y": 17.49,
-            "radius": 11.7
+            "y": 31.3,
+            "radius": 14
           },
           "title": {
-            "hi": "₹239 plan chuno",
-            "en": "Pick the ₹239 plan",
-            "mr": "दोनशे एकोणचाळीसचा प्लॅन निवडा",
-            "pa": "ਦੋ ਸੌ ਉਨਤਾਲੀ ਦਾ ਪਲਾਨ ਚੁਣੋ",
-            "gu": "બસો ઓગણચાલીસનો પ્લાન પસંદ કરો",
-            "bn": "দুইশো উনচল্লিশের প্ল্যান বেছে নিন"
+            "hi": "Mobile recharge",
+            "en": "Mobile recharge",
+            "mr": "Mobile recharge",
+            "pa": "Mobile recharge",
+            "gu": "Mobile recharge",
+            "bn": "Mobile recharge"
           },
           "instruction": {
-            "hi": "Sabse upar wala plan ₹239 ka hai: 28 din, roz 1.5 GB. Yahi dabao.",
-            "en": "The top plan is ₹239: 28 days, 1.5 GB a day. Tap that one.",
-            "mr": "सगळ्यात वरचा प्लॅन दोनशे एकोणचाळीस रुपयांचा आहे: अठ्ठावीस दिवस, रोज दीड GB. तोच दाबा.",
-            "pa": "ਸਭ ਤੋਂ ਉੱਪਰ ਵਾਲਾ ਪਲਾਨ ਦੋ ਸੌ ਉਨਤਾਲੀ ਰੁਪਏ ਦਾ ਹੈ: ਅਠਾਈ ਦਿਨ, ਰੋਜ਼ ਡੇਢ GB। ਉਹੀ ਦਬਾਓ।",
-            "gu": "સૌથી ઉપરનો પ્લાન બસો ઓગણચાલીસ રૂપિયાનો છે: અઠ્ઠાવીસ દિવસ, રોજ દોઢ GB. એ જ દબાવો.",
-            "bn": "সবচেয়ে উপরের প্ল্যানটা দুইশো উনচল্লিশ টাকার: আটাশ দিন, রোজ দেড় GB। ওটাই চাপুন।"
+            "hi": "List me doosra option \"Mobile recharge\" hai, uspar dabao.",
+            "en": "Tap Mobile recharge, the second item in the list.",
+            "mr": "लिस्टमध्ये दुसरा पर्याय \"Mobile recharge\" आहे, त्यावर दाबा.",
+            "pa": "ਲਿਸਟ ਵਿੱਚ ਦੂਜਾ ਆਪਸ਼ਨ \"Mobile recharge\" ਹੈ, ਉਸ 'ਤੇ ਦਬਾਓ।",
+            "gu": "લિસ્ટમાં બીજો વિકલ્પ \"Mobile recharge\" છે, તેના પર દબાવો.",
+            "bn": "লিস্টে দ্বিতীয় অপশন \"Mobile recharge\" আছে, ওটায় চাপুন।"
           },
           "spoken": {
-            "hi": "सबसे ऊपर वाला प्लान दो सौ उनतालीस रुपये का है: अट्ठाईस दिन, रोज़ डेढ़ जीबी। यही दबाओ।"
+            "hi": "लिस्ट में दूसरा ऑप्शन मोबाइल रिचार्ज है, उस पर दबाओ।"
           }
         },
         {
-          "id": "3-pin-keypad",
-          "image": "/guides/recharge/3-pin.png",
+          "id": "number",
+          "image": "/guides/recharge/4-number.png",
           "target": {
             "x": 50,
-            "y": 40.63,
-            "radius": 20
+            "y": 23.9,
+            "radius": 18
           },
           "title": {
-            "hi": "UPI PIN daalo",
-            "en": "Enter the UPI PIN",
-            "mr": "UPI PIN टाका",
-            "pa": "UPI PIN ਪਾਓ",
-            "gu": "UPI PIN નાખો",
-            "bn": "UPI PIN দিন"
+            "hi": "Number daalo",
+            "en": "The mobile number",
+            "mr": "नंबर टाका",
+            "pa": "ਨੰਬਰ ਪਾਓ",
+            "gu": "નંબર નાખો",
+            "bn": "নম্বর দিন"
           },
           "instruction": {
-            "hi": "Ab UPI PIN daalo. Paisa isi waqt katega, ₹239. PIN kisi ko mat batana, bank wala bhi nahi maangega.",
-            "en": "Now enter the UPI PIN. The money leaves right now, ₹239. Never share the PIN, not even with the bank.",
-            "mr": "आता UPI PIN टाका. पैसे लगेच जातील, दोनशे एकोणचाळीस रुपये. PIN कोणालाही सांगू नका, बँक मागेल तरी नाही.",
-            "pa": "ਹੁਣ UPI PIN ਪਾਓ। ਪੈਸੇ ਉਸੇ ਵੇਲੇ ਕੱਟਣਗੇ, ਦੋ ਸੌ ਉਨਤਾਲੀ ਰੁਪਏ। PIN ਕਿਸੇ ਨੂੰ ਨਾ ਦੱਸੋ, ਬੈਂਕ ਮੰਗੇ ਤਾਂ ਵੀ ਨਹੀਂ।",
-            "gu": "હવે UPI PIN નાખો. પૈસા તરત જકાત થશે, બસો ઓગણચાલીસ રૂપિયા. PIN કોઈને ન કહો, બેંક માગે તો પણ નહીં.",
-            "bn": "এখন UPI PIN দিন। টাকা এখনই কেটে যাবে, দুইশো উনচল্লিশ টাকা। PIN কাউকে বলবেন না, ব্যাংক চাইলেও না।"
+            "hi": "Jis number me recharge chahiye wo daalo. Ek number galat hua to paisa doosre ke paas jayega.",
+            "en": "Type the number you want to recharge. One wrong digit sends the money to someone else.",
+            "mr": "ज्या नंबरवर रिचार्ज हवा तो टाका. एक अंक चुकला तर पैसे दुसऱ्याकडे जातील.",
+            "pa": "ਜਿਸ ਨੰਬਰ 'ਤੇ ਰੀਚਾਰਜ ਚਾਹੀਦਾ ਹੈ ਉਹ ਪਾਓ। ਇੱਕ ਅੰਕ ਗਲਤ ਹੋਇਆ ਤਾਂ ਪੈਸੇ ਦੂਜੇ ਕੋਲ ਜਾਣਗੇ।",
+            "gu": "જે નંબર પર રિચાર્જ જોઈએ તે નાખો. એક આંકડો ખોટો હશે તો પૈસા બીજાને જશે.",
+            "bn": "যে নম্বরে রিচার্জ চান সেটা দিন। একটা অঙ্ক ভুল হলে টাকা অন্যের কাছে যাবে।"
           },
           "spoken": {
-            "hi": "अब यूपीआई पिन डालो। पैसा इसी वक़्त कटेगा, दो सौ उनतालीस रुपये। पिन किसी को मत बताना, बैंक वाला भी नहीं माँगेगा।"
+            "hi": "जिस नंबर पर रिचार्ज चाहिए वो डालो। एक अंक गलत हुआ तो पैसा दूसरे के पास जाएगा।"
           }
         },
         {
-          "id": "4-done-valid",
-          "image": "/guides/recharge/4-done.png",
+          "id": "plan",
+          "image": "/guides/recharge/5-plan.png",
           "target": {
             "x": 50,
-            "y": 44.14,
-            "radius": 11
+            "y": 21.7,
+            "radius": 18
           },
           "title": {
-            "hi": "Recharge ki jaanch",
-            "en": "Check the recharge",
-            "mr": "रिचार्ज तपासा",
-            "pa": "ਰੀਚਾਰਜ ਦੇਖੋ",
-            "gu": "રિચાર્જ તપાસો",
-            "bn": "রিচার্জ দেখে নিন"
+            "hi": "Plan chuno",
+            "en": "Choose a plan",
+            "mr": "प्लॅन निवडा",
+            "pa": "ਪਲਾਨ ਚੁਣੋ",
+            "gu": "પ્લાન પસંદ કરો",
+            "bn": "প্ল্যান বাছুন"
           },
           "instruction": {
-            "hi": "Ho gaya. Neeche \"Valid till\" dekho, 8 January tak recharge chalu hai. Nova ka message aayega, use delete mat karna.",
-            "en": "Done. Look at \"Valid till\": the recharge runs until 8 January. Nova will send a message, do not delete it.",
-            "mr": "झालं. खाली \"Valid till\" बघा, आठ जानेवारीपर्यंत रिचार्ज चालू आहे. Nova चा मेसेज येईल, तो डिलीट करू नका.",
-            "pa": "ਹੋ ਗਿਆ। ਹੇਠਾਂ \"Valid till\" ਦੇਖੋ, ਅੱਠ ਜਨਵਰੀ ਤੱਕ ਰੀਚਾਰਜ ਚਾਲੂ ਹੈ। Nova ਦਾ ਮੈਸੇਜ ਆਵੇਗਾ, ਉਹ ਡਿਲੀਟ ਨਾ ਕਰੋ।",
-            "gu": "થઈ ગયું. નીચે \"Valid till\" જોઈ લો, આઠ જાન્યુઆરી સુધી રિચાર્જ ચાલુ છે. Nova નો મેસેજ આવશે, એ ડિલીટ ન કરો.",
-            "bn": "হয়ে গেছে। নিচে \"Valid till\" দেখুন, আট জানুয়ারি পর্যন্ত রিচার্জ চালু আছে। Nova একটা মেসেজ পাঠাবে, ওটা ডিলিট করবেন না।"
+            "hi": "Jo plan chahiye uspar dabao. Har plan me din aur data likha hai.",
+            "en": "Tap the plan you want. Each one shows its days and data.",
+            "mr": "जो प्लॅन हवा त्यावर दाबा. प्रत्येक प्लॅनमध्ये दिवस आणि डेटा लिहिलेला आहे.",
+            "pa": "ਜੋ ਪਲਾਨ ਚਾਹੀਦਾ ਹੈ ਉਸ 'ਤੇ ਦਬਾਓ। ਹਰ ਪਲਾਨ ਵਿੱਚ ਦਿਨ ਅਤੇ ਡੇਟਾ ਲਿਖਿਆ ਹੈ।",
+            "gu": "જે પ્લાન જોઈએ તેના પર દબાવો. દરેક પ્લાનમાં દિવસ અને ડેટા લખ્યા છે.",
+            "bn": "যে প্ল্যান চান ওটায় চাপুন। প্রতিটি প্ল্যানে দিন আর ডেটা লেখা আছে।"
           },
           "spoken": {
-            "hi": "हो गया। नीचे वैलिड टिल देखो, आठ जनवरी तक रिचार्ज चालू है। नोवा का मैसेज आएगा, उसे डिलीट मत करना।"
+            "hi": "जो प्लान चाहिए उस पर दबाओ। हर प्लान में दिन और डेटा लिखा है।"
+          }
+        },
+        {
+          "id": "confirm",
+          "image": "/guides/recharge/6-confirm.png",
+          "target": {
+            "x": 50,
+            "y": 91.2,
+            "radius": 14
+          },
+          "title": {
+            "hi": "Sab dekh lo",
+            "en": "Check it all",
+            "mr": "सगळं बघा",
+            "pa": "ਸਭ ਦੇਖ ਲਓ",
+            "gu": "બધું જોઈ લો",
+            "bn": "সব দেখে নিন"
+          },
+          "instruction": {
+            "hi": "Number, plan aur paisa teeno dekh lo. Theek hai to neeche \"Pay\" dabao.",
+            "en": "Check the number, the plan and the amount. If it is right, tap Pay.",
+            "mr": "नंबर, प्लॅन आणि रक्कम तिन्ही बघा. बरोबर असेल तर खाली \"Pay\" दाबा.",
+            "pa": "ਨੰਬਰ, ਪਲਾਨ ਅਤੇ ਰਕਮ ਤਿੰਨੇ ਦੇਖ ਲਓ। ਠੀਕ ਹੈ ਤਾਂ ਹੇਠਾਂ \"Pay\" ਦਬਾਓ।",
+            "gu": "નંબર, પ્લાન અને રકમ ત્રણેય જોઈ લો. બરાબર હોય તો નીચે \"Pay\" દબાવો.",
+            "bn": "নম্বর, প্ল্যান আর টাকা তিনটেই দেখে নিন। ঠিক থাকলে নিচে \"Pay\" চাপুন।"
+          },
+          "spoken": {
+            "hi": "नंबर, प्लान और पैसा तीनों देख लो। ठीक है तो नीचे पे दबाओ।"
+          }
+        },
+        {
+          "id": "pin",
+          "image": "/guides/recharge/7-pin.png",
+          "target": {
+            "x": 50,
+            "y": 30.8,
+            "radius": 12
+          },
+          "title": {
+            "hi": "PIN daalo",
+            "en": "Enter your PIN",
+            "mr": "PIN टाका",
+            "pa": "PIN ਪਾਓ",
+            "gu": "PIN નાખો",
+            "bn": "PIN দিন"
+          },
+          "instruction": {
+            "hi": "Apna UPI PIN daalo. Ye kisi ko mat batana, bank wala bhi nahi maangega.",
+            "en": "Enter your UPI PIN. Never share it with anyone, not even your bank.",
+            "mr": "तुमचा UPI PIN टाका. हा कोणालाही सांगू नका, बँकचे लोकही विचारणार नाहीत.",
+            "pa": "ਆਪਣਾ UPI PIN ਪਾਓ। ਇਹ ਕਿਸੇ ਨੂੰ ਨਾ ਦੱਸੋ, ਬੈਂਕ ਵਾਲੇ ਵੀ ਨਹੀਂ ਮੰਗਣਗੇ।",
+            "gu": "તમારો UPI PIN નાખો. આ કોઈને ન કહો, બેંકવાળા પણ નહીં માંગે.",
+            "bn": "আপনার UPI PIN দিন। এটা কাউকে বলবেন না, ব্যাঙ্কের লোকও চাইবে না।"
+          },
+          "spoken": {
+            "hi": "अपना यूपीआई पिन डालो। ये किसी को मत बताना, बैंक वाला भी नहीं मांगेगा।"
+          }
+        },
+        {
+          "id": "done",
+          "image": "/guides/recharge/8-done.png",
+          "target": {
+            "x": 50,
+            "y": 41.9,
+            "radius": 14
+          },
+          "title": {
+            "hi": "Ho gaya",
+            "en": "Done",
+            "mr": "झालं",
+            "pa": "ਹੋ ਗਿਆ",
+            "gu": "થઈ ગયું",
+            "bn": "হয়ে গেছে"
+          },
+          "instruction": {
+            "hi": "Recharge ho gaya. Ek message aayega, usme plan aur date dekh lena.",
+            "en": "The recharge is done. A message will come with the plan and the date.",
+            "mr": "रिचार्ज झाला. एक मेसेज येईल, त्यात प्लॅन आणि तारीख बघा.",
+            "pa": "ਰੀਚਾਰਜ ਹੋ ਗਿਆ। ਇੱਕ ਮੈਸੇਜ ਆਵੇਗਾ, ਉਸ ਵਿੱਚ ਪਲਾਨ ਅਤੇ ਤਾਰੀਖ਼ ਦੇਖ ਲਓ।",
+            "gu": "રિચાર્જ થઈ ગયો. એક મેસેજ આવશે, તેમાં પ્લાન અને તારીખ જોઈ લો.",
+            "bn": "রিচার্জ হয়ে গেছে। একটা মেসেজ আসবে, তাতে প্ল্যান আর তারিখ দেখে নিন।"
+          },
+          "spoken": {
+            "hi": "रिचार्ज हो गया। एक मैसेज आएगा, उसमें प्लान और तारीख देख लेना।"
           }
         }
       ],
@@ -690,11 +774,15 @@
           "en": "Guide complete"
         },
         "instruction": {
-          "hi": "Recharge ho gaya. Plan aur validity ek baar dekh lena.",
-          "en": "The recharge is done. Check the plan and the validity once."
+          "hi": "Mobile recharge ho gaya. Shaabaash.",
+          "en": "The mobile is recharged. Well done.",
+          "mr": "मोबाइल रिचार्ज झाला. छान केलं.",
+          "pa": "ਮੋਬਾਈਲ ਰੀਚਾਰਜ ਹੋ ਗਿਆ। ਸ਼ਾਬਾਸ਼।",
+          "gu": "મોબાઇલ રિચાર્જ થઈ ગયો. શાબાશ.",
+          "bn": "মোবাইল রিচার্জ হয়ে গেছে। বাহবা।"
         },
         "spoken": {
-          "hi": "रिचार्ज हो गया। प्लान और वैलिडिटी एक बार देख लेना।"
+          "hi": "मोबाइल रिचार्ज हो गया। शाबाश।"
         }
       }
     },

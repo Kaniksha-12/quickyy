@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import Reveal from "@/components/landing/Reveal";
 import FeatureCard from "@/components/landing/FeatureCard";
+import LiveDemo from "@/components/landing/LiveDemo";
 import GuideCard from "@/components/landing/GuideCard";
 import StatCard from "@/components/landing/StatCard";
 import LanguageSwitch from "@/components/LanguageSwitch";
@@ -80,6 +81,19 @@ export default function Home() {
 
         <Reveal className="relative z-10" delay={120}>
           <HeroPhone line={t("hero.speech")} />
+        </Reveal>
+      </section>
+
+      {/* Live demo */}
+      <section className="mx-auto max-w-6xl scroll-mt-24 border-t-2 border-dashed border-ink/25 px-5 py-16 sm:px-8">
+        <Reveal>
+          <h2 className="font-display text-3xl tracking-tight text-ink sm:text-4xl">{t("landing.demo.title")}</h2>
+          <p className="mt-3 max-w-2xl text-lg leading-relaxed text-ink/75">{t("landing.demo.body")}</p>
+        </Reveal>
+        <Reveal delay={100}>
+          <div className="mt-8">
+            <LiveDemo />
+          </div>
         </Reveal>
       </section>
 

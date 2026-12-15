@@ -65,6 +65,14 @@ const EN: Dictionary = {
   "what.testing": "sending a guide straight from one phone to another.",
 
   "guides.sampleChip": "sample",
+
+  "landing.demo.title": "Try three steps right here",
+  "landing.demo.body": "This is the real UPI guide. Tap Next and it moves on, exactly like it does on a phone.",
+  "landing.demo.step": "Step {n} of {total}",
+  "landing.demo.next": "Next",
+  "landing.demo.back": "Back",
+  "landing.demo.open": "Open the whole guide",
+  "landing.demo.note": "Nothing to sign up for. Nothing is sent anywhere.",
   "guides.title": "Guides you can open now",
   "guides.body":
     "Nine guides are ready, each with its screenshots. Open any of them.",
@@ -183,6 +191,14 @@ const HI: Dictionary = {
   "how.3.title": "Madad ek button door",
   "how.3.body":
     "\"Main atak gayi\" dabao. Jisne guide banaya uske liye WhatsApp par message taiyaar khulta hai, bhejne ke liye Send dabana hai.",
+
+  "landing.demo.title": "Yahin teen kadam dekh lo",
+  "landing.demo.body": "Yeh wahi UPI guide hai. Next dabao aur agla kadam aage aata hai, jaise phone par aata hai.",
+  "landing.demo.step": "Kadam {n} / {total}",
+  "landing.demo.next": "Aage",
+  "landing.demo.back": "Peeche",
+  "landing.demo.open": "Poora guide kholo",
+  "landing.demo.note": "Koi sign up nahi. Kahin kuch bheja nahi jaata.",
 
   "what.title": "Quickyy kya karta hai",
   "what.1.title": "Sahi button par ring",

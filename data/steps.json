@@ -1764,74 +1764,72 @@
           "image": "/guides/form/1-form.png",
           "target": {
             "x": 50,
-            "y": 22.15,
-            "radius": 12.6
+            "y": 20.6,
+            "radius": 18
           },
           "title": {
-            "hi": "Naam wala khaana",
-            "en": "The name box",
-            "mr": "नावाचा खोका",
-            "pa": "ਨਾਮ ਵਾਲਾ ਖਾਨਾ",
-            "gu": "નામનું ખાનું",
-            "bn": "নামের ঘর"
+            "hi": "Form kholo",
+            "en": "Open the form",
+            "mr": "फॉर्म उघडा",
+            "pa": "ਫਾਰਮ ਖੋਲ੍ਹੋ",
+            "gu": "ફોર્મ ખોલો",
+            "bn": "ফর্ম খুলুন"
           },
           "instruction": {
-            "hi": "Upar NAME wala khaana dekho. Usme aapka poora naam jayega. Is khaane par ungli rakho, phir paste karenge.",
-            "en": "Look at the NAME box on top. Your full name goes there. Tap that box, then we will paste.",
-            "mr": "वरचा NAME हा खोका बघा. त्यात तुमचं पूर्ण नाव जाईल. तो खोका दाबा, मग आपण पेस्ट करू.",
-            "pa": "ਉੱਤੇ ਵਾਲਾ NAME ਖਾਨਾ ਦੇਖੋ। ਉਸ ਵਿੱਚ ਤੁਹਾਡਾ ਪੂਰਾ ਨਾਮ ਜਾਵੇਗਾ। ਉਸ ਖਾਨੇ ਨੂੰ ਦਬਾਓ, ਫਿਰ ਅਸੀਂ ਪੇਸਟ ਕਰਾਂਗੇ।",
-            "gu": "ઉપરનું NAME ખાનું જોઈ લો. એમાં તમારું પૂરું નામ જશે. એ ખાનું દબાવો, પછી આપણે પેસ્ટ કરીશું.",
-            "bn": "উপরের NAME ঘরটা দেখুন। ওখানে আপনার পুরো নাম যাবে। ঘরটায় চাপ দিন, তারপর আমরা পেস্ট করব।"
+            "hi": "Form khul gaya. Upar NAME wala khaana dabao, usme naam jayega.",
+            "en": "The form is open. Tap the NAME box at the top, the name goes there.",
+            "mr": "फॉर्म उघडला. वरचा NAME हा खोका दाबा, त्यात नाव जाईल.",
+            "pa": "ਫਾਰਮ ਖੁੱਲ੍ਹ ਗਿਆ। ਉੱਤੇ ਵਾਲਾ NAME ਖਾਨਾ ਦਬਾਓ, ਉਸ ਵਿੱਚ ਨਾਮ ਜਾਵੇਗਾ।",
+            "gu": "ફોર્મ ખૂલી ગયું. ઉપરનું NAME ખાનું દબાવો, એમાં નામ જશે.",
+            "bn": "ফর্ম খুলে গেছে। উপরের NAME ঘরটা চাপুন, ওখানে নাম যাবে।"
           },
           "spoken": {
-            "hi": "ऊपर नेम वाला खाना देखो। उसमें आपका पूरा नाम जाएगा। इस खाने पर उंगली रखो, फिर पेस्ट करेंगे।"
+            "hi": "फॉर्म खुल गया। ऊपर वाला नेम का खाना दबाओ, उसमें नाम जाएगा।"
           }
         },
         {
-          "id": "1-form-name-type",
-          "image": "/guides/form/1-form.png",
-          "target": {
-            "x": 50,
-            "y": 22.15,
-            "radius": 12.6
-          },
-          "type": "type",
-          "detail": "name",
-          "title": {
-            "hi": "Naam paste karo",
-            "en": "Paste the name",
-            "mr": "नाव पेस्ट करा",
-            "pa": "ਨਾਮ ਪੇਸਟ ਕਰੋ",
-            "gu": "નામ પેસ્ટ કરો",
-            "bn": "নাম পেস্ট করুন"
-          },
-          "instruction": {
-            "hi": "Neeche bada naam dikh raha hai. Copy dabao aur us khaane mein paste karo. Type mat karo, spelling galat ho jayegi.",
-            "en": "The name is in big letters below. Tap Copy and paste it into the box. Do not type it, the spelling will go wrong.",
-            "mr": "नाव खाली मोठ्या अक्षरांत आहे. Copy दाबा आणि ते खोक्यात पेस्ट करा. हाताने टाइप करू नका, स्पेलिंग चुकेल.",
-            "pa": "ਨਾਮ ਹੇਠਾਂ ਵੱਡੇ ਅੱਖਰਾਂ ਵਿੱਚ ਹੈ। Copy ਦਬਾਓ ਅਤੇ ਉਹ ਖਾਨੇ ਵਿੱਚ ਪੇਸਟ ਕਰੋ। ਹੱਥ ਨਾਲ ਟਾਈਪ ਨਾ ਕਰੋ, ਸਪੈਲਿੰਗ ਗ਼ਲਤ ਹੋ ਜਾਵੇਗੀ।",
-            "gu": "નામ નીચે મોટા અક્ષરે છે. Copy દબાવો અને એ ખાનામાં પેસ્ટ કરો. હાથે ટાઇપ ન કરો, સ્પેલિંગ ખોટું થશે.",
-            "bn": "নাম নিচে বড় অক্ষরে আছে। Copy চাপুন আর ওটা ঘরে পেস্ট করুন। হাতে টাইপ করবেন না, বানান ভুল হবে।"
-          },
-          "spoken": {
-            "hi": "नीचे बड़ा नाम दिख रहा है। कॉपी दबाओ और उस खाने में पेस्ट करो। टाइप मत करो, स्पेलिंग ग़लत हो जाएगी।"
-          }
-        },
-        {
-          "id": "2-name-address",
+          "id": "2-name-copy",
           "image": "/guides/form/2-name.png",
           "target": {
-            "x": 50,
-            "y": 34.5,
-            "radius": 12.6
+            "x": 83,
+            "y": 35.8,
+            "radius": 11
           },
           "title": {
-            "hi": "Address wala khaana",
-            "en": "The address box",
-            "mr": "पत्त्याचा खोका",
-            "pa": "ਪਤੇ ਵਾਲਾ ਖਾਨਾ",
-            "gu": "સરનામાનું ખાનું",
-            "bn": "ঠিকানার ঘর"
+            "hi": "Naam copy karo",
+            "en": "Copy the name",
+            "mr": "नाव कॉपी करा",
+            "pa": "ਨਾਮ ਕਾਪੀ ਕਰੋ",
+            "gu": "નામ કૉપી કરો",
+            "bn": "নাম কপি করুন"
+          },
+          "instruction": {
+            "hi": "Naam bade aksharon mein neeche hai. Copy wala nishaan dabao. Haath se type mat karo, spelling galat ho jayegi.",
+            "en": "The name is in big letters below. Tap the Copy mark. Do not type it by hand, the spelling will go wrong.",
+            "mr": "नाव खाली मोठ्या अक्षरांत आहे. Copy चं चिन्ह दाबा. हाताने टाइप करू नका, स्पेलिंग चुकेल.",
+            "pa": "ਨਾਮ ਹੇਠਾਂ ਵੱਡੇ ਅੱਖਰਾਂ ਵਿੱਚ ਹੈ। Copy ਵਾਲਾ ਨਿਸ਼ਾਨ ਦਬਾਓ। ਹੱਥ ਨਾਲ ਟਾਈਪ ਨਾ ਕਰੋ, ਸਪੈਲਿੰਗ ਗ਼ਲਤ ਹੋ ਜਾਵੇਗੀ।",
+            "gu": "નામ નીચે મોટા અક્ષરે છે. Copy વાળું નિશાન દબાવો. હાથે ટાઇપ ન કરો, સ્પેલિંગ ખોટું થશે.",
+            "bn": "নাম নিচে বড় অক্ষরে আছে। Copy-র চিহ্নটায় চাপুন। হাতে টাইপ করবেন না, বানান ভুল হবে।"
+          },
+          "spoken": {
+            "hi": "नाम बड़े अक्षरों में नीचे है। कॉपी वाला निशान दबाओ। हाथ से टाइप मत करो, स्पेलिंग गलत हो जाएगी।"
+          }
+        },
+        {
+          "id": "3-address-empty",
+          "image": "/guides/form/3-address.png",
+          "target": {
+            "x": 50,
+            "y": 29.8,
+            "radius": 12
+          },
+          "title": {
+            "hi": "Ab pata bharo",
+            "en": "Now the address",
+            "mr": "आता पत्ता भरा",
+            "pa": "ਹੁਣ ਪਤਾ ਭਰੋ",
+            "gu": "હવે સરનામું ભરો",
+            "bn": "এখন ঠিকানা ভরুন"
           },
           "instruction": {
             "hi": "Naam bhar gaya. Ab ADDRESS wala khaana dabao, usme pata jayega.",
@@ -1846,61 +1844,59 @@
           }
         },
         {
-          "id": "2-name-address-type",
-          "image": "/guides/form/2-name.png",
+          "id": "4-address-copy",
+          "image": "/guides/form/4-address.png",
           "target": {
-            "x": 50,
-            "y": 34.5,
-            "radius": 12.6
+            "x": 83,
+            "y": 35.8,
+            "radius": 11
           },
-          "type": "type",
-          "detail": "address",
           "title": {
-            "hi": "Address paste karo",
-            "en": "Paste the address",
-            "mr": "पत्ता पेस्ट करा",
-            "pa": "ਪਤਾ ਪੇਸਟ ਕਰੋ",
-            "gu": "સરનામું પેસ્ટ કરો",
-            "bn": "ঠিকানা পেস্ট করুন"
+            "hi": "Pata copy karo",
+            "en": "Copy the address",
+            "mr": "पत्ता कॉपी करा",
+            "pa": "ਪਤਾ ਕਾਪੀ ਕਰੋ",
+            "gu": "સરનામું કૉપી કરો",
+            "bn": "ঠিকানা কপি করুন"
           },
           "instruction": {
-            "hi": "Ab pata bade aksharon mein neeche hai. Copy dabao aur paste karo. Pata lamba hai, isliye type karne ki galti mat karo.",
-            "en": "The address is in big letters below. Tap Copy and paste it. The address is long, so do not risk typing it.",
-            "mr": "पत्ता खाली मोठ्या अक्षरांत आहे. Copy दाबा आणि पेस्ट करा. पत्ता लांब आहे, टाइप करण्याचा धोका घेऊ नका.",
-            "pa": "ਪਤਾ ਹੇਠਾਂ ਵੱਡੇ ਅੱਖਰਾਂ ਵਿੱਚ ਹੈ। Copy ਦਬਾਓ ਅਤੇ ਪੇਸਟ ਕਰੋ। ਪਤਾ ਲੰਮਾ ਹੈ, ਟਾਈਪ ਕਰਨ ਦਾ ਜੋਖਮ ਨਾ ਲਓ।",
-            "gu": "સરનામું નીચે મોટા અક્ષરે છે. Copy દબાવો અને પેસ્ટ કરો. સરનામું લાંબું છે, ટાઇપ કરવાનું જોખમ ન લો.",
-            "bn": "ঠিকানা নিচে বড় অক্ষরে আছে। Copy চাপুন আর পেস্ট করুন। ঠিকানাটা লম্বা, টাইপ করার ঝুঁকি নেবেন না।"
+            "hi": "Pata neeche bade aksharon mein hai. Copy dabao. Pata lamba hai, isliye type karne ki galti mat karo.",
+            "en": "The address is in big letters below. Tap Copy. The address is long, so do not risk typing it.",
+            "mr": "पत्ता खाली मोठ्या अक्षरांत आहे. Copy दाबा. पत्ता लांब आहे, टाइप करण्याचा धोका घेऊ नका.",
+            "pa": "ਪਤਾ ਹੇਠਾਂ ਵੱਡੇ ਅੱਖਰਾਂ ਵਿੱਚ ਹੈ। Copy ਦਬਾਓ। ਪਤਾ ਲੰਮਾ ਹੈ, ਟਾਈਪ ਕਰਨ ਦਾ ਜੋਖਮ ਨਾ ਲਓ।",
+            "gu": "સરનામું નીચે મોટા અક્ષરે છે. Copy દબાવો. સરનામું લાંબું છે, ટાઇપ કરવાનું જોખમ ન લો.",
+            "bn": "ঠিকানা নিচে বড় অক্ষরে আছে। Copy চাপুন। ঠিকানাটা লম্বা, টাইপ করার ঝুঁকি নেবেন না।"
           },
           "spoken": {
-            "hi": "अब पता बड़े अक्षरों में नीचे है। कॉपी दबाओ और पेस्ट करो। पता लंबा है, इसलिए टाइप करने की ग़लती मत करो।"
+            "hi": "पता नीचे बड़े अक्षरों में है। कॉपी दबाओ। पता लंबा है, टाइप करने की गलती मत करो।"
           }
         },
         {
-          "id": "3-address-primary",
-          "image": "/guides/form/3-address.png",
+          "id": "5-done-submit",
+          "image": "/guides/form/5-done.png",
           "target": {
             "x": 50,
-            "y": 93.13,
-            "radius": 13
+            "y": 41.6,
+            "radius": 14
           },
           "title": {
-            "hi": "Submit dabao",
-            "en": "Tap Submit",
-            "mr": "Submit दाबा",
-            "pa": "Submit ਦਬਾਓ",
-            "gu": "Submit દબાવો",
-            "bn": "Submit চাপুন"
+            "hi": "Reference number",
+            "en": "Note the reference number",
+            "mr": "रेफरन्स नंबर",
+            "pa": "ਰੈਫਰੈਂਸ ਨੰਬਰ",
+            "gu": "રેફરન્સ નંબર",
+            "bn": "রেফারেন্স নম্বর"
           },
           "instruction": {
-            "hi": "Dono khaane bhar gaye. Neeche Submit dabao. Uske baad reference number FRM 8841 aayega, use note kar lena.",
-            "en": "Both boxes are filled. Tap Submit below. After that a reference number, FRM 8841, comes up. Note it down.",
-            "mr": "दोन्ही खोके भरली आहेत. खाली Submit दाबा. मग FRM 8841 असा रेफरन्स नंबर येईल. तो लिहून ठेवा.",
-            "pa": "ਦੋਵੇਂ ਖਾਨੇ ਭਰ ਗਏ ਹਨ। ਹੇਠਾਂ Submit ਦਬਾਓ। ਫਿਰ FRM 8841 ਵਰਗਾ ਰੈਫਰੈਂਸ ਨੰਬਰ ਆਵੇਗਾ। ਉਹ ਲਿਖ ਲਓ।",
-            "gu": "બંને ખાનાં ભરાઈ ગયાં છે. નીચે Submit દબાવો. પછી FRM 8841 જેવો રેફરન્સ નંબર આવશે. એ લખી રાખો.",
-            "bn": "দুটো ঘরই ভরে গেছে। নিচে Submit চাপুন। এরপর FRM 8841-এর মতো রেফারেন্স নম্বর আসবে। ওটা লিখে রাখুন।"
+            "hi": "Dono khaane bhar gaye, form submit ho gaya. Reference number FRM 8841 hai, use note kar lena.",
+            "en": "Both boxes are filled and the form is submitted. The reference number is FRM 8841, note it down.",
+            "mr": "दोन्ही खोके भरली, फॉर्म सबमिट झाला. रेफरन्स नंबर FRM 8841 आहे, तो लिहून ठेवा.",
+            "pa": "ਦੋਵੇਂ ਖਾਨੇ ਭਰ ਗਏ, ਫਾਰਮ ਸਬਮਿਟ ਹੋ ਗਿਆ। ਰੈਫਰੈਂਸ ਨੰਬਰ FRM 8841 ਹੈ, ਉਹ ਲਿਖ ਲਓ।",
+            "gu": "બંને ખાનાં ભરાઈ ગયાં, ફોર્મ સબમિટ થઈ ગયું. રેફરન્સ નંબર FRM 8841 છે, એ લખી રાખો.",
+            "bn": "দুটো ঘরই ভরে গেছে, ফর্ম সাবমিট হয়ে গেছে। রেফারেন্স নম্বর FRM 8841, ওটা লিখে রাখুন।"
           },
           "spoken": {
-            "hi": "दोनों खाने भर गए। नीचे सबमिट दबाओ। उसके बाद रेफ़रेंस नंबर एफ़ आर एम आठ आठ चार एक आएगा, उसे नोट कर लेना।"
+            "hi": "दोनों खाने भर गए, फॉर्म सबमिट हो गया। रेफरेंस नंबर एफ आर एम आठ आठ चार एक है, उसे नोट कर लेना।"
           }
         }
       ],
@@ -1910,11 +1906,15 @@
           "en": "Guide complete"
         },
         "instruction": {
-          "hi": "Form bhar gaya. Reference number FRM 8841 sambhaal ke rakhna.",
-          "en": "The form is filled in. Keep the reference number FRM 8841."
+          "hi": "Form bhar gaya. Shaabaash.",
+          "en": "The form is filled. Well done.",
+          "mr": "फॉर्म भरला. छान केलं.",
+          "pa": "ਫਾਰਮ ਭਰ ਗਿਆ। ਸ਼ਾਬਾਸ਼।",
+          "gu": "ફોર્મ ભરાઈ ગયું. શાબાશ.",
+          "bn": "ফর্ম ভরে গেছে। বাহবা।"
         },
         "spoken": {
-          "hi": "फ़ॉर्म भर गया। रेफ़रेंस नंबर एफ़ आर एम आठ आठ चार एक संभाल के रखना।"
+          "hi": "फॉर्म भर गया। शाबाश।"
         }
       }
     }

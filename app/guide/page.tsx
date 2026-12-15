@@ -5,7 +5,7 @@ import LanguageSwitch from "@/components/LanguageSwitch";
 import { getDefaultGuide, getDefaultLanguage, getGuides } from "@/lib/guides";
 
 export const metadata = {
-  title: "Guided demo - quickyy",
+  title: "Guided demo",
   description: "Walk a phone task one spoken, highlighted step at a time.",
 };
 

@@ -15,7 +15,11 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
-  title: "quickyy - phone help for parents",
+  metadataBase: new URL("https://quickyy-omega.vercel.app"),
+  title: {
+    default: "quickyy - phone help for parents",
+    template: "%s - quickyy",
+  },
   description:
     "Step-by-step phone guidance for older adults, in their own language.",
 };

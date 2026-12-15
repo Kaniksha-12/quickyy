@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 export const metadata = {
-  title: "Signing you in - quickyy",
+  title: "Signing you in",
   description: "Quickyy is finishing the sign-in from your mail.",
 };
 

@@ -1,7 +1,7 @@
 import AccountPanel from "@/components/AccountPanel";
 
 export const metadata = {
-  title: "Your account - quickyy",
+  title: "Your account",
   description: "The email quickyy knows you by, and the way to sign out.",
 };
 

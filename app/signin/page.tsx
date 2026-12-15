@@ -1,7 +1,7 @@
 import SignInForm from "@/app/signin/SignInForm";
 
 export const metadata = {
-  title: "Sign in - quickyy",
+  title: "Sign in",
   description: "Quickyy asks for your email before it shows a guide.",
 };
 

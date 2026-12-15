@@ -4,7 +4,7 @@ import UpiFlow from "@/components/UpiFlow";
 import LanguageSwitch from "@/components/LanguageSwitch";
 
 export const metadata = {
-  title: "Phone demo - quickyy",
+  title: "Phone demo",
   description: "Three mock UPI screens inside a phone frame.",
 };
 

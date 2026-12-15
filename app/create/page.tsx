@@ -5,7 +5,7 @@ import LanguageSwitch from "@/components/LanguageSwitch";
 import { getLanguages } from "@/lib/guides";
 
 export const metadata = {
-  title: "Create a guide - quickyy",
+  title: "Create a guide",
   description: "Add your own screenshots, mark where to tap, and write the line in her language.",
 };
 

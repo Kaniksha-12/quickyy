@@ -6,7 +6,7 @@ import LanguageSwitch from "@/components/LanguageSwitch";
 export const instant = false;
 
 export const metadata = {
-  title: "A shared guide - quickyy",
+  title: "A shared guide",
   description: "A guide someone shared: one spoken, highlighted step at a time.",
 };
 

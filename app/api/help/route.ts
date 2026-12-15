@@ -8,7 +8,7 @@
 
 import { cookies } from "next/headers";
 import { ACCESS_COOKIE, userForToken } from "@/lib/auth";
-import { bodyOf, when } from "@/lib/help-mail";
+import { DEMO_PATH, bodyOf, when } from "@/lib/help-mail";
 
 const BREVO_URL = "https://api.brevo.com/v3/smtp/email";
 const MAX_TEXT = 120;
@@ -93,9 +93,13 @@ export async function POST(request: Request): Promise<Response> {
   const origin = (process.env.SITE_URL ?? "").trim().replace(/\/+$/, "") || new URL(request.url).origin;
   const link = path ? `${origin}${path}` : null;
 
+  // The sample guide is the same address for everyone and carries nothing of
+  // this person's, so it always goes in: a stuck person then has an example.
+  const demo = `${origin}${DEMO_PATH}`;
+
   const hinglish = (stuck.language ?? "").toLowerCase() === "hi";
   const fromName = (process.env.HELP_FROM_NAME ?? "").trim() || "quickyy";
-  const message = bodyOf({ guide, stepNumber, stepTitle, link, hinglish, at: when() });
+  const message = bodyOf({ guide, stepNumber, stepTitle, link, demo, hinglish, at: when() });
 
   let response: Response;
   try {

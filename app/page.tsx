@@ -259,7 +259,7 @@ function HeroPhone({ line }: { line: string }) {
           <div className="relative overflow-hidden rounded-[1.9rem] bg-paper">
             <div className="relative aspect-[1014/1980] w-full">
               <Image
-                src="/guides/upi/1-amount.png"
+                src="/guides/upi/3-amount.png"
                 alt=""
                 fill
                 sizes="(max-width: 640px) 320px, 340px"
@@ -269,7 +269,7 @@ function HeroPhone({ line }: { line: string }) {
               <span
                 aria-hidden
                 data-hero-ring
-                className="hero-ring absolute left-1/2 top-[62%] aspect-square w-[34%] -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-accent bg-accent/20"
+                className="hero-ring absolute left-1/2 top-[52%] aspect-square w-[34%] -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-accent bg-accent/20"
               />
             </div>
           </div>

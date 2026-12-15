@@ -68,11 +68,67 @@
       ],
       "steps": [
         {
-          "id": "amount",
-          "image": "/guides/upi/1-amount.png",
+          "id": "open",
+          "image": "/guides/upi/1-open.png",
+          "target": {
+            "x": 15.7,
+            "y": 43.1,
+            "radius": 14
+          },
+          "title": {
+            "hi": "App kholo",
+            "en": "Open the app",
+            "mr": "अ‍ॅप उघडा",
+            "pa": "ਐਪ ਖੋਲ੍ਹੋ",
+            "gu": "એપ ખોલો",
+            "bn": "অ্যাপ খুলুন"
+          },
+          "instruction": {
+            "hi": "Phone ki screen par UPI wala app dabao. Wahi se paise bhejte hain.",
+            "en": "Tap the UPI app on your phone. Money is sent from here.",
+            "mr": "फोनच्या स्क्रीनवर UPI चं अ‍ॅप दाबा. पैसे इथूनच पाठवतात.",
+            "pa": "ਫੋਨ ਦੀ ਸਕਰੀਨ 'ਤੇ UPI ਵਾਲੀ ਐਪ ਦਬਾਓ। ਪੈਸੇ ਇੱਥੋਂ ਹੀ ਭੇਜਦੇ ਹਨ।",
+            "gu": "ફોનની સ્ક્રીન પર UPI વાળી એપ દબાવો. પૈસા આમાંથી જ મોકલાય છે.",
+            "bn": "ফোনের স্ক্রিনে UPI-র অ্যাপটা চাপুন। টাকা এখান থেকেই পাঠানো হয়।"
+          },
+          "spoken": {
+            "hi": "फोन की स्क्रीन पर यूपीआई वाला ऐप दबाओ। वहीं से पैसे भेजते हैं।"
+          }
+        },
+        {
+          "id": "contact",
+          "image": "/guides/upi/2-contact.png",
           "target": {
             "x": 50,
-            "y": 53.3,
+            "y": 43.3,
+            "radius": 20
+          },
+          "title": {
+            "hi": "Kisko bhejna hai",
+            "en": "Who to pay",
+            "mr": "कोणाला पाठवायचं",
+            "pa": "ਕਿਸ ਨੂੰ ਭੇਜਣਾ ਹੈ",
+            "gu": "કોને મોકલવા છે",
+            "bn": "কাকে পাঠাতে হবে"
+          },
+          "instruction": {
+            "hi": "Jise paise bhejne hain, uspar dabao. Ya upar wale khaane me uska UPI ID likho.",
+            "en": "Tap the person you want to pay. Or type their UPI ID in the box above.",
+            "mr": "ज्याला पैसे पाठवायचे आहेत त्याला दाबा. किंवा वरच्या खोक्यात त्याचा UPI ID लिहा.",
+            "pa": "ਜਿਸ ਨੂੰ ਪੈਸੇ ਭੇਜਣੇ ਹਨ ਉਸ 'ਤੇ ਦਬਾਓ। ਜਾਂ ਉੱਪਰ ਵਾਲੇ ਖਾਨੇ ਵਿੱਚ ਉਸਦੀ UPI ID ਲਿਖੋ।",
+            "gu": "જેને પૈસા મોકલવા છે તેને દબાવો. અથવા ઉપરના ખાનામાં તેની UPI ID લખો.",
+            "bn": "যাকে টাকা পাঠাতে চান তাকে চাপুন। অথবা উপরের ঘরে তার UPI ID লিখুন।"
+          },
+          "spoken": {
+            "hi": "जिसे पैसे भेजने हैं, उस पर दबाओ। या ऊपर वाले खाने में उसका यूपीआई आईडी लिखो।"
+          }
+        },
+        {
+          "id": "amount",
+          "image": "/guides/upi/3-amount.png",
+          "target": {
+            "x": 50,
+            "y": 42.7,
             "radius": 18
           },
           "title": {
@@ -96,40 +152,68 @@
           }
         },
         {
-          "id": "continue",
-          "image": "/guides/upi/1-amount.png",
+          "id": "note",
+          "image": "/guides/upi/4-note.png",
           "target": {
             "x": 50,
-            "y": 90.3,
-            "radius": 13
+            "y": 53.9,
+            "radius": 14
           },
           "title": {
-            "hi": "Continue dabao",
-            "en": "Continue",
-            "mr": "Continue दाबा",
-            "pa": "Continue ਦਬਾਓ",
-            "gu": "Continue દબાવો",
-            "bn": "Continue চাপুন"
+            "hi": "Note likho",
+            "en": "Add a note",
+            "mr": "नोंद लिहा",
+            "pa": "ਨੋਟ ਲਿਖੋ",
+            "gu": "નોંધ લખો",
+            "bn": "নোট লিখুন"
           },
           "instruction": {
-            "hi": "Ab neeche wala bada button dabao, Continue.",
-            "en": "Now tap the big button below, Continue.",
-            "mr": "आता खालचं मोठं बटण दाबा, Continue.",
-            "pa": "ਹੁਣ ਹੇਠਾਂ ਵਾਲਾ ਵੱਡਾ ਬਟਨ ਦਬਾਓ, Continue।",
-            "gu": "હવે નીચેનું મોટું બટન દબાવો, Continue.",
-            "bn": "এখন নিচের বড় বোতামটা চাপুন, Continue।"
+            "hi": "Note wale khaane me chhota sa kaam likho, jaise \"dawai\". Ya khaali chhod do.",
+            "en": "Write a few words in the note box, like what it is for. Or leave it empty.",
+            "mr": "नोंदीच्या खोक्यात थोडं लिहा, जसं \"औषध\". किंवा रिकामं ठेवा.",
+            "pa": "ਨੋਟ ਵਾਲੇ ਖਾਨੇ ਵਿੱਚ ਥੋੜ੍ਹਾ ਲਿਖੋ, ਜਿਵੇਂ \"ਦਵਾਈ\"। ਜਾਂ ਖਾਲੀ ਛੱਡ ਦਿਓ।",
+            "gu": "નોંધના ખાનામાં થોડું લખો, જેમ કે \"દવા\". અથવા ખાલી રહેવા દો.",
+            "bn": "নোটের ঘরে অল্প লিখুন, যেমন \"ওষুধ\"। অথবা খালি রেখে দিন।"
           },
           "spoken": {
-            "hi": "अब नीचे वाला बड़ा बटन दबाओ, Continue।"
+            "hi": "नोट वाले खाने में थोड़ा सा काम लिखो, जैसे \"दवाई\"। या खाली छोड़ दो।"
+          }
+        },
+        {
+          "id": "check",
+          "image": "/guides/upi/5-check.png",
+          "target": {
+            "x": 50,
+            "y": 91.2,
+            "radius": 12
+          },
+          "title": {
+            "hi": "Naam dekh lo",
+            "en": "Check the name",
+            "mr": "नाव बघा",
+            "pa": "ਨਾਮ ਦੇਖ ਲਓ",
+            "gu": "નામ જોઈ લો",
+            "bn": "নাম দেখে নিন"
+          },
+          "instruction": {
+            "hi": "Naam dekho ki sahi aadmi hai. Theek lage to neeche Pay dabao.",
+            "en": "Check the name is the right person. If it is right, tap Pay below.",
+            "mr": "नाव बघा की बरोबर माणूस आहे. बरोबर असेल तर खाली Pay दाबा.",
+            "pa": "ਨਾਮ ਦੇਖੋ ਕਿ ਸਹੀ ਬੰਦਾ ਹੈ। ਠੀਕ ਲੱਗੇ ਤਾਂ ਹੇਠਾਂ Pay ਦਬਾਓ।",
+            "gu": "નામ જુઓ કે સાચી વ્યક્તિ છે. બરાબર લાગે તો નીચે Pay દબાવો.",
+            "bn": "নাম দেখুন যে ঠিক মানুষটাই। ঠিক মনে হলে নিচে Pay চাপুন।"
+          },
+          "spoken": {
+            "hi": "नाम देखो कि सही आदमी है। ठीक लगे तो नीचे पे दबाओ।"
           }
         },
         {
           "id": "pin",
-          "image": "/guides/upi/2-pin-empty.png",
+          "image": "/guides/upi/6-pin.png",
           "target": {
             "x": 50,
-            "y": 57.7,
-            "radius": 20
+            "y": 30.8,
+            "radius": 12
           },
           "title": {
             "hi": "PIN daalo",
@@ -153,11 +237,11 @@
         },
         {
           "id": "done",
-          "image": "/guides/upi/4-success.png",
+          "image": "/guides/upi/7-done.png",
           "target": {
             "x": 50,
-            "y": 59.7,
-            "radius": 13
+            "y": 44.6,
+            "radius": 12
           },
           "title": {
             "hi": "Ho gaya",
@@ -190,15 +274,15 @@
           "bn": "গাইড শেষ"
         },
         "instruction": {
-          "hi": "Aapne chaaron kadam poore kar liye. Shaabaash.",
-          "en": "You finished all four steps. Well done.",
-          "mr": "तुम्ही चारही पायऱ्या पूर्ण केल्या. छान केलं.",
-          "pa": "ਤੁਸੀਂ ਚਾਰੇ ਕਦਮ ਪੂਰੇ ਕਰ ਲਏ। ਸ਼ਾਬਾਸ਼।",
-          "gu": "તમે ચારેય પગલાં પૂરાં કર્યાં. શાબાશ.",
-          "bn": "আপনি চারটি ধাপই শেষ করেছেন। বাহবা।"
+          "hi": "Aapne saaton kadam poore kar liye. Shaabaash.",
+          "en": "You finished all seven steps. Well done.",
+          "mr": "तुम्ही सातही पायऱ्या पूर्ण केल्या. छान केलं.",
+          "pa": "ਤੁਸੀਂ ਸੱਤੇ ਕਦਮ ਪੂਰੇ ਕਰ ਲਏ। ਸ਼ਾਬਾਸ਼।",
+          "gu": "તમે સાતેય પગલાં પૂરાં કર્યાં. શાબાશ.",
+          "bn": "আপনি সাতটি ধাপই শেষ করেছেন। বাহবা।"
         },
         "spoken": {
-          "hi": "आपने चारों कदम पूरे कर लिए। शाबाश।"
+          "hi": "आपने सातों कदम पूरे कर लिए। शाबाश।"
         }
       }
     },

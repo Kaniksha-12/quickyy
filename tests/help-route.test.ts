@@ -204,6 +204,57 @@ describe("the mail itself", () => {
     expect(mail.textContent).toContain("not shared yet");
   });
 
+  it("points at the sample guide, so a stuck person has an example", async () => {
+    signedIn();
+    vi.stubGlobal("fetch", fakeFetch());
+    const { POST } = await route();
+
+    await POST(stuck());
+
+    const mail = mailOf(brevoCalls()[0]);
+    expect(mail.textContent).toContain("https://quickyy.test/guide?guide=send-money-upi");
+    expect(mail.htmlContent).toContain("https://quickyy.test/guide?guide=send-money-upi");
+  });
+
+  it("puts the sample guide on the site address too", async () => {
+    signedIn();
+    process.env.SITE_URL = "https://quickyy-omega.vercel.app/";
+    vi.stubGlobal("fetch", fakeFetch());
+    const { POST } = await route();
+
+    await POST(stuck());
+
+    expect(mailOf(brevoCalls()[0]).textContent).toContain(
+      "https://quickyy-omega.vercel.app/guide?guide=send-money-upi",
+    );
+  });
+
+  it("keeps the sample line when the guide itself is not shared", async () => {
+    signedIn();
+    vi.stubGlobal("fetch", fakeFetch());
+    const { POST } = await route();
+
+    await POST(stuck({ ...STUCK, sharePath: undefined }));
+
+    const mail = mailOf(brevoCalls()[0]);
+    expect(mail.textContent).toContain("not shared yet");
+    expect(mail.textContent).toContain("/guide?guide=send-money-upi");
+  });
+
+  it("carries nothing of the person it goes to", async () => {
+    signedIn();
+    vi.stubGlobal("fetch", fakeFetch());
+    const { POST } = await route();
+
+    await POST(stuck());
+
+    const mail = mailOf(brevoCalls()[0]);
+    for (const body of [mail.textContent, mail.htmlContent]) {
+      expect(body).not.toContain("kaniksha@example.com");
+      expect(body).not.toContain(USER.id);
+    }
+  });
+
   it("writes to a Hinglish reader in Hinglish", async () => {
     signedIn();
     vi.stubGlobal("fetch", fakeFetch());
@@ -214,6 +265,8 @@ describe("the mail itself", () => {
     const mail = mailOf(brevoCalls()[0]);
     expect(mail.subject).toContain("atak gaye");
     expect(mail.textContent).toContain("Guide kholne ke liye");
+    expect(mail.textContent).toContain("sample guide");
+    expect(mail.htmlContent).toContain("/guide?guide=send-money-upi");
   });
 
   it("escapes a guide title so the mail cannot carry markup", async () => {

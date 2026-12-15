@@ -1379,7 +1379,7 @@
           "image": "/guides/fastag/1-tag.png",
           "target": {
             "x": 50,
-            "y": 24.06,
+            "y": 22.0,
             "radius": 11
           },
           "title": {
@@ -1407,7 +1407,7 @@
           "image": "/guides/fastag/1-tag.png",
           "target": {
             "x": 50,
-            "y": 93.13,
+            "y": 91.2,
             "radius": 13
           },
           "title": {
@@ -1435,7 +1435,7 @@
           "image": "/guides/fastag/2-amount.png",
           "target": {
             "x": 50,
-            "y": 93.13,
+            "y": 91.2,
             "radius": 13
           },
           "title": {
@@ -1463,8 +1463,8 @@
           "image": "/guides/fastag/3-pin.png",
           "target": {
             "x": 50,
-            "y": 40.63,
-            "radius": 20
+            "y": 30.8,
+            "radius": 12
           },
           "title": {
             "hi": "UPI PIN daalo",
@@ -1491,7 +1491,7 @@
           "image": "/guides/fastag/4-done.png",
           "target": {
             "x": 50,
-            "y": 35.92,
+            "y": 41.6,
             "radius": 11
           },
           "title": {

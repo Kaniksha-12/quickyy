@@ -2,13 +2,17 @@ import { NextResponse, type NextRequest } from "next/server";
 import { ACCESS_COOKIE, authConfigured, userForToken } from "@/lib/auth";
 
 /**
- * Everything that shows or edits a guide sits behind a real session, and the
- * check happens here, on the server, so a typed-in URL cannot skip it. The
- * cookie is not believed on its own: Supabase is asked whose token it is.
+ * Reading a guide is open to anyone: someone sent a link to their mother should
+ * not meet a sign-in wall, and a person looking at the project should be able
+ * to see what a guide looks like. What stays behind a session is anything that
+ * writes or belongs to one person: making a guide, the account screen, a shared
+ * private guide, and the ask endpoint that spends a key.
  *
- * Only the browser refreshes a session. If the access token has run out, the
- * visitor is sent to the sign-in screen, which finds the session still alive
- * on that phone, refreshes it, and goes straight back to the page they wanted.
+ * The check happens here, on the server, so a typed-in URL cannot skip it, and
+ * the cookie is not believed on its own: Supabase is asked whose token it is.
+ * Only the browser refreshes a session, so a visitor whose access token ran out
+ * is sent to the sign-in screen, which finds the session still alive on that
+ * phone and goes straight back to the page they wanted.
  */
 export async function middleware(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
@@ -46,8 +50,6 @@ export async function middleware(request: NextRequest) {
 export const config = {
   matcher: [
     "/create/:path*",
-    "/guide/:path*",
-    "/demo/:path*",
     "/g/:path*",
     "/account/:path*",
     "/api/ask",

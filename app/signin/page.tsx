@@ -2,7 +2,7 @@ import SignInForm from "@/app/signin/SignInForm";
 
 export const metadata = {
   title: "Sign in",
-  description: "Quickyy asks for your email before it shows a guide.",
+  description: "Sign in to make a guide and keep it in your account.",
 };
 
 export default function SignInPage() {

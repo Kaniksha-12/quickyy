@@ -120,7 +120,7 @@ const EN: Dictionary = {
 
   "signin.title": "Sign in to quickyy",
   "signin.why":
-    "Every guide is private, so quickyy asks for your email before it shows one. The link comes to your inbox, and there is no password to remember.",
+    "Signing in is for making a guide and keeping it in your account. The sample guides open without it. The link comes to your inbox, and there is no password to remember.",
   "signin.email": "Your email",
   "signin.send": "Send me the link",
   "signin.sending": "Sending",
@@ -266,7 +266,7 @@ const HI: Dictionary = {
 
   "signin.title": "quickyy mein sign in kijiye",
   "signin.why":
-    "Har guide private hai, isliye quickyy pehle aapka email maangta hai. Link aapke mail mein aata hai, koi password yaad rakhne ki zaroorat nahi.",
+    "Sign in guide banane ke liye hai, taaki woh aapke account mein rahe. Sample guide bina sign in ke khulte hai. Link aapke mail mein aata hai, koi password yaad rakhne ki zaroorat nahi.",
   "signin.email": "Aapka email",
   "signin.send": "Link bhejiye",
   "signin.sending": "Bhej raha hoon",

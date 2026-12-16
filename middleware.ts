@@ -4,9 +4,10 @@ import { ACCESS_COOKIE, authConfigured, userForToken } from "@/lib/auth";
 /**
  * Reading a guide is open to anyone: someone sent a link to their mother should
  * not meet a sign-in wall, and a person looking at the project should be able
- * to see what a guide looks like. What stays behind a session is anything that
- * writes or belongs to one person: making a guide, the account screen, a shared
- * private guide, and the ask endpoint that spends a key.
+ * to see what a guide looks like. That covers /guide and a shared /g link too;
+ * what a shared link can read is decided by the database policy, not here.
+ * What stays behind a session is anything that writes or belongs to one person:
+ * making a guide, the account screen, and the ask endpoint that spends a key.
  *
  * The check happens here, on the server, so a typed-in URL cannot skip it, and
  * the cookie is not believed on its own: Supabase is asked whose token it is.
@@ -50,7 +51,6 @@ export async function middleware(request: NextRequest) {
 export const config = {
   matcher: [
     "/create/:path*",
-    "/g/:path*",
     "/account/:path*",
     "/api/ask",
   ],

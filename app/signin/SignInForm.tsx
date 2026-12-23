@@ -20,6 +20,8 @@ export default function SignInForm() {
 
   const [email, setEmail] = useState("");
   const [note, setNote] = useState<string | null>(null);
+  // Whether the line under the box is a failure, so it is announced as one.
+  const [noteFailed, setNoteFailed] = useState(false);
   const [busy, setBusy] = useState(false);
   const [checking, setChecking] = useState(SYNC_CONFIGURED);
   // A link that landed here instead of on its own page: the finisher in the
@@ -61,17 +63,20 @@ export default function SignInForm() {
     const address = email.trim();
     if (!address) {
       setNote(t("signin.badEmail"));
+      setNoteFailed(true);
       return;
     }
 
     setBusy(true);
     setNote(null);
+    setNoteFailed(false);
 
     try {
       await signInWithEmail(address, nextPath());
       setNote(t("signin.sent"));
     } catch (error) {
       setNote(error instanceof Error ? error.message : t("signin.failed"));
+      setNoteFailed(true);
     } finally {
       setBusy(false);
     }
@@ -113,6 +118,8 @@ export default function SignInForm() {
               <input
                 data-sign-in-email
                 type="email"
+                aria-invalid={noteFailed || undefined}
+                aria-describedby={note ? "signin-note" : undefined}
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
                 placeholder="you@example.com"
@@ -132,13 +139,22 @@ export default function SignInForm() {
             </button>
 
             {note ? (
-              <p data-sign-in-note className="text-sm leading-relaxed text-ink/70">
+              <p
+                data-sign-in-note
+                id="signin-note"
+                role={noteFailed ? "alert" : "status"}
+                className="text-sm leading-relaxed text-ink/70"
+              >
                 {note}
               </p>
             ) : null}
 
             {linkState === "failed" ? (
-              <p data-sign-in-link-failed className="text-sm leading-relaxed text-ink/70">
+              <p
+                data-sign-in-link-failed
+                role="alert"
+                className="text-sm leading-relaxed text-ink/70"
+              >
                 {t("signin.linkFailed")}
               </p>
             ) : null}

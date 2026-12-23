@@ -78,6 +78,8 @@ export default function SyncBar() {
     try {
       await signOutNow();
       setNote("Signed out. Guides are on this device.");
+    } catch {
+      setNote("Signing out did not work. Try again in a moment.");
     } finally {
       setBusy(false);
     }
@@ -107,6 +109,7 @@ export default function SyncBar() {
                 type="button"
                 onClick={() => void run()}
                 disabled={busy}
+                aria-busy={busy}
                 className="btn btn-quiet min-h-[40px] px-4 text-sm disabled:opacity-60"
               >
                 {busy ? "Syncing" : "Sync now"}
@@ -136,11 +139,10 @@ export default function SyncBar() {
       </div>
 
       {note ? (
-        <p data-sync-note className="text-ink/65">
+        <p data-sync-note role="status" aria-live="polite" className="text-ink/65">
           {note}
         </p>
       ) : null}
     </div>
   );
 }
-

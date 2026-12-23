@@ -117,7 +117,7 @@ export default function SignInForm() {
                 onChange={(event) => setEmail(event.target.value)}
                 placeholder="you@example.com"
                 autoComplete="email"
-                className="min-h-[48px] w-full rounded-full border-2 border-ink/25 bg-paper px-4 text-base text-ink placeholder:text-ink/45 focus:outline-none focus-visible:border-accent"
+                className="min-h-[48px] w-full rounded-full border-2 border-ink/25 bg-paper px-4 text-base text-ink placeholder:text-ink/45 focus-visible:border-accent"
               />
             </label>
 

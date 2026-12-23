@@ -118,9 +118,25 @@ export function useVoiceCommands({
       };
 
       created.onerror = (event) => {
-        if (event?.error === "not-allowed" || event?.error === "service-not-allowed") {
+        const reason = event?.error ?? "";
+
+        // No microphone to open, or the mic is refused: stop wanting to listen,
+        // so the screen never keeps claiming it is listening when it is not.
+        if (
+          reason === "not-allowed" ||
+          reason === "service-not-allowed" ||
+          reason === "audio-capture"
+        ) {
           wanted.current = false;
           setState("blocked");
+          return;
+        }
+
+        // The browser's speech service dropped out: stop this attempt, leave the
+        // buttons as the way on, and let the person start it again.
+        if (reason === "network") {
+          wanted.current = false;
+          setState("off");
         }
       };
 

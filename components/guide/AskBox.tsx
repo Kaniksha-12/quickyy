@@ -7,6 +7,11 @@ import { uiText, type UiLang } from "@/lib/ui-copy";
 
 const SEEN_KEY = "quickyy:ask:disclosure-seen";
 
+// Same cap as MAX_QUESTION in app/api/ask/route.ts. The route trims a longer
+// question, so the box stops the person at the same number instead of cutting
+// their words without telling them.
+const MAX_QUESTION_CHARS = 500;
+
 /** One plain line per failure, so the box never sits there empty. */
 function messageKey(error: unknown): string {
   const code = error instanceof AskError ? error.code : "";
@@ -137,10 +142,17 @@ export default function AskBox({
               value={question}
               onChange={(event) => setQuestion(event.target.value)}
               rows={2}
+              maxLength={MAX_QUESTION_CHARS}
               placeholder={t("ask.placeholder")}
-              className="w-full rounded-xl border-2 border-ink/25 bg-paper px-3 py-2 text-base text-ink placeholder:text-ink/45 focus:outline-none focus-visible:border-accent"
+              className="w-full rounded-xl border-2 border-ink/25 bg-paper px-3 py-2 text-base text-ink placeholder:text-ink/45 focus-visible:border-accent"
             />
           </label>
+
+          {question.length >= MAX_QUESTION_CHARS - 100 ? (
+            <span data-ask-count className="self-end text-xs text-ink/65">
+              {question.length}/{MAX_QUESTION_CHARS}
+            </span>
+          ) : null}
 
           <div className="flex flex-wrap items-center gap-2">
             <button

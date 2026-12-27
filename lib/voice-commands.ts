@@ -23,12 +23,12 @@ export const VOICE_COMMANDS: VoiceCommandSpec[] = [
   {
     command: "next",
     words: ["aage", "next"],
-    phrases: ["aage", "aage badho", "aage chalo", "agla", "next", "next step", "go on"],
+    phrases: ["aage", "aagey", "aagay", "aage badho", "aage chalo", "agla", "next", "next step", "go on"],
   },
   {
     command: "back",
     words: ["peeche", "back"],
-    phrases: ["peeche", "pichhe", "peeche jao", "pichla", "back", "go back", "previous"],
+    phrases: ["peeche", "pechhe", "pichhe", "peeche jao", "pichla", "back", "go back", "previous"],
   },
   {
     command: "stop",

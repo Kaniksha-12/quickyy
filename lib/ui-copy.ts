@@ -172,6 +172,7 @@ const HI: Dictionary = {
 
   "nav.how": "Kaise chalta hai",
   "nav.what": "Kya karta hai",
+  "nav.safety": "Suraksha",
   "nav.guides": "Guides",
   "nav.open": "Guide kholo",
 
@@ -227,6 +228,7 @@ const HI: Dictionary = {
   "guides.title": "Abhi kaun kaun se kaam",
   "guides.body": "Nau guide taiyaar hain, har ek screenshot ke saath. Koi bhi kholo aur dekho.",
   "guides.steps": "{n} kadam",
+  "guides.sampleChip": "sample",
   "sample.line": "Yeh sample guide hai: photo wali screen sirf example hai, aapka phone nahi.",
 
   "why.title": "Kyun zaroori hai",
@@ -329,4 +331,3 @@ export function uiText(
     name in values ? String(values[name]) : whole,
   );
 }
-

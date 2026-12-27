@@ -23,6 +23,15 @@ export function readUiLang(): UiLang {
 }
 
 /**
+ * The `lang` the page should report. Hinglish is written in Latin letters, so
+ * it is tagged hi-Latn rather than hi: a screen reader would otherwise read it
+ * with a Devanagari voice and say nothing useful.
+ */
+export function htmlLang(language: UiLang): string {
+  return language === "hi" ? "hi-Latn" : "en";
+}
+
+/**
  * Remembers the choice for this browser and tells every listener at once, so
  * the switch, the header and the page all change together.
  */
@@ -35,7 +44,7 @@ export function setUiLang(language: UiLang): void {
     // Private mode: the choice lasts for this page only.
   }
 
-  document.documentElement.lang = language === "hi" ? "hi-Latn" : "en";
+  document.documentElement.lang = htmlLang(language);
   window.dispatchEvent(new Event(EVENT));
 }
 
@@ -47,7 +56,11 @@ export function useUiLang(): [UiLang, (language: UiLang) => void] {
   const [language, setLanguage] = useState<UiLang>(DEFAULT_UI_LANG);
 
   useEffect(() => {
-    setLanguage(readUiLang());
+    const saved = readUiLang();
+    setLanguage(saved);
+    // The page is served as English, so a returning Hinglish reader has to be
+    // re-tagged here as well; nothing else sets it until the switch is pressed.
+    document.documentElement.lang = htmlLang(saved);
 
     const sync = () => setLanguage(readUiLang());
     window.addEventListener(EVENT, sync);
